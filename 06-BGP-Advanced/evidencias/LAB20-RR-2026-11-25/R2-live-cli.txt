@@ -1,0 +1,406 @@
+terminal length 0
+R2#
+
+terminal width 512
+R2#
+
+show running-config
+Building configuration...
+
+Current configuration : 1019 bytes
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+mpls label protocol ldp
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 4.4.4.4 255.255.255.255
+!
+interface FastEthernet0/0
+ description LINK-TO-XR2
+ ip address 10.0.24.2 255.255.255.252
+ ip router isis CORE
+ duplex full
+ mpls ip
+ isis network point-to-point 
+ isis metric 10 level-2
+!
+router isis CORE
+ net 49.0001.0000.0004.0004.00
+ is-type level-2-only
+ metric-style wide
+ passive-interface Loopback0
+!
+router bgp 65102
+ bgp log-neighbor-changes
+ network 198.51.100.0
+ neighbor 10.0.24.1 remote-as 65000
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 198.51.100.0 255.255.255.0 Null0
+!
+!
+mpls ldp router-id Loopback0 force
+!
+!
+control-plane
+!
+!
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+R2#
+
+show ip bgp summary
+BGP router identifier 4.4.4.4, local AS number 65102
+BGP table version is 3, main routing table version 3
+2 network entries using 288 bytes of memory
+2 path entries using 160 bytes of memory
+2/2 BGP path/bestpath attribute entries using 272 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 744 total bytes of memory
+BGP activity 2/0 prefixes, 2/0 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+10.0.24.1       4        65000      26      23        3    0    0 00:17:41        1
+R2#
+
+show ip bgp 172.20.2.1
+BGP routing table entry for 172.20.2.1/32, version 3
+Paths: (1 available, best #1, table default)
+  Not advertised to any peer
+  Refresh Epoch 1
+  65000
+    10.0.24.1 from 10.0.24.1 (2.2.2.2)
+      Origin IGP, metric 0, localpref 100, valid, external, best
+      rx pathid: 0, tx pathid: 0x0
+R2#
+
+show ip bgp neighbors
+BGP neighbor is 10.0.24.1,  remote AS 65000, external link
+  BGP version 4, remote router ID 2.2.2.2
+  BGP state = Established, up for 00:17:42
+  Last read 00:00:49, last write 00:00:18, hold time is 180, keepalive interval is 60 seconds
+  Neighbor sessions:
+    1 active, is not multisession capable (disabled)
+  Neighbor capabilities:
+    Route refresh: advertised and received(new)
+    Four-octets ASN Capability: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Enhanced Refresh Capability: advertised
+    Multisession Capability: 
+    Stateful switchover support enabled: NO for session 1
+  Message statistics:
+    InQ depth is 0
+    OutQ depth is 0
+    
+                         Sent       Rcvd
+    Opens:                  1          1
+    Notifications:          0          0
+    Updates:                2          2
+    Keepalives:            20         23
+    Route Refresh:          0          0
+    Total:                 23         26
+  Default minimum time between advertisement runs is 30 seconds
+
+ For address family: IPv4 Unicast
+  Session: 10.0.24.1
+  BGP table version 3, neighbor version 3/0
+  Output queue size : 0
+  Index 1, Advertise bit 0
+  1 update-group member
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               1          1 (Consumes 80 bytes)
+    Prefixes Total:                 1          1
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          1
+    Used as multipath:            n/a          0
+
+                                   Outbound    Inbound
+  Local Policy Denied Prefixes:    --------    -------
+    Bestpath from this peer:              1        n/a
+    Total:                                1          0
+  Number of NLRIs in the update sent: max 1, min 0
+  Last detected as dynamic slow peer: never
+  Dynamic slow peer recovered: never
+  Refresh Epoch: 1
+  Last Sent Refresh Start-of-rib: never
+  Last Sent Refresh End-of-rib: never
+  Last Received Refresh Start-of-rib: never
+  Last Received Refresh End-of-rib: never
+				       Sent	  Rcvd
+	Refresh activity:	       ----	  ----
+	  Refresh Start-of-RIB          0          0
+	  Refresh End-of-RIB            0          0
+
+  Address tracking is enabled, the RIB does have a route to 10.0.24.1
+  Connections established 1; dropped 0
+  Last reset never
+  Transport(tcp) path-mtu-discovery is enabled
+  Graceful-Restart is disabled
+Connection state is ESTAB, I/O status: 1, unread input bytes: 0        
+Connection is ECN Disabled
+Mininum incoming TTL 0, Outgoing TTL 1
+Local host: 10.0.24.2, Local port: 179
+Foreign host: 10.0.24.1, Foreign port: 64159
+Connection tableid (VRF): 0
+
+Enqueued packets for retransmit: 0, input: 0  mis-ordered: 0 (0 bytes)
+
+Event Timers (current time is 0x124408):
+Timer          Starts    Wakeups            Next
+Retrans            21          0             0x0
+TimeWait            0          0             0x0
+AckHold            25         24             0x0
+SendWnd             0          0             0x0
+KeepAlive           0          0             0x0
+GiveUp              0          0             0x0
+PmtuAger            0          0             0x0
+DeadWait            0          0             0x0
+Linger              0          0             0x0
+
+iss:  254659707  snduna:  254660222  sndnxt:  254660222     sndwnd:  32330
+irs: 1183218959  rcvnxt: 1183219544  rcvwnd:      15800  delrcvwnd:    584
+
+SRTT: 282 ms, RTTO: 429 ms, RTV: 147 ms, KRTT: 0 ms
+minRTT: 48 ms, maxRTT: 300 ms, ACK hold: 200 ms
+Status Flags: passive open, gen tcbs
+Option Flags: nagle, path mtu capable
+
+Datagrams (max data segment is 1436 bytes):
+Rcvd: 47 (out of order: 0), with data: 25, total data bytes: 584
+Sent: 48 (retransmit: 0 fastretransmit: 0),with data: 22, total data bytes: 514
+
+
+R2#
+
+show ip route 2.2.2.2
+Routing entry for 2.2.2.2/32
+  Known via "isis", distance 115, metric 10, type level-2
+  Redistributing via isis CORE
+  Last update from 10.0.24.1 on FastEthernet0/0, 00:17:40 ago
+  Routing Descriptor Blocks:
+  * 10.0.24.1, from 2.2.2.2, 00:17:40 ago, via FastEthernet0/0
+      Route metric is 10, traffic share count is 1
+R2#
+
+show ip route 172.20.2.1
+Routing entry for 172.20.2.1/32
+  Known via "bgp 65102", distance 20, metric 0
+  Tag 65000, type external
+  Last update from 10.0.24.1 00:16:07 ago
+  Routing Descriptor Blocks:
+  * 10.0.24.1, from 10.0.24.1, 00:16:07 ago
+      Route metric is 0, traffic share count is 1
+      AS Hops 1
+      Route tag 65000
+      MPLS label: none
+R2#
+
+show isis database detail
+
+Tag CORE:
+IS-IS Level-2 Link State Database:
+LSPID                 LSP Seq Num  LSP Checksum  LSP Holdtime      ATT/P/OL
+XR1.00-00             0x00000006   0x33F2        937               0/0/1
+  Area Address: 49.0001
+  Metric: 10         IS-Extended XR2.00
+  Metric: 100        IS-Extended XR2.00
+  Metric: 10         IS-Extended R1.00
+  NLPID:        0xCC 
+  IP Address:   1.1.1.1
+  Router ID:    1.1.1.1
+  Metric: 0          IP 1.1.1.1/32
+  Metric: 10         IP 10.0.12.0/30
+  Metric: 100        IP 10.0.12.4/30
+  Metric: 10         IP 10.0.13.0/30
+  Hostname: XR1
+  Code:   149 Length: 17
+  Code:   149 Length: 17
+    Router Capability -- router id: 1.1.1.1, flag: 0
+XR2.00-00             0x00000009   0x8EE6        933               0/0/0
+  Area Address: 49.0001
+  Metric: 10         IS-Extended R2.00
+  Metric: 10         IS-Extended XR1.00
+  NLPID:        0xCC 
+  IP Address:   2.2.2.2
+  Router ID:    2.2.2.2
+  Metric: 0          IP 2.2.2.2/32
+  Metric: 10         IP 10.0.12.0/30
+  Metric: 100        IP 10.0.12.4/30
+  Metric: 10         IP 10.0.24.0/30
+  Hostname: XR2
+    Router Capability -- router id: 2.2.2.2, flag: 0
+  Metric: 100        IS-Extended XR1.00
+R1.00-00              0x00000003   0x2854        976               0/0/0
+  Area Address: 49.0001
+  NLPID:        0xCC 
+  Hostname: R1
+  IP Address:   3.3.3.3
+  Metric: 10         IS-Extended XR1.00
+  Metric: 0          IP 3.3.3.3/32
+  Metric: 10         IP 10.0.13.0/30
+R2.00-00            * 0x00000003   0x8DD6        1005              0/0/0
+  Area Address: 49.0001
+  NLPID:        0xCC 
+  Hostname: R2
+  IP Address:   4.4.4.4
+  Metric: 10         IS-Extended XR2.00
+  Metric: 0          IP 4.4.4.4/32
+  Metric: 10         IP 10.0.24.0/30
+R2#
+
+show startup-config
+Using 1019 out of 129016 bytes
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+mpls label protocol ldp
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 4.4.4.4 255.255.255.255
+!
+interface FastEthernet0/0
+ description LINK-TO-XR2
+ ip address 10.0.24.2 255.255.255.252
+ ip router isis CORE
+ duplex full
+ mpls ip
+ isis network point-to-point 
+ isis metric 10 level-2
+!
+router isis CORE
+ net 49.0001.0000.0004.0004.00
+ is-type level-2-only
+ metric-style wide
+ passive-interface Loopback0
+!
+router bgp 65102
+ bgp log-neighbor-changes
+ network 198.51.100.0
+ neighbor 10.0.24.1 remote-as 65000
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 198.51.100.0 255.255.255.0 Null0
+!
+!
+mpls ldp router-id Loopback0 force
+!
+!
+control-plane
+!
+!
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+R2#

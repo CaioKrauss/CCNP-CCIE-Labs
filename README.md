@@ -26,6 +26,7 @@ I use this repository to document **what I configured, what I tested, what I obs
 | [17 — BGP Multipath / ECMP](06-BGP-Advanced/LAB17-BGP-MULTIPATH-ECMP-IOSXR.md) | Multipath vs ADD-PATH; failover recovery | Two multipath BGP/RIB paths after reported recovery; failure-stage/FIB/traffic evidence pending |
 | [18 — BGP PIC Edge / Core](06-BGP-Advanced/LAB18-BGP-PIC-EDGE-CORE-IOSXR.md) | BGP exit backup vs transport repair | Core CEF failover captured; four live configs saved; convergence timing unmeasured |
 | [19 — BGP ADD-PATH + Route Reflection](06-BGP-Advanced/LAB19-BGP-ADD-PATH-RR-IOSXR.md) | Additional path visibility vs active forwarding | Send/Receive, Path ID 3, historical failover/recovery and four live saved configs |
+| [20 — Advanced Route Reflection](06-BGP-Advanced/LAB20-BGP-ROUTE-REFLECTION-ADVANCED.md) | Originator-ID, Cluster-List and loop prevention | Four real configs; cluster rejection/recovery; temporary R1 state and unresolved XR1 OL-bit; Originator rejection evidence pending |
 
 [Shared night-lab snapshot and temporal coverage](03-Segment-Routing/evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md). Partial entries describe evidence coverage, not an inferred test failure.
 

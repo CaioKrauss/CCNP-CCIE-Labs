@@ -1,0 +1,44 @@
+{
+  "lab": "LAB20 advanced BGP route reflection",
+  "baseline_status": "TEMPORARY - NOT DEFINITIVE",
+  "collection_date_local": "2026-11-25",
+  "timezone": "America/Sao_Paulo",
+  "source_conversation": "6afbb8c6-3b30-83e8-ab14-6be459107b14",
+  "history_retrieval": {
+    "returned_turns": 5,
+    "older_cursor": null,
+    "originator_rejection_output_available": false
+  },
+  "devices": [
+    {
+      "device": "XR1",
+      "running_config": "XR1-running.cfg",
+      "live_collected": true,
+      "persistence": "empty candidate; commit returned no configuration changes",
+      "temporary": "OL=1 unresolved; no explicit set-overload-bit"
+    },
+    {
+      "device": "XR2",
+      "running_config": "XR2-running.cfg",
+      "live_collected": true,
+      "persistence": "empty candidate; commit returned no configuration changes",
+      "temporary": null
+    },
+    {
+      "device": "R1",
+      "running_config": "R1-running.cfg",
+      "live_collected": true,
+      "persistence": "NOT SAVED: preserve pre-LAB20 AS65101 startup",
+      "temporary": "AS65000 and static 2.2.2.2/32 via 10.0.13.2"
+    },
+    {
+      "device": "R2",
+      "running_config": "R2-running.cfg",
+      "live_collected": true,
+      "persistence": "write memory [OK]; startup matches running",
+      "temporary": null
+    }
+  ],
+  "rejection_tests_replayed": false,
+  "router_config_changes": false
+}

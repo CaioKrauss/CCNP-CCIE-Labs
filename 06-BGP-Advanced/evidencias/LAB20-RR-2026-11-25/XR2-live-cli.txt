@@ -1,0 +1,456 @@
+terminal length 0
+
+Thu Nov 26 01:53:46.905 UTC
+RP/0/0/CPU0:XR2#
+
+terminal width 512
+
+Thu Nov 26 01:53:47.185 UTC
+RP/0/0/CPU0:XR2#
+
+show running-config
+
+Thu Nov 26 01:53:47.475 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+!! Last configuration change at Wed Nov 18 19:33:05 2026 by teste
+!
+hostname XR2
+vrf SRTE-LAB
+ address-family ipv4 unicast
+  import route-target
+   65000:100
+  !
+  export route-target
+   65000:100
+  !
+ !
+!
+interface Loopback0
+ description SR-MPLS-NODE-XR2
+ ipv4 address 2.2.2.2 255.255.255.255
+!
+interface Loopback100
+ description TESTE-SRTE
+ ipv4 address 172.20.2.1 255.255.255.255
+!
+interface Loopback200
+ vrf SRTE-LAB
+ ipv4 address 172.20.200.2 255.255.255.255
+!
+interface MgmtEth0/0/CPU0/0
+ shutdown
+!
+interface GigabitEthernet0/0/0/0
+ description LINK-TO-XR1
+ ipv4 address 10.0.12.2 255.255.255.252
+!
+interface GigabitEthernet0/0/0/1
+ description LINK-TO-R2
+ ipv4 address 10.0.24.1 255.255.255.252
+!
+interface GigabitEthernet0/0/0/2
+ description LINK-XR1-SRTE
+ ipv4 address 10.0.12.6 255.255.255.252
+!
+route-policy PASS-ALL
+  pass
+end-policy
+!
+route-policy EBGP-R2-ECMP-IN
+  if destination in (198.51.100.0/24) then
+    set local-preference 200
+  endif
+  pass
+end-policy
+!
+router isis CORE
+ is-type level-2-only
+ net 49.0001.0000.0002.0002.00
+ address-family ipv4 unicast
+  metric-style wide
+  mpls traffic-eng level-2-only
+  mpls traffic-eng router-id Loopback0
+  router-id Loopback0
+  segment-routing mpls
+ !
+ interface Loopback0
+  passive
+  address-family ipv4 unicast
+   prefix-sid index 2
+  !
+ !
+ interface GigabitEthernet0/0/0/0
+  point-to-point
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+ interface GigabitEthernet0/0/0/1
+  point-to-point
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+ interface GigabitEthernet0/0/0/2
+  point-to-point
+  address-family ipv4 unicast
+   metric 100
+  !
+ !
+!
+router bgp 65000
+ bgp router-id 2.2.2.2
+ address-family ipv4 unicast
+  additional-paths receive
+  network 172.20.2.1/32
+ !
+ address-family vpnv4 unicast
+ !
+ neighbor 1.1.1.1
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+   next-hop-self
+  !
+  address-family vpnv4 unicast
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+ !
+ neighbor 10.0.24.2
+  remote-as 65102
+  address-family ipv4 unicast
+   route-policy EBGP-R2-ECMP-IN in
+   route-policy PASS-ALL out
+  !
+ !
+ vrf SRTE-LAB
+  rd 65000:2
+  address-family ipv4 unicast
+   label mode per-vrf
+   redistribute connected
+  !
+ !
+!
+mpls traffic-eng
+!
+mpls ldp
+ router-id 2.2.2.2
+ address-family ipv4
+ !
+ interface GigabitEthernet0/0/0/1
+ !
+!
+end
+
+RP/0/0/CPU0:XR2#
+
+show bgp summary
+
+Thu Nov 26 01:53:47.855 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 9
+BGP main routing table version 9
+BGP NSR Initial initsync version 6 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker               9          9          9          9           9           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65000      26      27        9    0    0 00:20:58          0
+10.0.24.2         0 65102      23      26        9    0    0 00:22:50          1
+
+RP/0/0/CPU0:XR2#
+
+show bgp ipv4 unicast 172.20.2.1/32
+
+Thu Nov 26 01:53:48.145 UTC
+BGP routing table entry for 172.20.2.1/32
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                  7           7
+Last Modified: Nov 26 01:32:57.310 for 00:20:50
+Paths: (1 available, best #1)
+  Advertised to peers (in unique update groups):
+    1.1.1.1         10.0.24.2       
+  Path #1: Received by speaker 0
+  Advertised to peers (in unique update groups):
+    1.1.1.1         10.0.24.2       
+  Local
+    0.0.0.0 from 0.0.0.0 (2.2.2.2)
+      Origin IGP, metric 0, localpref 100, weight 32768, valid, local, best, group-best
+      Received Path ID 0, Local Path ID 0, version 7
+RP/0/0/CPU0:XR2#
+
+show bgp neighbors
+
+Thu Nov 26 01:53:48.385 UTC
+
+BGP neighbor is 1.1.1.1
+ Remote AS 65000, local AS 65000, internal link
+ Remote router ID 1.1.1.1
+  BGP state = Established, up for 00:20:59
+  NSR State: None
+  Last read 00:00:08, Last read before reset 00:00:00
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:53, attempted 19, written 19
+  Second last write 00:01:53, attempted 19, written 19
+  Last write before reset 00:00:00, attempted 0, written 0
+  Second last write before reset 00:00:00, attempted 0, written 0
+  Last write pulse rcvd  Nov 26 01:53:40.335 last full not set pulse count 49
+  Last write pulse rcvd before reset 00:00:00
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:00:00, second last 00:00:00
+  Last KA expiry before reset 00:00:00, second last 00:00:00
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:00:00, second last 00:00:00
+  Precedence: internet
+  Non-stop routing is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Address family VPNv4 Unicast: advertised and received
+  Received 26 messages, 0 notifications, 0 in queue
+  Sent 27 messages, 0 notifications, 0 in queue
+  Minimum time between advertisement runs is 0 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 9
+  Update group: 0.2 Filter-group: 0.2  No Refresh request being processed
+  NEXT_HOP is always this router
+  AF-dependent capabilities:
+    Additional-paths Send: received
+    Additional-paths Receive: advertised
+    Extended Nexthop Encoding: advertised and received
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 2, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was not received during read-only mode
+  Last ack version 9, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: Receive
+  Send Multicast Attributes
+  Advertise routes with local-label via Unicast SAFI
+
+ For Address Family: VPNv4 Unicast
+  BGP neighbor version 9
+  Update group: 0.2 Filter-group: 0.1  No Refresh request being processed
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  1 accepted prefixes, 1 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 1, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 2097152
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was not received during read-only mode
+  Last ack version 9, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Send Multicast Attributes
+
+  Connections established 1; dropped 0
+  Local host: 2.2.2.2, Local port: 179, IF Handle: 0x00000000
+  Foreign host: 1.1.1.1, Foreign port: 35359
+  Last reset 00:00:00
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 4.4.4.4
+  BGP state = Established, up for 00:22:50
+  NSR State: None
+  Last read 00:00:12, Last read before reset 00:00:00
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:50, attempted 19, written 19
+  Second last write 00:01:50, attempted 19, written 19
+  Last write before reset 00:00:00, attempted 0, written 0
+  Second last write before reset 00:00:00, attempted 0, written 0
+  Last write pulse rcvd  Nov 26 01:53:35.636 last full not set pulse count 46
+  Last write pulse rcvd before reset 00:00:00
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:00:00, second last 00:00:00
+  Last KA expiry before reset 00:00:00, second last 00:00:00
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:00:00, second last 00:00:00
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+  Received 23 messages, 0 notifications, 0 in queue
+  Sent 26 messages, 0 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 9
+  Update group: 0.3 Filter-group: 0.1  No Refresh request being processed
+    Extended Nexthop Encoding: advertised
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is EBGP-R2-ECMP-IN
+  Policy for outgoing advertisements is PASS-ALL
+  1 accepted prefixes, 1 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 1, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 9, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 1; dropped 0
+  Local host: 10.0.24.1, Local port: 64159, IF Handle: 0x00000060
+  Foreign host: 10.0.24.2, Foreign port: 179
+  Last reset 00:00:00
+RP/0/0/CPU0:XR2#
+
+show route 2.2.2.2/32
+
+Thu Nov 26 01:53:48.715 UTC
+
+Routing entry for 2.2.2.2/32
+  Known via "local", distance 0, metric 0 (connected)
+  Installed Nov 26 01:30:53.509 for 00:22:55
+  Routing Descriptor Blocks
+    directly connected, via Loopback0
+      Route metric is 0
+  Redist Advertisers:
+    isis/CORE (protoid=5, clientid=19)
+
+RP/0/0/CPU0:XR2#
+
+show route 172.20.2.1/32
+
+Thu Nov 26 01:53:49.005 UTC
+
+Routing entry for 172.20.2.1/32
+  Known via "local", distance 0, metric 0 (connected)
+  Installed Nov 26 01:30:53.509 for 00:22:55
+  Routing Descriptor Blocks
+    directly connected, via Loopback100
+      Route metric is 0
+  No advertising protos. 
+RP/0/0/CPU0:XR2#
+
+show isis database detail
+
+Thu Nov 26 01:53:49.295 UTC
+
+IS-IS CORE (Level-2) Link State Database
+LSPID                 LSP Seq Num  LSP Checksum  LSP Holdtime  ATT/P/OL
+XR1.00-00             0x00000006   0x33f2        833             0/0/1
+  Area Address:   49.0001
+  Metric: 10         IS-Extended XR2.00
+  Metric: 100        IS-Extended XR2.00
+  Metric: 10         IS-Extended R1.00
+  NLPID:          0xcc
+  IP Address:     1.1.1.1
+  Router ID:      1.1.1.1
+  Metric: 0          IP-Extended 1.1.1.1/32
+  Metric: 10         IP-Extended 10.0.12.0/30
+  Metric: 100        IP-Extended 10.0.12.4/30
+  Metric: 10         IP-Extended 10.0.13.0/30
+  Hostname:       XR1
+  SID Binding:    3.3.3.3/32 F:0 M:0 S:0 D:0 A:0 Weight:0 Range:1
+  SID Binding:    4.4.4.4/32 F:0 M:0 S:0 D:0 A:0 Weight:0 Range:1
+  Router Cap:     1.1.1.1, D:0, S:0
+XR2.00-00           * 0x00000009   0x8ee6        827             0/0/0
+  Area Address:   49.0001
+  Metric: 10         IS-Extended R2.00
+  Metric: 10         IS-Extended XR1.00
+  NLPID:          0xcc
+  IP Address:     2.2.2.2
+  Router ID:      2.2.2.2
+  Metric: 0          IP-Extended 2.2.2.2/32
+  Metric: 10         IP-Extended 10.0.12.0/30
+  Metric: 100        IP-Extended 10.0.12.4/30
+  Metric: 10         IP-Extended 10.0.24.0/30
+  Hostname:       XR2
+  Router Cap:     2.2.2.2, D:0, S:0
+  Metric: 100        IS-Extended XR1.00
+R1.00-00              0x00000003   0x2854        892             0/0/0
+  Area Address:   49.0001
+  NLPID:          0xcc
+  Hostname:       R1
+  IP Address:     3.3.3.3
+  Metric: 10         IS-Extended XR1.00
+  Metric: 0          IP-Extended 3.3.3.3/32
+  Metric: 10         IP-Extended 10.0.13.0/30
+R2.00-00              0x00000003   0x8dd6        931             0/0/0
+  Area Address:   49.0001
+  NLPID:          0xcc
+  Hostname:       R2
+  IP Address:     4.4.4.4
+  Metric: 10         IS-Extended XR2.00
+  Metric: 0          IP-Extended 4.4.4.4/32
+  Metric: 10         IP-Extended 10.0.24.0/30
+
+ Total Level-2 LSP count: 4     Local Level-2 LSP count: 1
+RP/0/0/CPU0:XR2#
+
+show isis adjacency
+
+Thu Nov 26 01:53:49.605 UTC
+
+IS-IS CORE Level-2 adjacencies:
+System Id      Interface        SNPA           State Hold Changed  NSF IPv4 IPv6
+                                                                       BFD  BFD 
+R2             Gi0/0/0/1        *PtoP*         Up    28   00:22:55 Yes None None
+XR1            Gi0/0/0/0        *PtoP*         Up    25   00:21:10 Yes None None
+XR1            Gi0/0/0/2        *PtoP*         Up    27   00:21:10 Yes None None
+
+Total adjacency count: 3
+RP/0/0/CPU0:XR2#
+
+show configuration commit list
+
+Thu Nov 26 01:53:49.885 UTC
+SNo. Label/ID              User      Line                Client      Time Stamp
+~~~~ ~~~~~~~~              ~~~~      ~~~~                ~~~~~~      ~~~~~~~~~~
+1    1000000013            teste     con0_0_CPU0         CLI         Wed Nov 18 19:33:05 2026
+2    1000000012            teste     con0_0_CPU0         CLI         Wed Nov 18 19:32:44 2026
+3    1000000011            teste     con0_0_CPU0         CLI         Wed Nov 18 19:27:01 2026
+4    1000000010            teste     con0_0_CPU0         CLI         Tue Nov 17 05:26:55 2026
+5    1000000009            teste     con0_0_CPU0         CLI         Tue Nov 17 05:04:54 2026
+6    1000000008            teste     con0_0_CPU0         CLI         Tue Nov 17 05:02:29 2026
+7    1000000007            teste     con0_0_CPU0         CLI         Tue Nov 17 04:56:24 2026
+8    1000000006            teste     con0_0_CPU0         CLI         Tue Nov 17 02:41:23 2026
+9    1000000005            teste     con0_0_CPU0         CLI         Tue Nov 17 02:34:00 2026
+10   1000000004            teste     con0_0_CPU0         CLI         Tue Nov 17 02:22:38 2026
+11   1000000003            teste     con0_0_CPU0         CLI         Tue Nov 17 01:56:44 2026
+12   1000000002            teste     con0_0_CPU0         CLI         Tue Nov 17 01:48:34 2026
+13   1000000001            teste     con0_0_CPU0         CLI         Mon Nov 16 20:41:04 2026
+RP/0/0/CPU0:XR2#

@@ -1,0 +1,431 @@
+terminal length 0
+R1#
+
+terminal width 512
+R1#
+
+show running-config
+Building configuration...
+
+Current configuration : 1362 bytes
+!
+! Last configuration change at 01:46:01 UTC Thu Nov 26 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+mpls label protocol ldp
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+!
+interface FastEthernet0/0
+ description LINK-TO-XR1
+ ip address 10.0.13.1 255.255.255.252
+ ip router isis CORE
+ duplex full
+ mpls ip
+ isis network point-to-point 
+ isis metric 10 level-2
+!
+router isis CORE
+ net 49.0001.0000.0003.0003.00
+ is-type level-2-only
+ metric-style wide
+ passive-interface Loopback0
+!
+router bgp 65000
+ bgp router-id 3.3.3.3
+ bgp log-neighbor-changes
+ neighbor 1.1.1.1 remote-as 65000
+ neighbor 1.1.1.1 update-source Loopback0
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 2.2.2.2 255.255.255.255 10.0.13.2
+ip route 198.51.100.0 255.255.255.0 Null0
+!
+!
+ip prefix-list LAB16-PFX seq 5 permit 198.51.100.0/24
+!
+route-map LAB16-COMM permit 10
+ match ip address prefix-list LAB16-PFX
+ set community 4266459336 additive
+!
+route-map LAB16-COMM permit 20
+!
+mpls ldp router-id Loopback0 force
+!
+!
+control-plane
+!
+!
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+R1#
+
+show ip bgp summary
+BGP router identifier 3.3.3.3, local AS number 65000
+BGP table version is 11, main routing table version 11
+2 network entries using 288 bytes of memory
+2 path entries using 160 bytes of memory
+2/2 BGP path/bestpath attribute entries using 272 bytes of memory
+1 BGP rrinfo entries using 24 bytes of memory
+1 BGP AS-PATH entries using 24 bytes of memory
+1 BGP extended community entries using 24 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 792 total bytes of memory
+BGP activity 6/4 prefixes, 8/6 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+1.1.1.1         4        65000       8       7       11    0    0 00:03:32        2
+R1#
+
+show ip bgp 172.20.2.1
+BGP routing table entry for 172.20.2.1/32, version 11
+Paths: (1 available, best #1, table default)
+  Not advertised to any peer
+  Refresh Epoch 1
+  Local
+    2.2.2.2 from 1.1.1.1 (1.1.1.1)
+      Origin IGP, metric 0, localpref 100, valid, internal, best
+      Extended Community: 0x30B:0:100
+      Originator: 2.2.2.2, Cluster list: 1.1.1.1
+      rx pathid: 0, tx pathid: 0x0
+R1#
+
+show ip bgp neighbors
+BGP neighbor is 1.1.1.1,  remote AS 65000, internal link
+  BGP version 4, remote router ID 1.1.1.1
+  BGP state = Established, up for 00:03:33
+  Last read 00:00:49, last write 00:00:43, hold time is 180, keepalive interval is 60 seconds
+  Neighbor sessions:
+    1 active, is not multisession capable (disabled)
+  Neighbor capabilities:
+    Route refresh: advertised and received(new)
+    Four-octets ASN Capability: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Enhanced Refresh Capability: advertised
+    Multisession Capability: 
+    Stateful switchover support enabled: NO for session 1
+  Message statistics:
+    InQ depth is 0
+    OutQ depth is 0
+    
+                         Sent       Rcvd
+    Opens:                  1          1
+    Notifications:          0          0
+    Updates:                1          3
+    Keepalives:             5          4
+    Route Refresh:          0          0
+    Total:                  7          8
+  Default minimum time between advertisement runs is 0 seconds
+
+ For address family: IPv4 Unicast
+  Additional Paths send capability: received
+  Session: 1.1.1.1
+  BGP table version 11, neighbor version 11/0
+  Output queue size : 0
+  Index 6, Advertise bit 0
+  6 update-group member
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               0          2 (Consumes 160 bytes)
+    Prefixes Total:                 0          2
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          2
+    Used as multipath:            n/a          0
+
+                                   Outbound    Inbound
+  Local Policy Denied Prefixes:    --------    -------
+    Bestpath from this peer:              2        n/a
+    Total:                                2          0
+  Number of NLRIs in the update sent: max 0, min 0
+  Last detected as dynamic slow peer: never
+  Dynamic slow peer recovered: never
+  Refresh Epoch: 1
+  Last Sent Refresh Start-of-rib: never
+  Last Sent Refresh End-of-rib: never
+  Last Received Refresh Start-of-rib: never
+  Last Received Refresh End-of-rib: never
+				       Sent	  Rcvd
+	Refresh activity:	       ----	  ----
+	  Refresh Start-of-RIB          0          0
+	  Refresh End-of-RIB            0          0
+
+  Address tracking is enabled, the RIB does have a route to 1.1.1.1
+  Connections established 6; dropped 5
+  Last reset 00:03:41, due to Cluster ID changed of session 1
+  Transport(tcp) path-mtu-discovery is enabled
+  Graceful-Restart is disabled
+Connection state is ESTAB, I/O status: 1, unread input bytes: 0        
+Connection is ECN Disabled
+Mininum incoming TTL 0, Outgoing TTL 255
+Local host: 3.3.3.3, Local port: 13992
+Foreign host: 1.1.1.1, Foreign port: 179
+Connection tableid (VRF): 0
+
+Enqueued packets for retransmit: 0, input: 0  mis-ordered: 0 (0 bytes)
+
+Event Timers (current time is 0x13D974):
+Timer          Starts    Wakeups            Next
+Retrans             7          1             0x0
+TimeWait            0          0             0x0
+AckHold             5          4             0x0
+SendWnd             0          0             0x0
+KeepAlive           0          0             0x0
+GiveUp              0          0             0x0
+PmtuAger            1          0        0x19B868
+DeadWait            0          0             0x0
+Linger              0          0             0x0
+
+iss:  338253177  snduna:  338253353  sndnxt:  338253353     sndwnd:  32650
+irs:  226617875  rcvnxt:  226618208  rcvwnd:      16052  delrcvwnd:    332
+
+SRTT: 154 ms, RTTO: 1310 ms, RTV: 1156 ms, KRTT: 0 ms
+minRTT: 52 ms, maxRTT: 400 ms, ACK hold: 200 ms
+Status Flags: none
+Option Flags: higher precendence, nagle, path mtu capable
+
+Datagrams (max data segment is 1240 bytes):
+Rcvd: 11 (out of order: 0), with data: 5, total data bytes: 332
+Sent: 13 (retransmit: 1 fastretransmit: 0),with data: 7, total data bytes: 175
+
+
+R1#
+
+show ip route 2.2.2.2
+Routing entry for 2.2.2.2/32
+  Known via "static", distance 1, metric 0
+  Routing Descriptor Blocks:
+  * 10.0.13.2
+      Route metric is 0, traffic share count is 1
+R1#
+
+show ip route 172.20.2.1
+Routing entry for 172.20.2.1/32
+  Known via "bgp 65000", distance 200, metric 0, type internal
+  Last update from 2.2.2.2 00:03:30 ago
+  Routing Descriptor Blocks:
+  * 2.2.2.2, from 1.1.1.1, 00:03:30 ago
+      Route metric is 0, traffic share count is 1
+      AS Hops 0
+      MPLS label: none
+R1#
+
+show isis database detail
+
+Tag CORE:
+IS-IS Level-2 Link State Database:
+LSPID                 LSP Seq Num  LSP Checksum  LSP Holdtime      ATT/P/OL
+XR1.00-00             0x00000006   0x33F2        913               0/0/1
+  Area Address: 49.0001
+  Metric: 10         IS-Extended XR2.00
+  Metric: 100        IS-Extended XR2.00
+  Metric: 10         IS-Extended R1.00
+  NLPID:        0xCC 
+  IP Address:   1.1.1.1
+  Router ID:    1.1.1.1
+  Metric: 0          IP 1.1.1.1/32
+  Metric: 10         IP 10.0.12.0/30
+  Metric: 100        IP 10.0.12.4/30
+  Metric: 10         IP 10.0.13.0/30
+  Hostname: XR1
+  Code:   149 Length: 17
+  Code:   149 Length: 17
+    Router Capability -- router id: 1.1.1.1, flag: 0
+XR2.00-00             0x00000009   0x8EE6        905               0/0/0
+  Area Address: 49.0001
+  Metric: 10         IS-Extended R2.00
+  Metric: 10         IS-Extended XR1.00
+  NLPID:        0xCC 
+  IP Address:   2.2.2.2
+  Router ID:    2.2.2.2
+  Metric: 0          IP 2.2.2.2/32
+  Metric: 10         IP 10.0.12.0/30
+  Metric: 100        IP 10.0.12.4/30
+  Metric: 10         IP 10.0.24.0/30
+  Hostname: XR2
+    Router Capability -- router id: 2.2.2.2, flag: 0
+  Metric: 100        IS-Extended XR1.00
+R1.00-00            * 0x00000003   0x2854        971               0/0/0
+  Area Address: 49.0001
+  NLPID:        0xCC 
+  Hostname: R1
+  IP Address:   3.3.3.3
+  Metric: 10         IS-Extended XR1.00
+  Metric: 0          IP 3.3.3.3/32
+  Metric: 10         IP 10.0.13.0/30
+R2.00-00              0x00000003   0x8DD6        1001              0/0/0
+  Area Address: 49.0001
+  NLPID:        0xCC 
+  Hostname: R2
+  IP Address:   4.4.4.4
+  Metric: 10         IS-Extended XR2.00
+  Metric: 0          IP 4.4.4.4/32
+  Metric: 10         IP 10.0.24.0/30
+R1#
+
+show startup-config
+Using 1358 out of 129016 bytes
+!
+! Last configuration change at 18:52:35 UTC Wed Nov 18 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+mpls label protocol ldp
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+!
+interface FastEthernet0/0
+ description LINK-TO-XR1
+ ip address 10.0.13.1 255.255.255.252
+ ip router isis CORE
+ duplex full
+ mpls ip
+ isis network point-to-point 
+ isis metric 10 level-2
+!
+router isis CORE
+ net 49.0001.0000.0003.0003.00
+ is-type level-2-only
+ metric-style wide
+ passive-interface Loopback0
+!
+router bgp 65101
+ bgp log-neighbor-changes
+ network 198.51.100.0
+ neighbor 10.0.13.2 remote-as 65000
+ neighbor 10.0.13.2 send-community
+ neighbor 10.0.13.2 route-map LAB16-COMM out
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 198.51.100.0 255.255.255.0 Null0
+!
+!
+ip prefix-list LAB16-PFX seq 5 permit 198.51.100.0/24
+!
+route-map LAB16-COMM permit 10
+ match ip address prefix-list LAB16-PFX
+ set community 4266459336 additive
+!
+route-map LAB16-COMM permit 20
+!
+mpls ldp router-id Loopback0 force
+!
+!
+control-plane
+!
+!
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+R1#

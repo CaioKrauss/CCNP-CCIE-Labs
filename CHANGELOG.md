@@ -1,5 +1,12 @@
 # Documentation Changes
 
+## 2026-11-25 — LAB 20 Advanced Route Reflection
+
+- Collected four real running-configs and live RR/IS-IS evidence; preserved historical user CLI separately.
+- Verified Originator-ID/Cluster-List and historical cluster-test disappearance/recovery; marked missing Originator-ID rejection evidence.
+- Recorded temporary R1 AS65000/static workaround and XR1 OL=1 without explicit set-overload-bit.
+- Verified empty-candidate XR commits and R2 write memory; preserved R1 pre-LAB20 startup without saving its temporary state.
+
 ## 2026-11-18 — LAB 19 ADD-PATH + Route Reflection
 
 - Published four live running-configs, two matching IOS startup-configs, hashes and persistence responses.
