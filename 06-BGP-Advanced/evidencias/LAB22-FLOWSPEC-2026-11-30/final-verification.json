@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "timezone": "America/Sao_Paulo",
+  "devices": [
+    "XR1",
+    "XR2",
+    "R1",
+    "R2"
+  ],
+  "all_running_collected": true,
+  "persistence_verified": true,
+  "xr": "Empty exclusive candidates; No configuration changes to commit; running unchanged",
+  "ios": "write memory [OK]; startup equals running; running unchanged",
+  "flowspec_changed": false,
+  "local_install_retried": false,
+  "dataplane_drop_demonstrated": false,
+  "initial_R2_failure": "Superseded by R2-retry-transcript.json and R2-persistence.json",
+  "sha256": {
+    "R1-running.cfg": "35a7935d2330ed9439fa676883f4300a99a45bc8e342cb4618772db3fd666335",
+    "R2-running.cfg": "9bc460e183d38305c011955d1cb619c2eae6869a79f05cf58e4bc1281acbb171",
+    "XR1-running.cfg": "572c957b956413e126885a36d9532009ba839a7b824d074c55d55e9b4d1b4fe1",
+    "XR2-running.cfg": "945bc88791904817230b7670a5083574e44a52d6d332910481003d2dc652e0d9",
+    "R1-startup.cfg": "35a7935d2330ed9439fa676883f4300a99a45bc8e342cb4618772db3fd666335",
+    "R2-startup.cfg": "9bc460e183d38305c011955d1cb619c2eae6869a79f05cf58e4bc1281acbb171"
+  }
+}

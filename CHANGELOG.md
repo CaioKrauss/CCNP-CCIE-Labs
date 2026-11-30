@@ -1,5 +1,13 @@
 # Documentation Changes
 
+## 2026-11-30 — LAB 22 BGP FlowSpec
+
+- Preserved historical user CLI and freshly collected four running-configs, two startup-configs and persistence responses.
+- Confirmed IPv4 FlowSpec negotiation, XR1 generation/advertisement and XR2 reception of UDP/53 rule for 198.51.100.77/32.
+- Recorded XR1 first-policy Null-object error as user-reported history and XR2 raw local-install rejection (FS MGR: Not supported).
+- Control plane validated; packet drop NOT demonstrated on the tested XRv 6.3.1. No rule change or local-install retry.
+
+
 ## 2026-11-25 — LAB 20 Advanced Route Reflection
 
 - Collected four real running-configs and live RR/IS-IS evidence; preserved historical user CLI separately.

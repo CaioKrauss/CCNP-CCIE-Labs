@@ -7,6 +7,8 @@
 | [18 — BGP PIC Edge / Core](LAB18-BGP-PIC-EDGE-CORE-IOSXR.md) | Installed BGP backup and Local-LFA transport protection | Historical Core CEF failover; live restored state and four saved configs; timing unmeasured |
 | [19 — ADD-PATH + Route Reflection](LAB19-BGP-ADD-PATH-RR-IOSXR.md) | Negotiated Send/Receive and alternate path visibility | Historical failover/recovery; current Path ID 3, single CEF exit and four saved configs |
 | [20 — Advanced Route Reflection](LAB20-BGP-ROUTE-REFLECTION-ADVANCED.md) | Originator-ID, Cluster-List and loop prevention | Four real configs; cluster rejection/recovery; temporary R1 state and unresolved XR1 OL-bit; Originator rejection evidence pending |
+| [21 — BGP RTBH](LAB21-BGP-RTBH.md) | Community-triggered discard and withdrawal | Historical XR2 Null0; four saved configs and live recovery; historical direct evidence partial |
+| [22 — BGP FlowSpec](LAB22-BGP-FLOWSPEC.md) | Destination/UDP/53 rule distribution | Control plane validated; local install unsupported; packet drop NOT demonstrated; four saved configs |
 
 [Original CLI](evidencias/LAB16-BGP-2026-11-17/CLI-OBSERVED.md) · [Shared XR configs](../03-Segment-Routing/configs/LABS12-16-2026-11-17/README.md)
 

@@ -1,0 +1,5 @@
+{
+  "terminal length 0": "\nR2>terminal length 0\nR2>",
+  "terminal width 512": "terminal width 512\nR2>",
+  "show running-config": "show running-config\n         ^\n% Invalid input detected at '^' marker.\n\nR2>"
+}
