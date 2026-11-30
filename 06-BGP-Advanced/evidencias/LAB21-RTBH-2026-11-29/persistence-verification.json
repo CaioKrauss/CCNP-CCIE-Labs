@@ -1,0 +1,29 @@
+{
+  "devices": [
+    {
+      "device": "XR1",
+      "saved": true,
+      "running_unchanged": true,
+      "method": "exclusive empty candidate; commit no changes"
+    },
+    {
+      "device": "XR2",
+      "saved": true,
+      "running_unchanged": true,
+      "method": "exclusive empty candidate; commit no changes"
+    },
+    {
+      "device": "R1",
+      "saved": true,
+      "running_unchanged": true,
+      "method": "write memory [OK]; startup equals running"
+    },
+    {
+      "device": "R2",
+      "saved": true,
+      "running_unchanged": true,
+      "method": "write memory [OK]; startup equals running"
+    }
+  ],
+  "trigger_replayed": false
+}

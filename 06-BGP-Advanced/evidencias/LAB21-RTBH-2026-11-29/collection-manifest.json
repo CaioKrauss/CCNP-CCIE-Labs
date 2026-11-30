@@ -1,0 +1,34 @@
+{
+  "devices": [
+    {
+      "device": "XR1",
+      "collected_at": "2026-11-29T22:35:34.042422-03:00",
+      "complete": true,
+      "saved": false,
+      "sha256": "b69a641d711585959d6d81cc564e2366fa03291ec99dc9bdc466fed39f764e48"
+    },
+    {
+      "device": "XR2",
+      "collected_at": "2026-11-29T22:35:38.502178-03:00",
+      "complete": true,
+      "saved": false,
+      "sha256": "342ff9d719f6f7314d97616642c59be7c1089b13abc45a48710abe4b6b5edd5a"
+    },
+    {
+      "device": "R1",
+      "collected_at": "2026-11-29T22:35:42.735008-03:00",
+      "complete": true,
+      "saved": false,
+      "sha256": "ab58b438bb71f18fa27004d7628c829286526b984af716b90209ecc594b81201"
+    },
+    {
+      "device": "R2",
+      "collected_at": "2026-11-29T22:35:47.157296-03:00",
+      "complete": true,
+      "saved": false,
+      "sha256": "c7b004088f8d114c17645302bf1381853a8ca4daf93af9368d54f234d27d9ba9"
+    }
+  ],
+  "rejection_tests_repeated": false,
+  "routing_changes": false
+}
