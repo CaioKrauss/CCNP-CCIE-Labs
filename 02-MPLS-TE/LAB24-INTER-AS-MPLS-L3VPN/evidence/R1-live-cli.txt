@@ -1,0 +1,419 @@
+===== terminal length 0 =====
+terminal length 0
+R1#
+
+===== terminal width 512 =====
+terminal width 512
+R1#
+
+===== show running-config =====
+show running-config
+Building configuration...
+
+Current configuration : 2915 bytes
+!
+! Last configuration change at 02:33:36 UTC Tue Dec 1 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+ip vrf INTER-AS-LAB
+ rd 65101:124
+ route-target export 65000:124
+ route-target import 65000:124
+!
+ip vrf OPTION-C
+ rd 65101:300
+ route-target export 65000:300
+ route-target import 65000:300
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+mpls label protocol ldp
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+!
+interface Loopback124
+ ip vrf forwarding INTER-AS-LAB
+ ip address 192.0.2.1 255.255.255.255
+!
+interface Loopback300
+ ip vrf forwarding OPTION-C
+ ip address 192.0.2.11 255.255.255.255
+!
+interface FastEthernet0/0
+ description LINK-TO-XR1
+ ip address 10.0.13.1 255.255.255.252
+ ip router isis CORE
+ duplex full
+ mpls ip
+ mpls bgp forwarding
+ isis network point-to-point 
+ isis metric 10 level-2
+!
+interface FastEthernet0/0.124
+ encapsulation dot1Q 124
+ ip vrf forwarding INTER-AS-LAB
+ ip address 10.124.0.1 255.255.255.252
+!
+router isis CORE
+ net 49.0001.0000.0003.0003.00
+ is-type level-2-only
+ metric-style wide
+ passive-interface Loopback0
+!
+router bgp 65101
+ bgp log-neighbor-changes
+ neighbor 4.4.4.4 remote-as 65102
+ neighbor 4.4.4.4 ebgp-multihop 10
+ neighbor 4.4.4.4 update-source Loopback0
+ neighbor 10.0.13.2 remote-as 65000
+ !
+ address-family ipv4
+  network 198.51.100.0
+  no neighbor 4.4.4.4 activate
+  neighbor 10.0.13.2 activate
+  neighbor 10.0.13.2 send-community
+  neighbor 10.0.13.2 route-map LAB16-COMM out
+  neighbor 10.0.13.2 send-label
+ exit-address-family
+ !
+ address-family vpnv4
+  neighbor 4.4.4.4 activate
+  neighbor 4.4.4.4 send-community extended
+  neighbor 10.0.13.2 activate
+  neighbor 10.0.13.2 send-community extended
+ exit-address-family
+ !
+ address-family ipv4 vrf INTER-AS-LAB
+  network 192.0.2.1 mask 255.255.255.255
+  neighbor 10.124.0.2 remote-as 65000
+  neighbor 10.124.0.2 activate
+ exit-address-family
+ !
+ address-family ipv4 vrf OPTION-C
+  network 192.0.2.11 mask 255.255.255.255
+ exit-address-family
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 198.51.100.0 255.255.255.0 Null0
+!
+!
+ip prefix-list LAB16-PFX seq 5 permit 198.51.100.0/24
+!
+ip prefix-list LAB21-RTBH seq 5 permit 198.51.100.77/32
+!
+route-map LAB21-RTBH-OUT permit 10
+ match ip address prefix-list LAB21-RTBH
+ set community 4259840666 additive
+!
+route-map LAB21-RTBH-OUT permit 20
+!
+route-map LAB16-COMM permit 5
+ match ip address prefix-list LAB21-RTBH
+ set community 4259840666 additive
+!
+route-map LAB16-COMM permit 10
+ match ip address prefix-list LAB16-PFX
+ set community 4266459336 additive
+!
+route-map LAB16-COMM permit 20
+!
+mpls ldp router-id Loopback0 force
+!
+!
+control-plane
+!
+!
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+R1#
+
+===== show startup-config =====
+show startup-config
+Using 1612 out of 129016 bytes
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+mpls label protocol ldp
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+!
+interface FastEthernet0/0
+ description LINK-TO-XR1
+ ip address 10.0.13.1 255.255.255.252
+ ip router isis CORE
+ duplex full
+ mpls ip
+ isis network point-to-point 
+ isis metric 10 level-2
+!
+router isis CORE
+ net 49.0001.0000.0003.0003.00
+ is-type level-2-only
+ metric-style wide
+ passive-interface Loopback0
+!
+router bgp 65101
+ bgp log-neighbor-changes
+ network 198.51.100.0
+ neighbor 10.0.13.2 remote-as 65000
+ neighbor 10.0.13.2 send-community
+ neighbor 10.0.13.2 route-map LAB16-COMM out
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip route 198.51.100.0 255.255.255.0 Null0
+!
+!
+ip prefix-list LAB16-PFX seq 5 permit 198.51.100.0/24
+!
+ip prefix-list LAB21-RTBH seq 5 permit 198.51.100.77/32
+!
+route-map LAB21-RTBH-OUT permit 10
+ match ip address prefix-list LAB21-RTBH
+ set community 4259840666 additive
+!
+route-map LAB21-RTBH-OUT permit 20
+!
+route-map LAB16-COMM permit 5
+ match ip address prefix-list LAB21-RTBH
+ set community 4259840666 additive
+!
+route-map LAB16-COMM permit 10
+ match ip address prefix-list LAB16-PFX
+ set community 4266459336 additive
+!
+route-map LAB16-COMM permit 20
+!
+mpls ldp router-id Loopback0 force
+!
+!
+control-plane
+!
+!
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+end
+
+R1#
+
+===== show ip bgp vpnv4 all summary =====
+show ip bgp vpnv4 all summary
+BGP router identifier 3.3.3.3, local AS number 65101
+BGP table version is 40, main routing table version 40
+12 network entries using 1872 bytes of memory
+15 path entries using 1200 bytes of memory
+8/6 BGP path/bestpath attribute entries using 1152 bytes of memory
+2 BGP AS-PATH entries using 48 bytes of memory
+2 BGP extended community entries using 48 bytes of memory
+0 BGP route-map cache entries using 0 bytes of memory
+0 BGP filter-list cache entries using 0 bytes of memory
+BGP using 4320 total bytes of memory
+BGP activity 23/8 prefixes, 37/19 paths, scan interval 60 secs
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+4.4.4.4         4        65102      31      41       40    0    0 00:21:24        2
+10.0.13.2       4        65000      45      42       40    0    0 00:26:24        3
+10.124.0.2      4        65000      85      87       40    0    0 01:07:27        3
+R1#
+
+===== show ip bgp vpnv4 all =====
+show ip bgp vpnv4 all
+BGP table version is 40, local router ID is 3.3.3.3
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:124
+ *>  10.124.0.0/30    10.0.13.2                0             0 65000 ?
+ *>  192.0.2.2/32     10.0.13.2                0             0 65000 ?
+Route Distinguisher: 65000:125
+ *>  192.0.2.3/32     10.0.13.2                              0 65000 ?
+Route Distinguisher: 65101:124 (default for vrf INTER-AS-LAB)
+ r>
+
+===== show ip route vrf INTER-AS-LAB =====
+show ip route vrf INTER-AS-LAB
+
+Routing Table: INTER-AS-LAB
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.124.0.0/30 is directly connected, FastEthernet0/0.124
+L        10.124.0.1/32 is directly connected, FastEthernet0/0.124
+      192.0.2.0/32 is subnetted, 4 subnets
+C        192.0.2.1 is directly connected, Loopback124
+B        192.0.2.2 [20/0] via 10.0.13.2, 00:26:21
+B        192.0.2.3 [20/0] via 10.0.13.2, 00:26:21
+B        192.0.2.4 [20/0] via 4.4.4.4, 00:21:26
+R1#
+
+===== show ip route vrf OPTION-C =====
+show ip route vrf OPTION-C
+
+Routing Table: OPTION-C
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       + - replicated route, % - next hop override
+
+Gateway of last resort is not set
+
+      192.0.2.0/32 is subnetted, 2 subnets
+C        192.0.2.11 is directly connected, Loopback300
+B        192.0.2.22 [20/0] via 4.4.4.4, 00:16:50
+R1#
+
+===== show mpls forwarding-table =====
+show mpls forwarding-table
+Local      Outgoing   Prefix           Bytes Label   Outgoing   Next Hop    
+Label      Label      or Tunnel Id     Switched      interface              
+16         Pop Label  1.1.1.1/32       0             Fa0/0      10.0.13.2   
+17         Pop Label  10.0.12.0/30     0             Fa0/0      10.0.13.2   
+18         Pop Label  10.0.12.4/30     0             Fa0/0      10.0.13.2   
+19         24008      2.2.2.2/32       0             Fa0/0      10.0.13.2   
+20         24009      4.4.4.4/32       0             Fa0/0      10.0.13.2   
+21         24007      10.0.24.0/30     0             Fa0/0      10.0.13.2   
+22         Pop Label  10.0.13.2/32     0             Fa0/0      10.0.13.2   
+23         Pop Label  192.0.2.1/32[V]  1000          aggregate/INTER-AS-LAB 
+25         Pop Label  192.0.2.11/32[V] 1500          aggregate/OPTION-C 
+26         23         65102:300:192.0.2.22/32   \
+                                       0             Fa0/0      10.0.13.2   
+27         24017      65000:125:192.0.2.3/32   \
+                                       0             Fa0/0      10.0.13.2   
+28         24015      65000:124:10.124.0.0/30   \
+                                       0             Fa0/0      10.0.13.2   
+29         24015      65000:124:192.0.2.2/32   \
+                                       0             Fa0/0      10.0.13.2   
+30         22         65102:124:192.0.2.4/32   \
+                                       0             Fa0/0      10.0.13.2   
+R1#
+
+===== show ip interface brief =====
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        10.0.13.1       YES NVRAM  up                    up      
+FastEthernet0/0.124    10.124.0.1      YES manual up                    up      
+Loopback0              3.3.3.3         YES NVRAM  up                    up      
+Loopback124            192.0.2.1       YES manual up                    up      
+Loopback300            192.0.2.11      YES manual up                    up      
+R1#

@@ -1,0 +1,54 @@
+Collection: 2026-12-01T00:17:35.904865-03:00
+
+===== terminal length 0 =====
+terminal length 0
+
+Tue Dec  1 03:17:34.278 UTC
+RP/0/0/CPU0:XR1#
+
+===== terminal width 512 =====
+terminal width 512
+
+Tue Dec  1 03:17:34.548 UTC
+RP/0/0/CPU0:XR1#
+
+===== show bgp vpnv4 unicast =====
+show bgp vpnv4 unicast
+
+Tue Dec  1 03:17:34.818 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0   RD version: 0
+BGP main routing table version 36
+BGP NSR Initial initsync version 7 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:1 (default for vrf SRTE-LAB)
+*> 172.20.200.1/32    0.0.0.0                  0         32768 ?
+*>i172.20.200.2/32    2.2.2.2                  0    100      0 ?
+Route Distinguisher: 65000:2
+*>i172.20.200.2/32    2.2.2.2                  0    100      0 ?
+Route Distinguisher: 65000:124 (default for vrf INTER-AS-LAB)
+*> 10.124.0.0/30      0.0.0.0                  0         32768 ?
+*> 192.0.2.1/32       10.0.13.1                0             0 65101 i
+*                     10.124.0.1               0             0 65101 i
+*> 192.0.2.2/32       0.0.0.0                  0         32768 ?
+*>i192.0.2.3/32       2.2.2.2                  0    100      0 ?
+*> 192.0.2.4/32       10.0.13.1                              0 65101 65102 i
+*                     10.124.0.1                             0 65101 65102 i
+Route Distinguisher: 65000:125
+*>i192.0.2.3/32       2.2.2.2                  0    100      0 ?
+Route Distinguisher: 65101:124
+*> 192.0.2.1/32       10.0.13.1                0             0 65101 i
+Route Distinguisher: 65102:124
+*> 192.0.2.4/32       10.0.13.1                              0 65101 65102 i
+
+Processed 11 prefixes, 13 paths
+RP/0/0/CPU0:XR1#

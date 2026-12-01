@@ -1,0 +1,42 @@
+Collection: 2026-12-01T00:17:33.628861-03:00
+
+===== terminal length 0 =====
+terminal length 0
+R1#
+
+===== terminal width 512 =====
+terminal width 512
+R1#
+
+===== show ip bgp vpnv4 all =====
+show ip bgp vpnv4 all
+BGP table version is 40, local router ID is 3.3.3.3
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:124
+ *>  10.124.0.0/30    10.0.13.2                0             0 65000 ?
+ *>  192.0.2.2/32     10.0.13.2                0             0 65000 ?
+Route Distinguisher: 65000:125
+ *>  192.0.2.3/32     10.0.13.2                              0 65000 ?
+Route Distinguisher: 65101:124 (default for vrf INTER-AS-LAB)
+ r>  10.124.0.0/30    10.0.13.2                0             0 65000 ?
+ r                    10.124.0.2               0             0 65000 ?
+ *>  192.0.2.1/32     0.0.0.0                  0         32768 i
+ *>  192.0.2.2/32     10.0.13.2                0             0 65000 ?
+ *                    10.124.0.2               0             0 65000 ?
+ *>  192.0.2.3/32     10.0.13.2                              0 65000 ?
+ *                    10.124.0.2                             0 65000 ?
+ *>  192.0.2.4/32     4.4.4.4                  0             0 65102 i
+Route Distinguisher: 65101:300 (default for vrf OPTION-C)
+ *>  192.0.2.11/32    0.0.0.0                  0         32768 i
+ *>  192.0.2.22/32    4.4.4.4                  0             0 65102 i
+Route Distinguisher: 65102:124
+ *>  192.0.2.4/32     4.4.4.4                  0             0 65102 i
+Route Distinguisher: 65102:300
+ *>  192.0.2.22/32    4.4.4.4                  0             0 65102 i
+R1#

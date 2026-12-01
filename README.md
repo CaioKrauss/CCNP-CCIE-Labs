@@ -29,6 +29,7 @@ I use this repository to document **what I configured, what I tested, what I obs
 | [20 — Advanced Route Reflection](06-BGP-Advanced/LAB20-BGP-ROUTE-REFLECTION-ADVANCED.md) | Originator-ID, Cluster-List and loop prevention | Four real configs; cluster rejection/recovery; temporary R1 state and unresolved XR1 OL-bit; Originator rejection evidence pending |
 | [21 — BGP RTBH](06-BGP-Advanced/LAB21-BGP-RTBH.md) | Community-triggered discard, export containment and withdrawal | Four live saved configs; historical XR2 Null0 and live /24 recovery; direct R1/XR1 active evidence incomplete |
 | [22 — BGP FlowSpec](06-BGP-Advanced/LAB22-BGP-FLOWSPEC.md) | Rule distribution vs local enforcement | Control plane validated; XRv 6.3.1 local install unsupported; packet drop NOT demonstrated; four live saved configs |
+| [24 — Inter-AS MPLS L3VPN](02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/) | Options A/B, VPNv4 next-hop recursion and adapted C over IS-IS/LDP/SRMS | Historical A success and B/C bidirectional 5/5; four live configs; IOS startup stale and four XR2 policies missing |
 
 [Shared night-lab snapshot and temporal coverage](03-Segment-Routing/evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md). Partial entries describe evidence coverage, not an inferred test failure.
 

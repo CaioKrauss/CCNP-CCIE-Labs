@@ -1,5 +1,12 @@
 # Documentation Changes
 
+## 2026-12-01 — LAB 24 Inter-AS MPLS L3VPN
+
+- Recovered historical Option A/B/C CLI from Análise BGP LU; documented both Option B recursion fixes and adapted C transport recovery.
+- Published four live running-configs, two IOS startup-configs, full VPNv4 supplements, persistence evidence and hashes.
+- Recorded stale R1/R2 startup and four referenced-but-missing XR2 policies; no routing changes, save, commit or failure replay.
+- Preserved earlier labs; classic inter-AS BGP-LU Option C remains unvalidated.
+
 ## 2026-11-30 — LAB 22 BGP FlowSpec
 
 - Preserved historical user CLI and freshly collected four running-configs, two startup-configs and persistence responses.

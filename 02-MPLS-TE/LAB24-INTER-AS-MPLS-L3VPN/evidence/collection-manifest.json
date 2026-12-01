@@ -1,0 +1,46 @@
+{
+  "collection_date_local": "2026-12-01",
+  "timezone": "America/Sao_Paulo",
+  "routing_changes": false,
+  "save_or_commit_executed": false,
+  "new_ping_tests": false,
+  "devices": [
+    {
+      "device": "R1",
+      "source_collection": "20261201-000550",
+      "running_complete": true,
+      "original_running_sha256": "fc21a9f6dfbb82ce0c42a8f00189d9d82a0b243f9d70b594a38a20408ff8feeb",
+      "startup_matches_running": false,
+      "lab24_present_in_startup": false,
+      "initial_responses_without_expected_terminal_prompt": [
+        "show ip bgp vpnv4 all"
+      ]
+    },
+    {
+      "device": "R2",
+      "source_collection": "20261201-000550",
+      "running_complete": true,
+      "original_running_sha256": "066ee967ee0c091273cd1fc36d0042edbdebe77fc06c50d0e62cc7b90f268ebb",
+      "startup_matches_running": false,
+      "lab24_present_in_startup": false,
+      "initial_responses_without_expected_terminal_prompt": []
+    },
+    {
+      "device": "XR1",
+      "source_collection": "20261201-000615",
+      "running_complete": true,
+      "original_running_sha256": "89559408662ce05b24bc556ae65aecf307b37f6dbe72c57d3a4043f094999134",
+      "persistent_diff_empty": true,
+      "initial_responses_without_expected_terminal_prompt": []
+    },
+    {
+      "device": "XR2",
+      "source_collection": "20261201-000615",
+      "running_complete": true,
+      "original_running_sha256": "f4d42f31b814cbf0166fb8ba9445261aa3b2427397d31865010fed17c9b8a3eb",
+      "persistent_diff_empty": true,
+      "initial_responses_without_expected_terminal_prompt": []
+    }
+  ],
+  "vpnv4_supplement": "Separate timestamped files recollect all four VPNv4 tables with exact hostname prompt matching; original partial table responses retained."
+}
