@@ -1,0 +1,129 @@
+Fonte: saídas fornecidas pelo usuário na conversa Análise BGP LU.
+Horários originais dos consoles preservados. Não são comandos executados pela coleta atual.
+
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#ping sr-mpls 2.2.2.2/32
+Thu Dec  3 01:26:50.359 UTC
+
+Sending 5, 100-byte MPLS Echos to 2.2.2.2/32,
+      timeout is 2 seconds, send interval is 0 msec:
+
+Codes: '!' - success, 'Q' - request not sent, '.' - timeout,
+  'L' - labeled output interface, 'B' - unlabeled output interface, 
+  'D' - DS Map mismatch, 'F' - no FEC mapping, 'f' - FEC mismatch,
+  'M' - malformed request, 'm' - unsupported tlvs, 'N' - no rx label, 
+  'P' - no rx intf label prot, 'p' - premature termination of LSP, 
+  'R' - transit router, 'I' - unknown upstream index,
+  'X' - unknown return code, 'x' - return code 0
+
+Type escape sequence to abort.
+
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/10 ms
+RP/0/0/CPU0:XR1#
+
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#ping sr-mpls 1.1.1.1/32
+Thu Dec  3 01:26:43.869 UTC
+
+Sending 5, 100-byte MPLS Echos to 1.1.1.1/32,
+      timeout is 2 seconds, send interval is 0 msec:
+
+Codes: '!' - success, 'Q' - request not sent, '.' - timeout,
+  'L' - labeled output interface, 'B' - unlabeled output interface, 
+  'D' - DS Map mismatch, 'F' - no FEC mapping, 'f' - FEC mismatch,
+  'M' - malformed request, 'm' - unsupported tlvs, 'N' - no rx label, 
+  'P' - no rx intf label prot, 'p' - premature termination of LSP, 
+  'R' - transit router, 'I' - unknown upstream index,
+  'X' - unknown return code, 'x' - return code 0
+
+Type escape sequence to abort.
+
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+RP/0/0/CPU0:XR2#
+
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#traceroute sr-mpls 1.1.1.1/32
+Thu Dec  3 01:27:31.266 UTC
+
+Tracing MPLS Label Switched Path to 1.1.1.1/32, timeout is 2 seconds
+
+Codes: '!' - success, 'Q' - request not sent, '.' - timeout,
+  'L' - labeled output interface, 'B' - unlabeled output interface, 
+  'D' - DS Map mismatch, 'F' - no FEC mapping, 'f' - FEC mismatch,
+  'M' - malformed request, 'm' - unsupported tlvs, 'N' - no rx label, 
+  'P' - no rx intf label prot, 'p' - premature termination of LSP, 
+  'R' - transit router, 'I' - unknown upstream index,
+  'X' - unknown return code, 'x' - return code 0
+
+Type escape sequence to abort.
+
+  0 10.0.12.2 MRU 1500 [Labels: implicit-null Exp: 0]
+! 1 10.0.12.1 10 ms
+RP/0/0/CPU0:XR2#
+
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#traceroute sr-mpls 2.2.2.2/32
+Thu Dec  3 01:27:26.036 UTC
+
+Tracing MPLS Label Switched Path to 2.2.2.2/32, timeout is 2 seconds
+
+Codes: '!' - success, 'Q' - request not sent, '.' - timeout,
+  'L' - labeled output interface, 'B' - unlabeled output interface, 
+  'D' - DS Map mismatch, 'F' - no FEC mapping, 'f' - FEC mismatch,
+  'M' - malformed request, 'm' - unsupported tlvs, 'N' - no rx label, 
+  'P' - no rx intf label prot, 'p' - premature termination of LSP, 
+  'R' - transit router, 'I' - unknown upstream index,
+  'X' - unknown return code, 'x' - return code 0
+
+Type escape sequence to abort.
+
+  0 10.0.12.1 MRU 1500 [Labels: implicit-null Exp: 0]
+! 1 10.0.12.2 10 ms
+RP/0/0/CPU0:XR1#
+
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show route 2.2.2.2/32
+Thu Dec  3 01:28:20.023 UTC
+
+Routing entry for 2.2.2.2/32
+  Known via "isis CORE", distance 115, metric 100, labeled SR, type level-2
+  Installed Dec  3 01:28:15.503 for 00:00:04
+  Routing Descriptor Blocks
+    10.0.12.6, from 2.2.2.2, via GigabitEthernet0/0/0/2
+      Route metric is 100
+  No advertising protos. 
+RP/0/0/CPU0:XR1#traceroute sr-mpls 2.2.2.2/32
+Thu Dec  3 01:28:20.843 UTC
+
+Tracing MPLS Label Switched Path to 2.2.2.2/32, timeout is 2 seconds
+
+Codes: '!' - success, 'Q' - request not sent, '.' - timeout,
+  'L' - labeled output interface, 'B' - unlabeled output interface, 
+  'D' - DS Map mismatch, 'F' - no FEC mapping, 'f' - FEC mismatch,
+  'M' - malformed request, 'm' - unsupported tlvs, 'N' - no rx label, 
+  'P' - no rx intf label prot, 'p' - premature termination of LSP, 
+  'R' - transit router, 'I' - unknown upstream index,
+  'X' - unknown return code, 'x' - return code 0
+
+Type escape sequence to abort.
+
+  0 10.0.12.5 MRU 1500 [Labels: implicit-null Exp: 0]
+! 1 10.0.12.6 10 ms
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#configure
+Thu Dec  3 01:28:27.232 UTC
+RP/0/0/CPU0:XR1(config)#interface GigabitEthernet0/0/0/0
+RP/0/0/CPU0:XR1(config-if)# no shutdown
+RP/0/0/CPU0:XR1(config-if)#commit
+Thu Dec  3 01:28:27.312 UTC
+RP/0/0/CPU0:Dec  3 01:28:27.322 : ifmgr[228]: %PKT_INFRA-LINK-3-UPDOWN : Interface GigabitEthernet0/0/0/0, changed state to Down 
+RP/0/0/CPU0:XR1(config-if)#endRP/0/0/CPU0:Dec  3 01:28:27.352 : ifmgr[228]: %PKT_INFRA-LINK-3-UPDOWN : Interface GigabitEthernet0/0/0/0, changed state to Up 
+
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
