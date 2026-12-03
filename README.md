@@ -31,6 +31,8 @@ I use this repository to document **what I configured, what I tested, what I obs
 | [22 — BGP FlowSpec](06-BGP-Advanced/LAB22-BGP-FLOWSPEC.md) | Rule distribution vs local enforcement | Control plane validated; XRv 6.3.1 local install unsupported; packet drop NOT demonstrated; four live saved configs |
 | [24 — Inter-AS MPLS L3VPN](02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/) | Options A/B, VPNv4 next-hop recursion and adapted C over IS-IS/LDP/SRMS | Historical A success and B/C bidirectional 5/5; four live configs; IOS startup stale and four XR2 policies missing |
 
+| [26 — EVPN VPWS](04-EVPN-VXLAN/LAB26-EVPN-VPWS/) | EVPN signaling vs Ethernet forwarding; LDP comparison | Historical EVPN control validated; live LDP UP with zero counters; data plane NOT validated; original captures pending |
+
 [Shared night-lab snapshot and temporal coverage](03-Segment-Routing/evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md). Partial entries describe evidence coverage, not an inferred test failure.
 
 ## My topologies
@@ -45,10 +47,10 @@ I use this repository to document **what I configured, what I tested, what I obs
 
 ## Where I keep the details
 
-- [Multicast](01-Multicast/) · [MPLS / VPN / TE](02-MPLS-TE/) · [Segment Routing](03-Segment-Routing/) · [BGP](06-BGP-Advanced/) · [High Availability](07-High-Availability/) · [Automation](09-Automation/)
-- Planned: [EVPN/VXLAN](04-EVPN-VXLAN/), [QoS](05-QoS/), [Security](08-Security/), [IPv6](10-IPv6/) and [Troubleshooting](11-Troubleshooting/).
+- [Multicast](01-Multicast/) · [MPLS / VPN / TE](02-MPLS-TE/) · [Segment Routing](03-Segment-Routing/) · [EVPN](04-EVPN-VXLAN/) · [BGP](06-BGP-Advanced/) · [High Availability](07-High-Availability/) · [Automation](09-Automation/)
+- Planned: VXLAN fabric, [QoS](05-QoS/), [Security](08-Security/), [IPv6](10-IPv6/) and [Troubleshooting](11-Troubleshooting/).
 - [Template for my next lab](LAB-TEMPLATE.md) · [Documentation history](CHANGELOG.md)
 
 **My rule:** configuration ≠ control-plane operation ≠ packet delivery. I report these separately, keep failed tests and limitations visible, and never publish secrets or unreviewed production data.
 
-My explanations are in English. Router commands and captured outputs retain their original syntax. This is my independent study notebook, not an official Cisco course.
+My explanations are in English, with the LAB 26 detailed record in Portuguese. Router commands and captured outputs retain their original syntax. This is my independent study notebook, not an official Cisco course.

@@ -1,0 +1,84 @@
+show configuration commit changes 1000000059
+
+Thu Dec  3 01:57:00.325 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+interface GigabitEthernet0/0/0/1.260 l2transport
+ encapsulation dot1q 260
+!
+end
+
+RP/0/0/CPU0:XR1#
+
+show configuration commit changes 1000000060
+
+Thu Dec  3 01:57:00.655 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+router bgp 65000
+ address-family l2vpn evpn
+ !
+ neighbor 2.2.2.2
+  address-family l2vpn evpn
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+
+show configuration commit changes 1000000061
+
+Thu Dec  3 01:57:00.975 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+l2vpn
+ xconnect group EVPN-VPWS
+  p2p LAB26
+   interface GigabitEthernet0/0/0/1.260
+   neighbor evpn evi 260 target 20 source 10
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+
+show configuration commit changes 1000000062
+
+Thu Dec  3 01:57:01.325 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+interface GigabitEthernet0/0/0/1.260 l2transport
+ rewrite ingress tag pop 1 symmetric
+!
+end
+
+RP/0/0/CPU0:XR1#
+
+show configuration commit changes 1000000063
+
+Thu Dec  3 01:57:01.655 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+l2vpn
+ pw-class LAB26-LDP
+  encapsulation mpls
+   protocol ldp
+  !
+ !
+ no xconnect group EVPN-VPWS
+ xconnect group LAB26-LDP
+  p2p VLAN260
+   interface GigabitEthernet0/0/0/1.260
+   neighbor ipv4 2.2.2.2 pw-id 260
+    pw-class LAB26-LDP
+   !
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#

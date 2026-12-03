@@ -1,0 +1,11 @@
+show interfaces FastEthernet0/0.260
+FastEthernet0/0.260 is up, line protocol is up 
+  Hardware is DEC21140, address is ca02.0be6.0000 (bia ca02.0be6.0000)
+  Internet address is 172.26.0.2/30
+  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation 802.1Q Virtual LAN, Vlan ID  260.
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Keepalive set (10 sec)
+  Last clearing of "show interface" counters never
+R2#

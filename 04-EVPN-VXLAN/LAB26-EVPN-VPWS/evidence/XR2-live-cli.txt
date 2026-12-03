@@ -1,0 +1,470 @@
+terminal length 0
+
+Thu Dec  3 01:56:21.897 UTC
+RP/0/0/CPU0:XR2#
+
+terminal width 512
+
+Thu Dec  3 01:56:22.127 UTC
+RP/0/0/CPU0:XR2#
+
+show running-config
+
+Thu Dec  3 01:56:22.387 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+!! Last configuration change at Thu Dec  3 01:52:21 2026 by teste
+!
+hostname XR2
+vrf SRTE-LAB
+ address-family ipv4 unicast
+  import route-target
+   65000:100
+  !
+  export route-target
+   65000:100
+  !
+ !
+!
+vrf INTER-AS-LAB
+ address-family ipv4 unicast
+  import route-target
+   65000:124
+  !
+  export route-target
+   65000:124
+  !
+ !
+!
+interface Loopback0
+ description SR-MPLS-NODE-XR2
+ ipv4 address 2.2.2.2 255.255.255.255
+!
+interface Loopback100
+ description TESTE-SRTE
+ ipv4 address 172.20.2.1 255.255.255.255
+!
+interface Loopback124
+ vrf INTER-AS-LAB
+ ipv4 address 192.0.2.3 255.255.255.255
+!
+interface Loopback200
+ vrf SRTE-LAB
+ ipv4 address 172.20.200.2 255.255.255.255
+!
+interface MgmtEth0/0/CPU0/0
+ shutdown
+!
+interface GigabitEthernet0/0/0/0
+ description LINK-TO-XR1
+ ipv4 address 10.0.12.2 255.255.255.252
+!
+interface GigabitEthernet0/0/0/1
+ description LINK-TO-R2
+ ipv4 address 10.0.24.1 255.255.255.252
+!
+interface GigabitEthernet0/0/0/1.260 l2transport
+ encapsulation dot1q 260
+ rewrite ingress tag pop 1 symmetric
+!
+interface GigabitEthernet0/0/0/2
+ description LINK-XR1-SRTE
+ ipv4 address 10.0.12.6 255.255.255.252
+!
+route-policy PASS-ALL
+  pass
+end-policy
+!
+router isis CORE
+ is-type level-2-only
+ net 49.0001.0000.0002.0002.00
+ address-family ipv4 unicast
+  metric-style wide
+  mpls traffic-eng level-2-only
+  mpls traffic-eng router-id Loopback0
+  router-id Loopback0
+  segment-routing mpls
+ !
+ interface Loopback0
+  passive
+  address-family ipv4 unicast
+   prefix-sid index 2
+  !
+ !
+ interface GigabitEthernet0/0/0/0
+  point-to-point
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+ interface GigabitEthernet0/0/0/1
+  point-to-point
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+ interface GigabitEthernet0/0/0/2
+  point-to-point
+  address-family ipv4 unicast
+   metric 100
+  !
+ !
+!
+router bgp 65000
+ bgp router-id 2.2.2.2
+ address-family ipv4 unicast
+  additional-paths receive
+ !
+ address-family vpnv4 unicast
+ !
+ address-family l2vpn evpn
+ !
+ address-family ipv4 flowspec
+ !
+ neighbor 1.1.1.1
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   next-hop-self
+  !
+  address-family ipv4 labeled-unicast
+  !
+  address-family vpnv4 unicast
+  !
+  address-family l2vpn evpn
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+  address-family ipv4 flowspec
+  !
+ !
+ neighbor 10.0.24.2
+  remote-as 65102
+  address-family ipv4 unicast
+  !
+ !
+ vrf SRTE-LAB
+  rd 65000:2
+  address-family ipv4 unicast
+  !
+ !
+ vrf INTER-AS-LAB
+  rd 65000:125
+  address-family ipv4 unicast
+  !
+ !
+!
+l2vpn
+ pw-class LAB26-LDP
+  encapsulation mpls
+   protocol ldp
+  !
+ !
+ xconnect group LAB26-LDP
+  p2p VLAN260
+   interface GigabitEthernet0/0/0/1.260
+   neighbor ipv4 1.1.1.1 pw-id 260
+    pw-class LAB26-LDP
+   !
+  !
+ !
+!
+mpls oam
+!
+mpls traffic-eng
+!
+mpls ldp
+ router-id 2.2.2.2
+ address-family ipv4
+ !
+ interface GigabitEthernet0/0/0/1
+ !
+!
+end
+
+RP/0/0/CPU0:XR2#
+
+show version
+
+Thu Dec  3 01:56:22.727 UTC
+
+Cisco IOS XR Software, Version 6.3.1[Default]
+Copyright (c) 2017 by Cisco Systems, Inc.
+
+ROM: GRUB, Version 1.99(0), DEV RELEASE
+
+XR2 uptime is 34 minutes
+System image file is "bootflash:disk0/xrvr-os-mbi-6.3.1/mbixrvr-rp.vm"
+
+cisco IOS XRv Series (AMD 686 F6M6S3) processor with 3145215K bytes of memory.
+AMD 686 F6M6S3 processor at 3869MHz, Revision 2.174
+IOS XRv Chassis
+
+3 GigabitEthernet
+1 Management Ethernet
+97070k bytes of non-volatile configuration memory.
+866M bytes of hard disk.
+2321392k bytes of disk0: (Sector size 512 bytes).
+
+Configuration register on node 0/0/CPU0 is 0x2102
+Boot device on node 0/0/CPU0 is disk0:
+Package active on node 0/0/CPU0:
+iosxr-infra, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-infra-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-fwding, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-fwding-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-routing, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-routing-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-ce, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-ce-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-os-mbi, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-os-mbi-6.3.1
+    Built on Thu Sep 14 02:24:45 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-base, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-base-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-fwding, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-fwding-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-mgbl-x, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-mgbl-x-6.3.1
+    Built on Thu Sep 14 02:24:17 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-mpls, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-mpls-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-mgbl, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-mgbl-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-mcast, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-mcast-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-mcast-supp, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-mcast-supp-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-bng, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-bng-6.3.1
+    Built on Thu Sep 14 02:24:14 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-bng-supp, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-bng-supp-6.3.1
+    Built on Thu Sep 14 02:24:14 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-security, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-security-6.3.1
+    Built on Thu Sep 14 02:24:09 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-fullk9-x, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-fullk9-x-6.3.1
+    Built on Thu Sep 14 02:24:48 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+RP/0/0/CPU0:XR2#
+
+show inventory
+
+Thu Dec  3 01:56:23.537 UTC
+NAME: "0/0/CPU0", DESCR: "Route Processor type (16, 0)"
+PID: IOSXRV, VID: V01, SN: N/A
+
+RP/0/0/CPU0:XR2#
+
+show platform
+
+Thu Dec  3 01:56:23.817 UTC
+Node		Type		PLIM		State		Config State
+-----------------------------------------------------------------------------
+0/0/CPU0        RP(Active)      N/A             IOS XR RUN      PWR,NSHUT,MON
+RP/0/0/CPU0:XR2#
+
+show bgp l2vpn evpn summary
+
+Thu Dec  3 01:56:24.047 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0   RD version: 0
+BGP main routing table version 9
+BGP NSR Initial initsync version 1 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker               9          9          9          9           9           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65000      62      49        9    0    0 00:20:39          0
+
+RP/0/0/CPU0:XR2#
+
+show bgp l2vpn evpn
+
+Thu Dec  3 01:56:24.347 UTC
+RP/0/0/CPU0:XR2#
+
+show l2vpn xconnect detail
+
+Thu Dec  3 01:56:24.587 UTC
+
+Group LAB26-LDP, XC VLAN260, state is up; Interworking none
+  AC: GigabitEthernet0/0/0/1.260, state is up
+    Type VLAN; Num Ranges: 1
+    Rewrite Tags: []
+    VLAN ranges: [260, 260]
+    MTU 1500; XC ID 0x1; interworking none
+    Statistics:
+      packets: received 0, sent 0
+      bytes: received 0, sent 0
+      drops: illegal VLAN 0, illegal length 0
+  PW: neighbor 1.1.1.1, PW ID 260, state is up ( established )
+    PW class LAB26-LDP, XC ID 0xfff80002
+    Encapsulation MPLS, protocol LDP
+    Source address 2.2.2.2
+    PW type Ethernet, control word disabled, interworking none
+    PW backup disable delay 0 sec
+    Sequencing not set
+
+    PW Status TLV in use
+      MPLS         Local                          Remote                        
+      ------------ ------------------------------ -----------------------------
+      Label        24011                          24017                         
+      Group ID     0x40                           0x40                          
+      Interface    GigabitEthernet0/0/0/1.260     GigabitEthernet0/0/0/1.260    
+      MTU          1500                           1500                          
+      Control word disabled                       disabled                      
+      PW type      Ethernet                       Ethernet                      
+      VCCV CV type 0x2                            0x2                           
+                   (LSP ping verification)        (LSP ping verification)       
+      VCCV CC type 0x6                            0x6                           
+                   (router alert label)           (router alert label)          
+                   (TTL expiry)                   (TTL expiry)                  
+      ------------ ------------------------------ -----------------------------
+    Incoming Status (PW Status TLV):
+      Status code: 0x0 (Up) in Notification message
+    Outgoing Status (PW Status TLV):
+      Status code: 0x0 (Up) in Notification message
+    MIB cpwVcIndex: 4294443010
+    Create time: 03/12/2026 01:52:21 (00:04:03 ago)
+    Last time status changed: 03/12/2026 01:52:21 (00:04:03 ago)
+    Statistics:
+      packets: received 0, sent 0
+      bytes: received 0, sent 0
+RP/0/0/CPU0:XR2#
+
+show l2vpn forwarding xconnect detail location 0/0/CPU0
+
+                                               ^
+% Invalid input detected at '^' marker.
+RP/0/0/CPU0:XR2#
+
+show mpls ldp neighbor
+
+Thu Dec  3 01:56:25.127 UTC
+
+Peer LDP Identifier: 4.4.4.4:0
+  TCP connection: 4.4.4.4:35200 - 2.2.2.2:646
+  Graceful Restart: No
+  Session Holdtime: 180 sec
+  State: Oper; Msgs sent/rcvd: 48/46; Downstream-Unsolicited
+  Up time: 00:31:53
+  LDP Discovery Sources:
+    IPv4: (1)
+      GigabitEthernet0/0/0/1
+    IPv6: (0)
+  Addresses bound to this peer:
+    IPv4: (3)
+      4.4.4.4        10.0.24.2      172.26.0.2     
+    IPv6: (0)
+
+Peer LDP Identifier: 1.1.1.1:0
+  TCP connection: 1.1.1.1:646 - 2.2.2.2:64695
+  Graceful Restart: No
+  Session Holdtime: 180 sec
+  State: Oper; Msgs sent/rcvd: 19/20; Downstream-Unsolicited
+  Up time: 00:04:03
+  LDP Discovery Sources:
+    IPv4: (1)
+      Targeted Hello (2.2.2.2 -> 1.1.1.1, active)
+    IPv6: (0)
+  Addresses bound to this peer:
+    IPv4: (5)
+      1.1.1.1        10.0.12.1      10.0.12.5      10.0.13.2      
+      203.0.113.24   
+    IPv6: (0)
+
+RP/0/0/CPU0:XR2#
+
+show interfaces GigabitEthernet0/0/0/1.260
+
+Thu Dec  3 01:56:25.397 UTC
+GigabitEthernet0/0/0/1.260 is up, line protocol is up 
+  Interface state transitions: 1
+  Hardware is VLAN sub-interface(s), address is 5000.000a.0002
+  Layer 2 Transport Mode
+  MTU 1518 bytes, BW 1000000 Kbit (Max: 1000000 Kbit)
+     reliability Unknown, txload Unknown, rxload Unknown
+  Encapsulation 802.1Q Virtual LAN,
+    Outer Match: Dot1Q VLAN 260
+    Ethertype Any, MAC Match src any, dest any
+  loopback not set,
+  Last link flapped 00:21:51
+  Last input 00:18:08, output never
+  Last clearing of "show interface" counters never
+     1 packets input, 0 bytes
+     0 input drops, 0 queue drops, 0 input errors
+     0 packets output, 0 bytes
+     0 output drops, 0 queue drops, 0 output errors
+
+
+RP/0/0/CPU0:XR2#
+
+show configuration commit list
+
+Thu Dec  3 01:56:25.737 UTC
+SNo. Label/ID              User      Line                Client      Time Stamp
+~~~~ ~~~~~~~~              ~~~~      ~~~~                ~~~~~~      ~~~~~~~~~~
+1    1000000026            teste     con0_0_CPU0         CLI         Thu Dec  3 01:52:21 2026
+2    1000000025            teste     con0_0_CPU0         CLI         Thu Dec  3 01:41:37 2026
+3    1000000024            teste     con0_0_CPU0         CLI         Thu Dec  3 01:36:57 2026
+4    1000000023            teste     con0_0_CPU0         CLI         Thu Dec  3 01:35:22 2026
+5    1000000022            teste     con0_0_CPU0         CLI         Thu Dec  3 01:34:34 2026
+6    1000000021            teste     con0_0_CPU0         CLI         Thu Dec  3 01:26:02 2026
+7    1000000020            teste     con0_0_CPU0         CLI         Tue Dec  1 01:59:44 2026
+8    1000000019            teste     con0_0_CPU0         CLI         Tue Dec  1 01:56:54 2026
+9    1000000018            teste     con0_0_CPU0         CLI         Tue Dec  1 01:53:06 2026
+10   1000000017            teste     con0_0_CPU0         CLI         Mon Nov 30 04:28:24 2026
+11   1000000016            teste     con0_0_CPU0         CLI         Mon Nov 30 03:53:10 2026
+12   1000000015            teste     con0_0_CPU0         CLI         Mon Nov 30 01:29:40 2026
+13   1000000014            teste     con0_0_CPU0         CLI         Mon Nov 30 01:28:04 2026
+14   1000000013            teste     con0_0_CPU0         CLI         Wed Nov 18 19:33:05 2026
+15   1000000012            teste     con0_0_CPU0         CLI         Wed Nov 18 19:32:44 2026
+16   1000000011            teste     con0_0_CPU0         CLI         Wed Nov 18 19:27:01 2026
+17   1000000010            teste     con0_0_CPU0         CLI         Tue Nov 17 05:26:55 2026
+18   1000000009            teste     con0_0_CPU0         CLI         Tue Nov 17 05:04:54 2026
+19   1000000008            teste     con0_0_CPU0         CLI         Tue Nov 17 05:02:29 2026
+20   1000000007            teste     con0_0_CPU0         CLI         Tue Nov 17 04:56:24 2026
+21   1000000006            teste     con0_0_CPU0         CLI         Tue Nov 17 02:41:23 2026
+22   1000000005            teste     con0_0_CPU0         CLI         Tue Nov 17 02:34:00 2026
+23   1000000004            teste     con0_0_CPU0         CLI         Tue Nov 17 02:22:38 2026
+24   1000000003            teste     con0_0_CPU0         CLI         Tue Nov 17 01:56:44 2026
+25   1000000002            teste     con0_0_CPU0         CLI         Tue Nov 17 01:48:34 2026
+26   1000000001            teste     con0_0_CPU0         CLI         Mon Nov 16 20:41:04 2026
+RP/0/0/CPU0:XR2#
