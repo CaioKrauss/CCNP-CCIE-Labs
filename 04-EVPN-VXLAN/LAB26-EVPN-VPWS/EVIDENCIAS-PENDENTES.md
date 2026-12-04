@@ -1,21 +1,32 @@
-# Evidências pendentes e proveniência
+# Proveniência e limites das evidências
 
-## Material recuperado
+## Recuperação concluída em 03/12/2026
 
-- Quatro running-configs atuais completos, extraídos entre o cabeçalho da configuração e `end`, com hostname conferido.
-- Saídas reais de BGP EVPN, xconnect LDP, interfaces, inventário, versão e targeted LDP.
-- Mudanças dos commits XR1 1000000059–1000000063 e XR2 1000000022–1000000026. Elas preservam a criação do AC, BGP EVPN, xconnect EVPN, adição do rewrite e substituição por LDP.
-- Resumo dos últimos cinco turnos da conversa de origem, “Análise BGP LU”, ID 6b0cfba6-73f0-83e8-8e61-fbdb3779000b. A ferramenta retornou `hasMore: false`, sem cursor e com lista de anexos vazia. Isso limita a recuperação; não significa que o usuário não enviou imagens anteriormente.
+A primeira leitura resumida da conversa “Análise BGP LU” trouxe somente cinco turnos e nenhum anexo. A abertura da conversa original pelo navegador permitiu recuperar imagens reais e mensagens do usuário com saídas CLI. A ausência na primeira leitura era uma limitação de acesso, não ausência do material enviado.
 
-## Material necessário para publicação integral
+Conversa de origem: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b. Os identificadores de mensagem estão nos logs para rastreabilidade; a conversa privada não é necessária para consultar os arquivos públicos deste LAB.
 
-1. Prints originais do Wireshark, preferencialmente PNG/JPG originais; se disponível, o `.pcap`/`.pcapng`, indicando o enlace capturado e filtros aplicados.
-2. Logs históricos completos de `show bgp l2vpn evpn`, `show l2vpn xconnect detail` no estágio EVPN e saída do ping com 0% de sucesso.
-3. Se existir, backup completo dos quatro equipamentos no estágio EVPN. Os running-configs atuais foram coletados com sucesso; não é necessário reenviá-los. Os deltas históricos recuperados não substituem um snapshot completo daquele estágio.
-4. Nome do template e arquivo de imagem no EVE-NG para complementar a identificação já obtida via CLI (`IOSXRV`, 6.3.1).
+| Arquivo | Proveniência |
+| --- | --- |
+| [BGP summary](evidence/chat-bgp-summary.txt) | ab17df43-4099-4002-bf96-2d17fb14a2c0; sessão ativa antes da criação do serviço |
+| [RT1 e xconnect UP](evidence/chat-evpn-control.txt) | cf7882ee-507f-46d4-9bb9-a53ab42018cc; ambos os PEs |
+| [Ping 0/5](evidence/chat-ping-r1.txt) | 681a025c-cd43-4bf0-b9a5-b4713846dddd |
+| [Contadores EVPN](evidence/chat-evpn-counters.txt) | 21e0d4b7-d1b0-4a8d-835d-8d0a4fa406be |
+| [EVPN antes do rewrite](evidence/chat-evpn-before-rewrite.txt) | f5be590e-7e47-43c0-9532-6575327c9c1b |
+| [Interfaces e ARP](evidence/chat-access-interfaces.txt) | Três mensagens identificadas no arquivo |
+| [ARP R1](images/01-arp-r1.png) | Primeiro anexo Wireshark na sequência do troubleshooting |
+| [VLAN 260](images/02-dot1q-vlan260.png) | Segundo anexo, detalhe da tag |
+| [ARP filtrado](images/03-arp-filtrado-vlan260.png) | Terceiro anexo; mensagem c8bbaa55-b114-4934-a1ef-f50773ddd01f; ponto de captura corrigido pelo usuário |
 
-## Como os relatos foram usados
+Os logs chat-* são transcrições das saídas coladas pelo usuário; os rótulos da interface do chat foram omitidos. Não são uma nova execução. As imagens são cópias binárias dos downloads originais. Os logs *-live-cli.txt, *-history-cli.txt e os quatro .cfg foram coletados diretamente nos consoles EVE-NG em 02/12/2026, 22:56–22:57 America/Sao_Paulo, já no estágio LDP.
 
-O pedido atual informa topologia R1–XR1–XR2–R2, VLAN 260, pings 0%, RT1/xconnect UP, ARP etiquetado e contadores zerados. No histórico acessível, a resposta do usuário “msm coisa” sucede o procedimento alternativo LDP; “n tem pacote” sucede a análise de captura. As mensagens do assistente resumem os resultados anteriores, mas não são logs do equipamento.
+## Relatos que não substituem captura bruta
 
-Por isso, o README distingue relato histórico, configuração recuperada do equipamento, observação operacional atual e hipótese. Não há imagens fabricadas, saídas CLI simuladas nem configuração EVPN inventada. Não foram criados links para anexos inexistentes. Quando os originais forem recebidos, poderão ser adicionados com hashes e legendas sem substituir ou redesenhar seu conteúdo.
+Depois do terceiro print, o usuário corrigiu o enlace e informou ausência de tráfego no core, esclarecendo “o enlace e o xr1 com xr2”; depois informou “blz, confimei entre r2 e xr2 e n tem nada” e “n tem pacote”. Após o teste alternativo LDP, respondeu “msm coisa”. Esses relatos foram preservados como relatos; não foram convertidos em outputs simulados.
+
+## Limites remanescentes
+
+- PCAP/PCAPNG não recuperado; os prints não permitem reexecutar filtros nem provar ausência de todos os pacotes em todos os enlaces.
+- Os quatro running-configs completos são do estágio LDP. O estágio EVPN está documentado pelos commits reais e pelas saídas históricas, sem fabricar backup completo retrospectivo.
+- CLI identifica IOS XRv Series 6.3.1/PID IOSXRV; template e arquivo de disco do host EVE-NG não foram inspecionados.
+- Não houve validação CE–CE bem-sucedida nem comparação com outra plataforma. Controle validado; data plane não validado. Limitação de forwarding do IOS XRv permanece hipótese fundamentada, não causa exclusiva demonstrada.

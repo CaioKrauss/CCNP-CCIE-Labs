@@ -31,7 +31,7 @@ I use this repository to document **what I configured, what I tested, what I obs
 | [22 — BGP FlowSpec](06-BGP-Advanced/LAB22-BGP-FLOWSPEC.md) | Rule distribution vs local enforcement | Control plane validated; XRv 6.3.1 local install unsupported; packet drop NOT demonstrated; four live saved configs |
 | [24 — Inter-AS MPLS L3VPN](02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/) | Options A/B, VPNv4 next-hop recursion and adapted C over IS-IS/LDP/SRMS | Historical A success and B/C bidirectional 5/5; four live configs; IOS startup stale and four XR2 policies missing |
 
-| [26 — EVPN VPWS](04-EVPN-VXLAN/LAB26-EVPN-VPWS/) | EVPN signaling vs Ethernet forwarding; LDP comparison | Historical EVPN control validated; live LDP UP with zero counters; data plane NOT validated; original captures pending |
+| [26 — EVPN VPWS](04-EVPN-VXLAN/LAB26-EVPN-VPWS/) | EVPN signaling vs Ethernet forwarding; LDP comparison | Historical EVPN control validated; live LDP UP with zero counters; data plane NOT validated; original Wireshark images and historical EVPN logs included |
 
 [Shared night-lab snapshot and temporal coverage](03-Segment-Routing/evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md). Partial entries describe evidence coverage, not an inferred test failure.
 

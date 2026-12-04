@@ -30,5 +30,34 @@
     }
   ],
   "rejection_tests_repeated": false,
-  "routing_changes": false
+  "routing_changes": false,
+  "chat_recovery": {
+    "date": "2026-12-03",
+    "conversation_id": "6b0cfba6-73f0-83e8-8e61-fbdb3779000b",
+    "source": "User-posted CLI outputs and original attachment downloads via conversation browser UI",
+    "images": [
+      {
+        "path": "images/01-arp-r1.png",
+        "sha256": "0ea08eee82f7198e389eaff5e911eae138dc10bec890cd133bdd2adadffc363d",
+        "bytes": 32967,
+        "original_download": "1609d40f-398f-4dbc-a4ea-8acb3cef8512.png",
+        "modified": false
+      },
+      {
+        "path": "images/02-dot1q-vlan260.png",
+        "sha256": "ebff098630d37449f81ff135b22ab0a612033f83a54522b9b02c220a04f7ee2f",
+        "bytes": 14362,
+        "original_download": "09e2cb31-859a-4774-b402-304526bb22b6.png",
+        "modified": false
+      },
+      {
+        "path": "images/03-arp-filtrado-vlan260.png",
+        "sha256": "caf9604b6f5480c19094d8efd9bb82561dd6c6fb69af0a5986d528b0d85e5565",
+        "bytes": 30925,
+        "original_download": "c4d59964-6d02-4eda-884b-573a3735909e.png",
+        "modified": false
+      }
+    ],
+    "transcription_check": "CLI text compared to recovered messages, ignoring blank lines and leading/trailing whitespace"
+  }
 }

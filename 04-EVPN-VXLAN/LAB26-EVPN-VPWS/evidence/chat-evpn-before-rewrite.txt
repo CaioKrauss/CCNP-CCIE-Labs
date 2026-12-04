@@ -1,0 +1,38 @@
+Origem: mensagem do usuário f5be590e-7e47-43c0-9532-6575327c9c1b
+Conversa: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b
+Saída histórica recuperada da interface em 03/12/2026.
+
+RP/0/0/CPU0:XR1#show l2vpn xconnect group EVPN-VPWS detail
+Thu Dec  3 01:40:27.553 UTC
+
+Group EVPN-VPWS, XC LAB26, state is up; Interworking none
+  AC: GigabitEthernet0/0/0/1.260, state is up
+    Type VLAN; Num Ranges: 1
+    Rewrite Tags: []
+    VLAN ranges: [260, 260]
+    MTU 1504; XC ID 0x1; interworking none
+    Statistics:
+      packets: received 0, sent 0
+      bytes: received 0, sent 0
+      drops: illegal VLAN 0, illegal length 0
+  EVPN: neighbor 2.2.2.2, PW ID: evi 260, ac-id 20, state is up ( established )
+    XC ID 0xfff80001
+    Encapsulation MPLS
+    Source address 1.1.1.1
+    Encap type Ethernet, control word enabled
+    Sequencing not set
+      EVPN         Local                          Remote                        
+      ------------ ------------------------------ -----------------------------
+      Label        24016                          24010                         
+      MTU          1504                           1504                          
+      Control word enabled                        enabled                       
+      AC ID        10                             20                            
+      EVPN type    Ethernet                       Ethernet                      
+
+      ------------ ------------------------------ -----------------------------
+    Create time: 03/12/2026 01:36:52 (00:03:34 ago)
+    Last time status changed: 03/12/2026 01:36:58 (00:03:29 ago)
+    Statistics:
+      packets: received 0, sent 0
+      bytes: received 0, sent 0
+RP/0/0/CPU0:XR1#

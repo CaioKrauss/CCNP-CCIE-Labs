@@ -1,0 +1,110 @@
+Conversa: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (Análise BGP LU)
+Saídas do usuário recuperadas em 03/12/2026. Rótulos de interface omitidos.
+
+=== Mensagem c5aadfc9-ed1f-4049-9c54-aa7e2f62bf77 ===
+R1#
+R1#
+R1#show interfaces FastEthernet0/0.260
+FastEthernet0/0.260 is up, line protocol is up 
+  Hardware is DEC21140, address is ca01.0c17.0000 (bia ca01.0c17.0000)
+  Internet address is 172.26.0.1/30
+  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation 802.1Q Virtual LAN, Vlan ID  260.
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Keepalive set (10 sec)
+  Last clearing of "show interface" counters never
+R1#show arp 172.26.0.2
+R1#
+
+=== Mensagem 5bcdcf71-03b5-47eb-98be-266fbf03d04c ===
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show running-config interface GigabitEthernet0/0/0/1.260
+Thu Dec  3 01:40:49.131 UTC
+interface GigabitEthernet0/0/0/1.260 l2transport
+ encapsulation dot1q 260
+!
+
+RP/0/0/CPU0:XR1#
+
+R2#show interfaces FastEthernet0/0.260
+FastEthernet0/0.260 is up, line protocol is up 
+  Hardware is DEC21140, address is ca02.0be6.0000 (bia ca02.0be6.0000)
+  Internet address is 172.26.0.2/30
+  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation 802.1Q Virtual LAN, Vlan ID  260.
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Keepalive set (10 sec)
+  Last clearing of "show interface" counters never
+R2#show arp 172.26.0.1
+R2#
+
+=== Mensagem 7934c076-d14b-45c4-966a-bb3226d3e2c0 ===
+R1#
+R1#show interfaces FastEthernet0/0
+FastEthernet0/0 is up, line protocol is up 
+  Hardware is DEC21140, address is ca01.0c17.0000 (bia ca01.0c17.0000)
+  Description: LINK-TO-XR1
+  Internet address is 10.0.13.1/30
+  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation 802.1Q Virtual LAN, Vlan ID  1., loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s, 100BaseTX/FX
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:00, output 00:00:00, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     712 packets input, 244395 bytes
+     Received 616 broadcasts (0 IP multicasts)
+     0 runts, 0 giants, 0 throttles 
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog
+     0 input packets with dribble condition detected
+     732 packets output, 247136 bytes, 0 underruns
+     0 output errors, 0 collisions, 2 interface resets
+     0 unknown protocol drops
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+R1#
+
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show interfaces GigabitEthernet0/0/0/1
+Thu Dec  3 01:42:55.033 UTC
+GigabitEthernet0/0/0/1 is up, line protocol is up 
+  Interface state transitions: 1
+  Hardware is GigabitEthernet, address is 5000.0009.0002 (bia 5000.0009.0002)
+  Description: LINK-TO-R1
+  Internet address is 10.0.13.2/30
+  MTU 1514 bytes, BW 1000000 Kbit (Max: 1000000 Kbit)
+     reliability 255/255, txload 0/255, rxload 0/255
+  Encapsulation ARPA,
+  Full-duplex, 1000Mb/s, unknown, link type is force-up
+  output flow control is off, input flow control is off
+  Carrier delay (up) is 10 msec
+  loopback not set,
+  Last link flapped 00:18:34
+  ARP type ARPA, ARP timeout 04:00:00
+  Last input 00:00:00, output 00:00:00
+  Last clearing of "show interface" counters never
+  5 minute input rate 1000 bits/sec, 1 packets/sec
+  5 minute output rate 1000 bits/sec, 1 packets/sec
+     638 packets input, 214688 bytes, 0 total input drops
+     0 drops for unrecognized upper-level protocol
+     Received 45 broadcast packets, 393 multicast packets
+              0 runts, 0 giants, 0 throttles, 0 parity
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     709 packets output, 242743 bytes, 0 total output drops
+     Output 213 broadcast packets, 401 multicast packets
+     0 output errors, 0 underruns, 0 applique, 0 resets
+     0 output buffer failures, 0 output buffers swapped out
+     1 carrier transitions
+
+
+RP/0/0/CPU0:XR1#
