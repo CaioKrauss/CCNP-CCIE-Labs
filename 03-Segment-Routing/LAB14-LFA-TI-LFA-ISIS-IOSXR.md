@@ -43,3 +43,10 @@ Enabling FRR is one step; a programmed repair and its behavior during a failure 
 **Evidence:** [Shared XR configs](configs/LABS12-16-2026-11-17/README.md) · [Collection and coverage](evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).
 
 **Snapshot status (2026-11-17 update):** the linked 05:23 UTC backup is historical, not a verified final/current restore point. Updated running-configs are requested; missing intermediate operational evidence remains pending.
+
+## Retrospective conversation cross-check (2026-12-07)
+
+A recovered **prior assistant summary** from 2026-11-17 reported a Local-LFA fallback after shutting the primary `Gi0/0/0/0`, with forwarding switching to `Gi0/0/0/2`. A long ping was summarized as **91% success, with nine packets lost**. The conversation later explicitly reconfirmed that the IS-IS reroute lab had already been performed.
+
+**Evidence classification:** retrospective summary and user confirmation, **not newly recovered original CLI**. This supports treating the Local-LFA failover exercise as already performed rather than scheduling an identical lab again. It does **not** prove sub-50-ms convergence, exact failover duration, or that the repair was specifically TI-LFA rather than ordinary LFA. The only unresolved technical distinction is proof of TI-LFA-specific repair, should the topology and image support a meaningful test.
+
