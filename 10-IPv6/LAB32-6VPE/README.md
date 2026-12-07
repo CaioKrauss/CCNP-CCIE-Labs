@@ -23,3 +23,7 @@ R2 ping ipv6 2001:DB8:320:1::1 source 2001:DB8:320:2::2:
 Success rate is 100 percent (5/5), RTT 44/48/56 ms
 ```
 `show mpls forwarding` is LFIB evidence, not a wire capture of exact imposed label stack. CE/PE configs were shared as proposed commands and evaluated with operational CLI; **full contemporaneous raw show run files were not available**. No device was remotely changed for documentation.
+
+## Arquivo de evidências CLI
+
+[Saídas do chat com cabeçalhos de comando e resultados selecionados](CLI-USER-EXCERPTS.txt). Trata-se de excertos de CLI original fornecida pelo usuário, com omissões e trechos assinalados, não de transcrição integral ou backup `show running-config`.
