@@ -14,3 +14,11 @@ The [post-test running configs](../01-Multicast/configs/snapshot-2026-11-13/) ar
 ## What I still need to test
 
 MLDv1, Neighbor Discovery, ICMPv6 troubleshooting, PMTUD, MP-BGP and IPv6 security are **not covered** by the completed multicast test.
+
+## LABs 31–33 (2026-12-07)
+
+- [LAB 31 — IPv6 PIM-SM/MLD](LAB31-IPV6-MULTICAST/README.md): multicast SPT and receiver replies verified.
+- [LAB 32 — 6VPE](LAB32-6VPE/README.md): VPNv6/MPLS labels and 5/5 CE pings in both directions.
+- [LAB 33 — 6PE](LAB33-6PE/README.md): IPv6 labeled-unicast and 5/5 CE pings in both directions.
+
+The original CLI excerpts are included in the reports; complete contemporaneous router running-config backups were not recovered.
