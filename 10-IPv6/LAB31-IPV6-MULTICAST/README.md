@@ -32,3 +32,7 @@ Success rate is 94 percent (16/17), RTT 24/36/76 ms
 Replies from 2001:DB8:31::2
 ```
 The IOS result counts 16/17 evaluated requests, although 20 were requested. Full CLI transcripts remain in this project's conversation, not all reprinted here. **Contemporaneous complete show running-config backups were not available for this publication**; configuration reconstructed above is not a raw capture.
+
+## Arquivo de evidências CLI
+
+[Saídas do chat com cabeçalhos de comando e resultados selecionados](CLI-USER-EXCERPTS.txt). Trata-se de excertos de CLI original fornecida pelo usuário, com omissões e trechos assinalados, não de transcrição integral ou backup `show running-config`.
