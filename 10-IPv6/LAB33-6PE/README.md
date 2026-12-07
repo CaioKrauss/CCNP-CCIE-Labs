@@ -27,3 +27,7 @@ R2 ping ipv6 2001:DB8:3300:1::1 source 2001:DB8:3300:2::2:
 Success rate is 100 percent (5/5), RTT 44/47/52 ms
 ```
 Initial `show bgp ipv6 labeled-unicast` on XR1 appeared empty and summary reported 0 received, but a detailed IPv6 unicast BGP lookup proved local label allocation and export. 6PE uses global IPv6 routes with IPv4 PE next hops, unlike VPNv6 6VPE. **No full contemporaneous running-config files were available**; no invented full backups or data-plane packet capture.
+
+## Arquivo de evidências CLI
+
+[Saídas do chat com cabeçalhos de comando e resultados selecionados](CLI-USER-EXCERPTS.txt). Trata-se de excertos de CLI original fornecida pelo usuário, com omissões e trechos assinalados, não de transcrição integral ou backup `show running-config`.
