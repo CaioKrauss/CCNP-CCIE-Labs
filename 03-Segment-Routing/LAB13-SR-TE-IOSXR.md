@@ -50,3 +50,10 @@ I need both policy state and forwarding evidence to establish that the alternati
 **Evidence:** [XR1/XR2 snapshot](configs/LABS12-16-2026-11-17/README.md) · [Coverage and missing evidence](evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).
 
 **Snapshot status (2026-11-17 update):** the linked 05:23 UTC backup is historical, not a verified final/current restore point. Updated running-configs are requested; missing intermediate operational evidence remains pending.
+
+## Retrospective conversation cross-check (2026-12-07)
+
+A recovered **prior assistant summary** of the 2026-11-17 lab described the SR policy as **UP**, the segment list as accepted, and a Binding-SID **24010** as programmed. The same summary reported that forwarding continued through primary `Gi0/0/0/0`, with `Bytes Switched 0` on the expected steered path, so **Color 100 steering was not demonstrated**. L3VPN reachability was reported successful, but that alone does not establish SR-TE steering.
+
+**Evidence classification:** retrospective assistant summary, **not original user CLI**; no original policy-state/CEF output has been added to this repository. Accordingly, the historical report of a policy being UP must not be interpreted as independently verified from this file. Do not repeat this lab merely to repeat SR-TE basics; remaining gap is an optional targeted proof of actual steering, if supported by XRv 6.3.1. The platform limitation remains a hypothesis, not an established root cause.
+
