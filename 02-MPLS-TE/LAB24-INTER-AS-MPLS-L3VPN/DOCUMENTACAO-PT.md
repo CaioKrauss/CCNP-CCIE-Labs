@@ -1,16 +1,16 @@
-# LAB 24 — Inter-AS MPLS L3VPN: Options A, B e C adaptada
+# LAB 24 — Inter-AS MPLS L3VPN: Options A, B and adapted C
 
-Registro consolidado em 01/12/2026, America/Sao_Paulo. Horários da CLI mantidos em UTC, sem auditoria dos relógios dos roteadores.
+Record consolidated on 2026-12-01, America/Sao_Paulo. CLI timestamps remain in UTC; router clock accuracy was not audited.
 
-## Resultado do laboratório
+## Lab result
 
-**Option A com tráfego confirmado; Option B e Option C adaptada com pings nos dois sentidos.** A recuperação dos turnos anteriores de “Análise BGP LU” permitiu documentar as configurações, falhas e correções. A coleta posterior acrescentou os quatro running-configs reais, os startup-configs de R1/R2 e as verificações de persistência dos XRs.
+**Option A traffic confirmed; bidirectional pings confirmed for Option B and adapted Option C.** Recovering older turns from the BGP LU analysis conversation made it possible to document configurations, failures and fixes. The later collection added four real running-configs, R1/R2 startup-configs and XR persistence checks.
 
-**A Option C clássica com BGP-LU entre domínios independentes não foi validada.** O resultado funcional utiliza MP-eBGP VPNv4 direto entre R1/R2 sobre o transporte compartilhado IS-IS, LDP e SR-MPLS/SRMS.
+**Classic Option C with BGP-LU between independent domains was not validated.** The working result uses direct MP-eBGP VPNv4 between R1/R2 over shared IS-IS, LDP and SR-MPLS/SRMS transport.
 
-As saídas históricas são CLI enviada pelo usuário no chat. Os backups são uma coleta posterior do estado combinado, com configurações de labs anteriores coexistindo. Uma sugestão do assistente só é tratada como configuração confirmada quando há CLI ou snapshot correspondente. Não houve alteração de roteamento, write memory, commit, reload ou novos pings durante esta coleta; apenas ajustes de paginação/largura do terminal e comandos de leitura.
+Historical outputs are CLI pasted by the user in the chat. Backups were collected later from the combined state, with earlier lab configurations still present. Assistant suggestions are considered confirmed configuration only when supported by matching CLI or a snapshot. No routing changes, write memory, commit, reload or new pings were performed during collection; only terminal pagination/width adjustments and read-only commands.
 
-## Topologia e papéis
+## Topology and roles
 
 ```text
 AS65101                    AS65000                         AS65102
@@ -20,43 +20,43 @@ R1 -------- XR1 ====================== XR2 -------- R2
                     10.0.12.4/30
 ```
 
-| Enlace | Lado esquerdo | Lado direito |
+| Link | Left side | Right side |
 | --- | --- | --- |
 | R1–XR1 | R1 Fa0/0 10.0.13.1/30 | XR1 Gi0/0/0/1 10.0.13.2/30 |
-| XR1–XR2 principal | XR1 Gi0/0/0/0 10.0.12.1/30 | XR2 Gi0/0/0/0 10.0.12.2/30 |
-| XR1–XR2 alternativo | XR1 Gi0/0/0/2 10.0.12.5/30 | XR2 Gi0/0/0/2 10.0.12.6/30 |
+| XR1–XR2 primary | XR1 Gi0/0/0/0 10.0.12.1/30 | XR2 Gi0/0/0/0 10.0.12.2/30 |
+| XR1–XR2 alternate | XR1 Gi0/0/0/2 10.0.12.5/30 | XR2 Gi0/0/0/2 10.0.12.6/30 |
 | XR2–R2 | XR2 Gi0/0/0/1 10.0.24.1/30 | R2 Fa0/0 10.0.24.2/30 |
-| VLAN 124 da Option A | R1 Fa0/0.124 10.124.0.1/30 | XR1 Gi0/0/0/1.124 10.124.0.2/30 |
+| Option A VLAN 124 | R1 Fa0/0.124 10.124.0.1/30 | XR1 Gi0/0/0/1.124 10.124.0.2/30 |
 
-R1/R2 usam IOS 15.2; os snapshots de XR1/XR2 identificam IOS XR 6.3.1. O transporte usa IS-IS CORE nível 2. Os enlaces entre XRs têm métricas 10 e 100. Há LDP nos enlaces de borda e SR-MPLS entre os XRs. O XR1 anuncia pelo mapping-server os mapeamentos 3.3.3.3/32 → índice 3 e 4.4.4.4/32 → índice 4.
+R1/R2 run IOS 15.2; XR1/XR2 snapshots identify IOS XR 6.3.1. Transport uses level-2 IS-IS CORE. The XR interconnects have metrics 10 and 100. Edge links use LDP, while the XR interconnects use SR-MPLS. XR1's mapping server advertises 3.3.3.3/32 → index 3 and 4.4.4.4/32 → index 4.
 
-**XR1–XR2 é iBGP no AS65000.** A fronteira estudada nas Options A/B é R1–XR1; o endpoint remoto é o XR2. R1 acumula as funções de PE e borda na B. Na C adaptada, os PEs são R1/R2 e as loopbacks nas VRFs simulam os endpoints de serviço. Não há CEs separados neste cenário.
+**XR1–XR2 is iBGP in AS65000.** The border examined in Options A/B is R1–XR1, with XR2 as the remote endpoint. R1 combines PE and border roles in B. In adapted C, R1/R2 are the PEs and VRF loopbacks emulate service endpoints. This scenario has no separate CEs.
 
-| VRF / equipamento | RD | RT import/export | Endpoint |
+| VRF / device | RD | Import/export RT | Endpoint |
 | --- | --- | --- | --- |
 | INTER-AS-LAB / R1 | 65101:124 | 65000:124 | Lo124 192.0.2.1/32 |
 | INTER-AS-LAB / XR1 | 65000:124 | 65000:124 | Lo124 192.0.2.2/32 |
 | INTER-AS-LAB / XR2 | 65000:125 | 65000:124 | Lo124 192.0.2.3/32 |
-| INTER-AS-LAB / R2, tentativa posterior da C | 65102:124 | 65000:124 | Lo124 192.0.2.4/32 |
+| INTER-AS-LAB / R2, later C trial | 65102:124 | 65000:124 | Lo124 192.0.2.4/32 |
 | OPTION-C / R1 | 65101:300 | 65000:300 | Lo300 192.0.2.11/32 |
 | OPTION-C / R2 | 65102:300 | 65000:300 | Lo300 192.0.2.22/32 |
 
-RD distingue o prefixo VPNv4; RT controla importação/exportação. Valores de RT coincidentes não garantem transporte funcional.
+RD distinguishes VPNv4 prefixes; RT controls import/export. Matching RT values do not guarantee working transport.
 
-## Comparação para revisão
+## Review comparison
 
-| Opção | Troca entre domínios | Aplicação neste lab |
+| Option | Interdomain exchange | Implementation in this lab |
 | --- | --- | --- |
-| A | IPv4/eBGP por VRF; cada borda trata a outra como CE | VLAN124 R1–XR1; transporte VPNv4 interno até XR2 |
-| B | VPNv4 com labels entre ASBRs | R1–XR1 no enlace global; XR1 usa next-hop-self VPNv4 para XR2 |
-| C clássica | VPNv4 multihop entre PEs/RRs; transporte rotulado para os PEs entre ASes | Não concluída com BGP-LU neste experimento |
-| C adaptada | VPNv4 direto entre R1/R2 | Transporte compartilhado IS-IS/LDP/SR/SRMS validado pelos testes |
+| A | IPv4/eBGP per VRF; each border treats the other as a CE | VLAN124 R1–XR1; internal VPNv4 transport to XR2 |
+| B | Labeled VPNv4 between ASBRs | R1–XR1 over the global link; XR1 uses VPNv4 next-hop-self toward XR2 |
+| Classic C | Multihop VPNv4 between PEs/RRs; labeled PE reachability across ASes | Not completed with BGP-LU in this experiment |
+| Adapted C | Direct VPNv4 between R1/R2 | Shared IS-IS/LDP/SR/SRMS transport validated by tests |
 
-Referência conceitual: [RFC 4364, seção 10](https://www.rfc-editor.org/rfc/rfc4364.html#section-10). Três labels podem ser necessários na C quando o núcleo não conhece as /32 remotas, mas não são requisito universal. A/B e serviços antigos permanecem configurados; o lab não demonstrou a retirada de todas as rotas VPNv4 dos roteadores intermediários nem a separação dos IGPs dos provedores.
+Conceptual reference: [RFC 4364, section 10](https://www.rfc-editor.org/rfc/rfc4364.html#section-10). C may require three labels when the core does not know the remote /32s, but this is not a universal requirement. A/B and earlier services remain configured; this lab did not demonstrate removal of all VPNv4 routes from intermediate routers or separation of provider IGPs.
 
-## Option A — VRF-to-VRF com eBGP
+## Option A — VRF-to-VRF with eBGP
 
-A VLAN124 foi acrescentada ao enlace físico R1–XR1, mantendo o transporte global sem tag. Trechos confirmados nos backups:
+VLAN124 was added to the physical R1–XR1 link, preserving untagged global transport. Excerpts confirmed in the backups:
 
 ```text
 ! R1
@@ -80,7 +80,7 @@ router bgp 65101
 ```
 
 ```text
-! XR1: trechos da hierarquia ativa
+! XR1: excerpts from the active hierarchy
 vrf INTER-AS-LAB
  address-family ipv4 unicast
   import route-target
@@ -106,15 +106,15 @@ router bgp 65000
     route-policy PASS-ALL out
 ```
 
-No XR2: VRF com o mesmo RT65000:124, RD65000:125, Loopback124 192.0.2.3/32, `redistribute connected` e `label mode per-vrf`. A sessão VPNv4 interna usa as loopbacks1.1.1.1/2.2.2.2.
+On XR2: a VRF with the same RT65000:124, RD65000:125, Loopback124 192.0.2.3/32, `redistribute connected` and `label mode per-vrf`. The internal VPNv4 session uses loopbacks 1.1.1.1/2.2.2.2.
 
-### Falha de configuração no XR2
+### XR2 configuration failure
 
-Às01:50, o commit foi bloqueado por inconsistência entre running e persistent. `show configuration failed` não trouxe configuração falha; `show configuration inconsistency` não foi aceito nessa CLI. Os comandos úteis foram `show configuration persistent diff`, `show configuration history alarm` e `show configuration commit list`.
+At 01:50, the commit was blocked by an inconsistency between running and persistent configuration. `show configuration failed` returned no failed configuration; `show configuration inconsistency` was not accepted by this CLI. Useful commands were `show configuration persistent diff`, `show configuration history alarm` and `show configuration commit list`.
 
-O diff mostrava PASS-ALL e quatro policies de labs anteriores. O alarme tinha sido levantado às01:14:32. A conversa propôs `clear configuration inconsistency`; o eco da execução não foi recuperado, mas a coleta atual confirma o alarme limpo às01:53:00.
+The diff showed PASS-ALL and four policies from earlier labs. The alarm had been raised at 01:14:32. The conversation proposed `clear configuration inconsistency`; its execution echo was not recovered, but the current collection confirms the alarm cleared at 01:53:00.
 
-Às01:56:22, `show running-config route-policy PASS-ALL` retornou `% No such configuration item(s)`, embora o BGP Established continuasse referenciando essa policy. Foi proposta a restauração:
+At 01:56:22, `show running-config route-policy PASS-ALL` returned `% No such configuration item(s)`, although the Established BGP session still referenced that policy. Restoration was proposed:
 
 ```text
 route-policy PASS-ALL
@@ -122,28 +122,28 @@ route-policy PASS-ALL
 end-policy
 ```
 
-Também foram sugeridos `clear bgp vpnv4 unicast 1.1.1.1 soft in` e `clear bgp ipv4 labeled-unicast 1.1.1.1 soft in`. Não há eco auditado desses refreshes. Às01:57:20, o XR2 passou a mostrar os prefixos10.124.0.0/30,192.0.2.1/32 e192.0.2.2/32 na VPNv4/VRF. O backup atual confirma PASS-ALL presente. As quatro outras policies continuam ausentes e são tratadas na seção de ressalvas.
+`clear bgp vpnv4 unicast 1.1.1.1 soft in` and `clear bgp ipv4 labeled-unicast 1.1.1.1 soft in` were also suggested. No audited execution echo is available for these refreshes. At 01:57:20, XR2 began showing 10.124.0.0/30, 192.0.2.1/32 and 192.0.2.2/32 in VPNv4/the VRF. The current backup confirms PASS-ALL exists. The other four policies remain absent and are discussed under caveats.
 
-### Origem do ping precisa pertencer à VRF
+### The ping source must belong to the VRF
 
-Às01:58:32 o XR2 já tinha as rotas, mas ainda não tinha uma interface local na INTER-AS-LAB. `source 2.2.2.2` e `source lo0` retornaram `%% Invalid source address`: Lo0 pertence à tabela global. Após criar Lo124192.0.2.3/32 na VRF:
+At 01:58:32, XR2 had the routes but no local interface in INTER-AS-LAB. `source 2.2.2.2` and `source lo0` returned `%% Invalid source address`: Lo0 belongs to the global table. After creating Lo124 192.0.2.3/32 in the VRF:
 
 - XR2 .3→R1 .1: **5/5, RTT9/11/19ms**,01:59:50.
 - XR2 .3→XR1 .2: **5/5, RTT1/2/9ms**,01:59:51.
 
-O CEF do XR2 para .1 impunha `{ImplNull 24016}` via1.1.1.1. O CEF do XR1 às02:00:34 saía pela subinterface124 para10.124.0.1 com `{None}`, consistente com handoff IP da Option A. Uma consulta filtrada vazia de label24016 não foi usada como prova de ausência da entrada. Os dois testes acima são os pings A diretamente recuperados; não se inventa o RTT do teste reverso.
+XR2 CEF for .1 imposed `{ImplNull 24016}` via 1.1.1.1. At 02:00:34, XR1 CEF exited subinterface 124 toward 10.124.0.1 with `{None}`, consistent with Option A's IP handoff. An empty filtered query for label 24016 was not treated as proof that the entry was absent. The two tests above are the directly recovered Option A pings; no reverse-test RTT is invented.
 
-## Option B — MP-eBGP VPNv4 entre bordas
+## Option B — MP-eBGP VPNv4 between border routers
 
-A sessão global R1 10.0.13.1/AS65101 ↔ XR1 10.0.13.2/AS65000 recebeu VPNv4. No R1, `neighbor 10.0.13.2 activate` e `send-community extended` ficam em `address-family vpnv4`. No XR1, o vizinho10.0.13.1 tem `address-family vpnv4 unicast` com PASS-ALL in/out. O LDP R1–XR1 estava Oper; o snapshot atual do R1 contém `mpls ip` e `mpls bgp forwarding` na Fa0/0.
+VPNv4 was added to the global R1 10.0.13.1/AS65101 ↔ XR1 10.0.13.2/AS65000 session. On R1, `neighbor 10.0.13.2 activate` and `send-community extended` belong under `address-family vpnv4`. On XR1, neighbor 10.0.13.1 has `address-family vpnv4 unicast` with PASS-ALL in/out. R1–XR1 LDP was Oper; the current R1 snapshot contains `mpls ip` and `mpls bgp forwarding` on Fa0/0.
 
-Uma tentativa colou dois comandos `neighbor` na mesma linha e foi rejeitada. Isso foi erro de entrada, sem demonstrar falta de suporte VPNv4. A configuração da Option A não foi removida.
+One attempt pasted two `neighbor` commands on the same line and was rejected. This was an input error, not evidence of missing VPNv4 support. Option A configuration was not removed.
 
-### Primeiro problema: next-hop errado no XR2
+### First problem: incorrect next-hop on XR2
 
-Às02:11:23, o CEF da VRF no XR2 para192.0.2.1/32 recursava em10.0.13.1/32, unresolved, com label23 e descarte. Pings falharam nos dois sentidos e traceroute mostrou asteriscos. Às02:13:56 o XR1 ainda anunciava o next-hop10.0.13.1.
+At 02:11:23, XR2 VRF CEF for 192.0.2.1/32 recursed through unresolved 10.0.13.1/32, with label 23 and drop forwarding. Pings failed in both directions and traceroute showed asterisks. At 02:13:56, XR1 still advertised next-hop 10.0.13.1.
 
-`next-hop-self` estava apenas na AF IPv4; precisou ser aplicado na AF que transporta o serviço. Hierarquia confirmada no backup:
+`next-hop-self` was configured only in the IPv4 AF; it had to be applied in the AF carrying the service. Hierarchy confirmed in the backup:
 
 ```text
 router bgp 65000
@@ -152,11 +152,11 @@ router bgp 65000
    next-hop-self
 ```
 
-Depois, o XR2 passou a usar1.1.1.1 e `{ImplNull 24018}`. Mesmo assim houve **0/10 às02:19**, portanto a resolução no ingresso não encerrava o diagnóstico.
+XR2 then used 1.1.1.1 and `{ImplNull 24018}`. Nevertheless, the result was **0/10 at 02:19**, so ingress resolution did not complete the diagnosis.
 
-### Segundo problema: recursão no próprio XR1
+### Second problem: recursion on XR1 itself
 
-Às02:21:42 o XR1 ainda tinha recursão unresolved para10.0.13.1/32 com label23. O ping global XR2→XR1 já era5/5,1/1/1ms, e não havia erros nas interfaces examinadas. A correção específica deste cenário foi:
+At 02:21:42, XR1 still had unresolved recursion for 10.0.13.1/32 with label 23. Global XR2→XR1 ping was already 5/5, 1/1/1 ms, and the inspected interfaces had no errors. The scenario-specific fix was:
 
 ```text
 router static
@@ -164,28 +164,28 @@ router static
   10.0.13.1/32 GigabitEthernet0/0/0/1
 ```
 
-A rota está no running-config coletado. Não se generaliza essa solução como obrigatória para qualquer peering Ethernet ou qualquer versão do XR.
+The route is present in the collected running-config. This workaround is not a universal requirement for every Ethernet peering or XR release.
 
-Depois da correção:
+After the fix:
 
 - XR2 .3→R1 .1: **5/5,9/9/9ms**,02:23:10.
 - R1 .1→XR2 .3: **5/5,52/55/60ms**.
-- R1 label23 para .1 na INTER-AS-LAB:1000bytes.
-- XR1 às02:24:32:24018→23 para RD65101:124:.1,32240bytes;24019 Pop para10.0.13.1/32,37510bytes;24017→24011 para RD65000:125:.3,130076bytes.
+- R1 label 23 for .1 in INTER-AS-LAB: 1000 bytes.
+- XR1 at 02:24:32: 24018→23 for RD65101:124:.1, 32240 bytes; 24019 Pop for 10.0.13.1/32, 37510 bytes; 24017→24011 for RD65000:125:.3, 130076 bytes.
 
-As rotas/labels escolhidos sustentam o encaminhamento da B apesar da coexistência da A. Os contadores são snapshots, sem isolamento de cada fluxo ou captura de pacotes.
+The selected routes/labels support B forwarding despite A remaining configured. Counters are snapshots, without per-flow isolation or packet captures.
 
-## Option C adaptada — separando serviço e transporte
+## Adapted Option C — separating service and transport
 
-### Tentativa de BGP-LU
+### BGP-LU trial
 
-A AF labeled-unicast XR1–R1 começou em `(NoNeg)` e passou a negociar após `send-label`. Ainda assim, o XR1 não recebeu a loopback esperada via LU. Ao anunciar `network 3.3.3.3 mask 255.255.255.255`, o R1 mostrou o prefixo BGP local, porém com `nolabel/nolabel`; o XR1 o aprendia por IPv4 unicast, enquanto a listagem de rotas do vizinho LU estava vazia.
+The XR1–R1 labeled-unicast AF initially showed `(NoNeg)` and negotiated after `send-label`. Even so, XR1 did not receive the expected loopback through LU. When `network 3.3.3.3 mask 255.255.255.255` was announced, R1 showed the local BGP prefix with `nolabel/nolabel`; XR1 learned it through IPv4 unicast, while the LU neighbor route listing remained empty.
 
-Também foi testado `send-label explicit-null`; o detalhe do vizinho reconhecia explicit-null, mas o prefixo continuou sem label. O estado final retém `send-label` comum. O anúncio203.0.113.24/32 com label3 do LAB23 entre XRs não comprova transporte LU para3.3.3.3/32. Não há base para declarar uma limitação universal da imagem IOS nem uma causa raiz definitiva da tentativa LU.
+`send-label explicit-null` was also tested; the neighbor detail acknowledged explicit-null, but the prefix remained unlabeled. The final state retains ordinary `send-label`. The LAB23 advertisement of 203.0.113.24/32 with label 3 between the XRs does not prove LU transport for 3.3.3.3/32. The evidence does not establish a universal IOS-image limitation or a definitive root cause for the LU trial.
 
-### Sessão VPNv4 direta e VRF dedicada
+### Direct VPNv4 session and dedicated VRF
 
-R1↔R2 usa eBGP multihop entre3.3.3.3/4.4.4.4, update-sourceLoopback0 e `ebgp-multihop 10`. Os peers são desativados em IPv4 unicast e ativados em VPNv4 com extended communities. Trecho confirmado do R1:
+R1↔R2 uses multihop eBGP between 3.3.3.3/4.4.4.4, Loopback0 update-source and `ebgp-multihop 10`. Peers are disabled in IPv4 unicast and enabled in VPNv4 with extended communities. Confirmed R1 excerpt:
 
 ```text
 router bgp 65101
@@ -204,15 +204,15 @@ router bgp 65101
  exit-address-family
 ```
 
-O R2 usa o inverso: vizinho3.3.3.3, remote-as65101, network192.0.2.22/32 na OPTION-C. Os RDs são65101:300/65102:300 e o RT65000:300.
+R2 uses the inverse: neighbor 3.3.3.3, remote-as 65101, network 192.0.2.22/32 in OPTION-C. RDs are 65101:300/65102:300 and RT is 65000:300.
 
-A primeira tentativa reutilizou INTER-AS-LAB (.1↔.4), coexistindo com as rotas A/B; os pings falharam. A VRF OPTION-C isolou o serviço, mas não resolveu sozinha o transporte: o R2 tinha .11 via3.3.3.3 e ainda falhava0/5. R1/R2 já alcançavam as loopbacks globais:5/5 em ambos os sentidos, RTT52/58/64ms e52/53/56ms. Ping IP global não comprova entrega de pacote com a pilha VPN.
+The first attempt reused INTER-AS-LAB (.1↔.4), alongside A/B routes; pings failed. OPTION-C isolated the service but did not fix transport by itself: R2 had .11 via 3.3.3.3 and still failed 0/5. R1/R2 already reached the global loopbacks: 5/5 both ways, RTTs 52/58/64 ms and 52/53/56 ms. Global IP ping does not prove delivery of a packet carrying a VPN label stack.
 
-O CEF de serviço do R2 impunha24008 e25; no R1 o label25 para192.0.2.11/32 na OPTION-C tinha0bytes antes da recuperação. No teste inicial .4, o contador do label22 no R2 permaneceu500bytes enquanto o ping reverso falhava; não foi tratado como delta de sucesso.
+R2 service CEF imposed 24008 and 25; on R1, label 25 for 192.0.2.11/32 in OPTION-C had 0 bytes before recovery. In the initial .4 test, R2's label 22 counter remained at 500 bytes while the reverse ping failed; this was not treated as a successful traffic delta.
 
-### Correção decisiva: voltar à resolução IS-IS/SRMS
+### Decisive fix: restore IS-IS/SRMS resolution
 
-Às02:43:12 a LFIB do XR1 mostrava16003 `Unlabelled`. Às02:49:09, `show cef 3.3.3.3/32 detail` mostrava `bgp-ext`, via10.0.13.1, context-label16003 e `{ImplNull None}`. A proposta corretiva foi retirar a originação BGP experimental da loopback do R1:
+At 02:43:12, XR1 LFIB showed 16003 as `Unlabelled`. At 02:49:09, `show cef 3.3.3.3/32 detail` showed `bgp-ext`, via 10.0.13.1, context-label 16003 and `{ImplNull None}`. The proposed fix was to remove experimental BGP origination of R1's loopback:
 
 ```text
 configure terminal
@@ -221,7 +221,7 @@ router bgp 65101
 end
 ```
 
-O eco da aplicação não está disponível, mas **o backup final confirma a ausência desse network**. A sequência imediatamente posterior confirma o resultado:
+The execution echo is unavailable, but **the final backup confirms that this network statement is absent**. The immediately following sequence confirms the result:
 
 ```text
 RP/0/0/CPU0:XR1#show route 3.3.3.3/32
@@ -235,24 +235,24 @@ Routing entry for 3.3.3.3/32
   No advertising protos.
 ```
 
-Às02:49:44.813,16003 era Pop viaGi0/0/0/1→10.0.13.1,101bytes;24006 também era Pop para3.3.3.3/32. Os pings finais da OPTION-C passaram nos dois sentidos.
+At 02:49:44.813, 16003 was Pop via Gi0/0/0/1→10.0.13.1, 101 bytes; 24006 was also Pop for 3.3.3.3/32. Final OPTION-C pings succeeded in both directions.
 
-É um caso de interação entre seleção de rota e programação de labels nesta topologia, não uma regra de que BGP quebra SRMS. Sem captura no enlace, não se afirma o ponto exato de descarte de cada pacote.
+This is an interaction between route selection and label programming in this topology, not a rule that BGP breaks SRMS. Without a link capture, the exact drop point of each packet cannot be asserted.
 
-### Pilha reconstruída a partir de CEF/LFIB
+### Stack reconstructed from CEF/LFIB
 
 ```text
 R2  -- [24008,25] --> XR2
 XR2 -- [16003,25] --> XR1
 XR1 -- [25] -------> R1
-R1  -- termina 25 -> VRF OPTION-C
+R1  -- terminates 25 -> VRF OPTION-C
 ```
 
-Isso representa as entradas de encaminhamento observadas, não uma captura.24008 é o label de transporte recebido pelo XR2 para o caminho até 3.3.3.3/32; o XR2 troca para16003 e o XR1 faz Pop do transporte, preservando o VPN25 para o R1. Labels têm significado local e podem mudar;24008 no XR1 não precisa significar a mesma coisa que24008 no XR2. `ImplNull` descreve PHP, não um label3 transmitido no pacote. `Unlabelled` deve ser interpretado junto da recursão e da pilha, sem confundi-lo automaticamente com Pop seguro de apenas um label.
+This represents observed forwarding entries, not a capture. 24008 is the transport label received by XR2 for the path to 3.3.3.3/32; XR2 swaps it to 16003, and XR1 pops transport while preserving VPN label 25 for R1. Labels have local significance and can change; 24008 on XR1 need not mean the same thing as 24008 on XR2. `ImplNull` describes PHP, not label 3 transmitted in a packet. Interpret `Unlabelled` together with recursion and the stack, rather than automatically equating it to safely popping only one label.
 
-## Testes históricos consolidados
+## Consolidated historical tests
 
-| Fase / sentido | Origem → destino | Resultado | RTT mín/méd/máx |
+| Phase / direction | Source → destination | Result | RTT min/avg/max |
 | --- | --- | --- | --- |
 | A: XR2→R1 |192.0.2.3→192.0.2.1 |5/5 |9/11/19ms |
 | A: XR2→XR1 |192.0.2.3→192.0.2.2 |5/5 |1/2/9ms |
@@ -275,45 +275,45 @@ Packet sent with a source address of 192.0.2.11
 Success rate is 100 percent (5/5), round-trip min/avg/max = 48/55/60 ms
 ```
 
-Não houve validação de convergência, failover, throughput, MTU máxima com DF, isolamento entre VRFs ou sobrevivência a reboot. Um teste de100bytes não comprova MTU para toda a pilha MPLS.
+Convergence, failover, throughput, maximum DF MTU, inter-VRF isolation and reboot survival were not validated. A 100-byte test does not establish MTU support for the entire MPLS stack.
 
-## Configurações coletadas e persistência
+## Collected configurations and persistence
 
-Coleta em01/12/2026 por volta de00:05–00:06 America/Sao_Paulo; os XRs registram03:06UTC. Os quatro arquivos passaram pela conferência de hostname e `end` final. São snapshots completos do running recebido, com estado de outros labs preservado. O manifesto registra origem e SHA256; os arquivos publicados têm lista própria de hashes. Algumas respostas iniciais da tabela VPNv4 foram cortadas pelo detector de prompt do coletor. Os originais foram mantidos como evidência parcial e as quatro tabelas foram coletadas novamente, com detecção exata do hostname, nos arquivos `*-vpnv4-supplement.txt` com horário próprio. Os snapshots de configuração estavam completos e não foram afetados.
+Collection took place on 2026-12-01 around 00:05–00:06 America/Sao_Paulo; the XRs recorded 03:06 UTC. All four files passed hostname and final `end` checks. These are complete received running-config snapshots, preserving other lab state. The manifest records provenance and SHA256; published files have their own checksum list. Some initial VPNv4 table responses were truncated by the collector's prompt detector. Originals were retained as partial evidence, and all four tables were collected again with exact hostname detection in separately timestamped `*-vpnv4-supplement.txt` files. Configuration snapshots were complete and unaffected.
 
-| Caixa | Confirmação no running | Persistência observada |
+| Device | Confirmed running state | Observed persistence |
 | --- | --- | --- |
-| R1 | A/B e OPTION-C; peer4.4.4.4; sem network3.3.3.3 | Startup antiga, sem as VRFs LAB24 e sem peer VPNv4 direto |
-| R2 | INTER-AS-LAB e OPTION-C; peer3.3.3.3 | Startup antiga, sem as VRFs LAB24 e sem peer VPNv4 direto |
-| XR1 | next-hop-self VPNv4; estática10.0.13.1/32 | persistent diff vazio; sem registros de alarme |
-| XR2 | INTER-AS-LAB e PASS-ALL | persistent diff vazio; alarme limpo às01:53UTC |
+| R1 | A/B and OPTION-C; peer 4.4.4.4; no network 3.3.3.3 | Old startup, without LAB24 VRFs or direct VPNv4 peer |
+| R2 | INTER-AS-LAB and OPTION-C; peer 3.3.3.3 | Old startup, without LAB24 VRFs or direct VPNv4 peer |
+| XR1 | VPNv4 next-hop-self; static 10.0.13.1/32 | Empty persistent diff; no alarm records |
+| XR2 | INTER-AS-LAB and PASS-ALL | Empty persistent diff; alarm cleared at 01:53 UTC |
 
-**Backup do running não equivale a salvar startup.** Não foi executado write memory; não se afirma que R1/R2 preservariam o LAB24 após reload. Um diff persistente vazio no XR2 não significa que as policies antigas estejam corretas ou restauradas.
+**A running-config backup is not a startup save.** No write memory was executed; R1/R2 are not claimed to preserve LAB24 after reload. An empty persistent diff on XR2 does not mean earlier policies are correct or restored.
 
-### Ressalva: quatro policies antigas ausentes no XR2
+### Caveat: four earlier policies missing on XR2
 
-O running atual define PASS-ALL, mas ainda referencia:
+The current running-config defines PASS-ALL but still references:
 
-| Policy ausente | Onde é referenciada | Comportamento descrito no diff histórico |
+| Missing policy | Referenced location | Behavior described in historical diff |
 | --- | --- | --- |
-| LAB21-RTBH-IN | neighbor1.1.1.1 IPv4 unicast in | community65000:666 → next-hop discard; demais pass |
+| LAB21-RTBH-IN | neighbor 1.1.1.1 IPv4 unicast in | community 65000:666 → next-hop discard; otherwise pass |
 | LAB22-DROP-OUT | neighbor1.1.1.1 IPv4 flowspec out | drop |
 | EBGP-R2-ECMP-IN | neighbor10.0.24.2 IPv4 unicast in |198.51.100.0/24 → local-pref200; pass |
-| LAB21-R2-OUT | neighbor10.0.24.2 IPv4 unicast out |198.51.100.77/32 → drop; demais pass |
+| LAB21-R2-OUT | neighbor 10.0.24.2 IPv4 unicast out | 198.51.100.77/32 → drop; otherwise pass |
 
-São evidências de divergência do estado do equipamento em relação aos labs anteriores, não comandos restaurados. As páginas e backups antigos foram preservados. Nenhuma policy foi recriada automaticamente e não foi declarado que os labs anteriores continuam operacionais.
+These findings document device-state drift from previous labs, not restored commands. Earlier pages and backups were preserved. No policy was recreated automatically, and earlier labs are not claimed to remain operational.
 
-## Ordem de troubleshooting e comandos
+## Troubleshooting order and commands
 
-1. Interfaces, IS-IS e alcance às loopbacks de transporte.
-2. LDP/SR/LFIB para essas loopbacks.
-3. AF BGP correta, policies existentes, prefixos recebidos/anunciados.
-4. RD/RT, rota na VRF e origem do ping pertencente à VRF.
-5. Recursão do next-hop em cada caixa, incluindo a borda de saída.
-6. Label VPN + label de transporte, LFIB downstream e teste bidirecional.
-7. Persistência em startup/commit, separada do sucesso do tráfego.
+1. Interfaces, IS-IS and transport-loopback reachability.
+2. LDP/SR/LFIB for those loopbacks.
+3. Correct BGP AF, existing policies, received/advertised prefixes.
+4. RD/RT, VRF route and a ping source belonging to that VRF.
+5. Next-hop recursion on every router, including the egress border.
+6. VPN label + transport label, downstream LFIB and bidirectional testing.
+7. Startup/commit persistence, assessed separately from successful traffic.
 
-Os arquivos de evidências contêm os comandos realmente executados na coleta e suas respostas. A lista abaixo é roteiro de revisão, sem afirmar que todos foram repetidos agora:
+Evidence files contain commands actually executed during collection and their responses. The following list is a review procedure, not a claim that every command was rerun:
 
 ```text
 ! IOS
@@ -335,23 +335,23 @@ show configuration persistent diff
 show configuration history alarm
 ```
 
-## Revisão ativa
+## Active review
 
-1. **Established basta?** Não: AF negociada, aceitação da rota, recursão, label e tráfego são verificações diferentes.
-2. **Por que o primeiro next-hop-self não resolveu?** Estava na AF IPv4, enquanto a rota de serviço era VPNv4; depois ainda havia recursão defeituosa no XR1.
-3. **Por que o ping com2.2.2.2 falhou na VRF?** A origem pertencia à tabela global.
-4. **Por que criar OPTION-C não resolveu imediatamente?** Separou o serviço A/B, mas o defeito de transporte persistia.
-5. **Por que C adaptada?** VPNv4 direto entre PEs, mas transporte por IGP compartilhado/LDP/SRMS; LU inter-AS completo não foi demonstrado.
-6. **O que mudou no XR1 após remover o anúncio da loopback?**3.3.3.3/32 voltou a IS-IS/SRMS e16003 a Pop; os pings passaram.
-7. **As configurações estão salvas para reload?** Backups existem, mas startup R1/R2 diverge. XRs têm diff persistente vazio; não houve reboot.
+1. **Is Established enough?** No: AF negotiation, route acceptance, recursion, labels and traffic are separate checks.
+2. **Why did the first next-hop-self fail to fix the issue?** It was under IPv4 while the service route was VPNv4; faulty recursion also remained on XR1.
+3. **Why did the VRF ping sourced from 2.2.2.2 fail?** The source belonged to the global table.
+4. **Why did creating OPTION-C not fix everything immediately?** It separated the A/B service, but the transport defect remained.
+5. **Why adapted C?** Direct VPNv4 between PEs, but shared IGP/LDP/SRMS transport; complete inter-AS LU was not demonstrated.
+6. **What changed on XR1 after removing the loopback announcement?** 3.3.3.3/32 returned to IS-IS/SRMS and 16003 to Pop; pings succeeded.
+7. **Are configurations saved for reload?** Backups exist, but R1/R2 startup differs. XRs have empty persistent diffs; no reboot was tested.
 
-## Fontes, anexos e preservação
+## Sources, attachments and preservation
 
-- [Conversa Análise BGP LU](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b): histórico de CLI, testes e orientações; orientações sem confirmação permanecem identificadas.
-- [GitHub — guia completo e anexos](https://github.com/CaioKrauss/CCNP-CCIE-Labs/tree/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN).
-- [Quatro running-configs e dois startup-configs](https://github.com/CaioKrauss/CCNP-CCIE-Labs/tree/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/configs).
-- [CLI atual, persistência, diferenças e manifesto](https://github.com/CaioKrauss/CCNP-CCIE-Labs/tree/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/evidence).
-- [Trechos históricos de CLI](https://github.com/CaioKrauss/CCNP-CCIE-Labs/blob/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/HISTORICAL-EVIDENCE.md).
-- [RFC4364, seção10](https://www.rfc-editor.org/rfc/rfc4364.html#section-10), referência conceitual.
+- [BGP LU analysis conversation](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b): historical CLI, tests and guidance; unconfirmed guidance remains explicitly identified.
+- [GitHub — complete guide and attachments](https://github.com/CaioKrauss/CCNP-CCIE-Labs/tree/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN).
+- [Four running-configs and two startup-configs](https://github.com/CaioKrauss/CCNP-CCIE-Labs/tree/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/configs).
+- [Current CLI, persistence, differences and manifest](https://github.com/CaioKrauss/CCNP-CCIE-Labs/tree/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/evidence).
+- [Historical CLI excerpts](https://github.com/CaioKrauss/CCNP-CCIE-Labs/blob/main/02-MPLS-TE/LAB24-INTER-AS-MPLS-L3VPN/HISTORICAL-EVIDENCE.md).
+- [RFC 4364, section 10](https://www.rfc-editor.org/rfc/rfc4364.html#section-10), conceptual reference.
 
-A primeira versão da nota só tinha os cinco turnos finais. Esta revisão substitui aquela limitação pelo histórico recuperado e pela coleta real das caixas. Não existem snapshots completos independentes de cada fase A/B; os backups são do estado final combinado. As páginas e arquivos de laboratórios anteriores não foram sobrescritos.
+The first note contained only the final five turns. This revision replaces that retrieval limitation with recovered history and real device collection. Independent complete snapshots of each A/B phase are unavailable; backups represent the final combined state. Earlier lab pages and files were not overwritten.

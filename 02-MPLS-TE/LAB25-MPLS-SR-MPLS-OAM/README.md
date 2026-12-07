@@ -1,19 +1,19 @@
 # LAB 25 — MPLS / SR-MPLS OAM
 
-Coleta em 02/12/2026, 22:31 (America/Sao_Paulo); os consoles registram 03/12/2026, 01:31 UTC. Configurações reais de R1, XR1, XR2 e R2 obtidas por `show running-config` nos consoles EVE-NG. IOS XR 6.3.1 nos XR; IOS 15.2 nos R1/R2.
+Collected on 2026-12-02 at 22:31 (America/Sao_Paulo); consoles recorded 2026-12-03 at 01:31 UTC. Real R1, XR1, XR2 and R2 configurations were obtained using `show running-config` on EVE-NG consoles. IOS XR 6.3.1 on the XRs; IOS 15.2 on R1/R2.
 
-## Arquivos
+## Files
 
-- `configs/<roteador>-running.cfg`: configuração ativa completa por roteador.
-- `evidence/<roteador>-live-cli.txt`: comandos e saídas da coleta.
-- `evidence/historical-oam.txt`: saídas fornecidas pelo usuário na conversa “Análise BGP LU”, antes/durante o failover e na restauração.
-- `SHA256SUMS`: integridade das quatro configurações publicadas.
+- `configs/<router>-running.cfg`: complete active configuration per router.
+- `evidence/<router>-live-cli.txt`: collection commands and outputs.
+- `evidence/historical-oam.txt`: user-supplied outputs from the BGP LU analysis conversation, before/during failover and during restoration.
+- `SHA256SUMS`: integrity checks for the four published configurations.
 
-As configurações incluem recursos de laboratórios anteriores; não são um template mínimo. Nenhuma configuração de roteamento foi alterada nesta coleta. Não houve `write memory`, novo commit, reboot ou comparação com startup-config.
+Configurations include features from earlier labs; they are not a minimal template. No routing configuration was changed during collection. No `write memory`, new commit, reboot or startup-config comparison was performed.
 
-## Cenário e comandos
+## Scenario and commands
 
-R1 — XR1 — XR2 — R2. Entre XR1 e XR2 há dois enlaces: principal `Gi0/0/0/0`, 10.0.12.1↔10.0.12.2, métrica IS-IS 10; alternativo `Gi0/0/0/2`, 10.0.12.5↔10.0.12.6, métrica 100. Loopbacks XR1/XR2: 1.1.1.1/32 e 2.2.2.2/32. Ambos têm `mpls oam` na configuração coletada.
+R1 — XR1 — XR2 — R2. XR1 and XR2 have two links: primary `Gi0/0/0/0`, 10.0.12.1↔10.0.12.2, IS-IS metric 10; alternate `Gi0/0/0/2`, 10.0.12.5↔10.0.12.6, metric 100. XR1/XR2 loopbacks: 1.1.1.1/32 and 2.2.2.2/32. Both have `mpls oam` in the collected configuration.
 
 XR1:
 
@@ -26,25 +26,25 @@ ping sr-mpls 2.2.2.2/32
 traceroute sr-mpls 2.2.2.2/32
 ```
 
-XR2: mesmos comandos, usando `1.1.1.1/32` como destino. R1/R2: `show running-config` e `show ip interface brief`.
+XR2: the same commands, using `1.1.1.1/32` as the destination. R1/R2: `show running-config` and `show ip interface brief`.
 
-## Resultados comprovados
+## Confirmed results
 
-| Etapa | Resultado |
+| Stage | Result |
 | --- | --- |
-| Histórico: ping SR-MPLS XR1→XR2 e XR2→XR1 | 5/5 em ambos; RTT médio 2 ms e 1 ms |
-| Histórico: traceroute pelo principal | Sucesso nos dois sentidos; um salto, `implicit-null`, MRU 1500 |
-| Histórico: caminho alternativo no XR1 | Rota IS-IS SR via 10.0.12.6, Gi0/0/0/2, métrica 100 |
-| Histórico: OAM no alternativo | Traceroute 10.0.12.5→10.0.12.6, sucesso, 10 ms |
-| Histórico: restauração | `no shutdown` + `commit` na Gi0/0/0/0 do XR1; syslog Up |
-| Coleta atual: principal restaurado | Gi0/0/0/0 Up/Up nos dois XR; adjacências IS-IS Up |
-| Coleta atual: rota primária | Métrica 10 via Gi0/0/0/0 nos dois sentidos; XR1 também lista backup Local-LFA via Gi0/0/0/2 |
-| Coleta atual: ping SR-MPLS | 5/5 nos dois sentidos; RTT min/médio/máx 1/2/10 ms |
-| Coleta atual: traceroute | Principal em ambos; XR1→XR2 10 ms, XR2→XR1 1 ms; `implicit-null` |
+| Historical: SR-MPLS ping XR1→XR2 and XR2→XR1 | 5/5 both ways; average RTT 2 ms and 1 ms |
+| Historical: traceroute over primary link | Successful both ways; one hop, `implicit-null`, MRU 1500 |
+| Historical: alternate path on XR1 | IS-IS SR route via 10.0.12.6, Gi0/0/0/2, metric 100 |
+| Historical: OAM on alternate path | Traceroute 10.0.12.5→10.0.12.6, successful, 10 ms |
+| Historical: restoration | `no shutdown` + `commit` on XR1 Gi0/0/0/0; Up syslog |
+| Current collection: primary restored | Gi0/0/0/0 Up/Up on both XRs; IS-IS adjacencies Up |
+| Current collection: primary route | Metric 10 via Gi0/0/0/0 both ways; XR1 also lists Local-LFA backup via Gi0/0/0/2 |
+| Current collection: SR-MPLS ping | 5/5 both ways; RTT min/avg/max 1/2/10 ms |
+| Current collection: traceroute | Primary both ways; XR1→XR2 10 ms, XR2→XR1 1 ms; `implicit-null` |
 
-## Restauração do link principal
+## Restoring the primary link
 
-Comandos já executados pelo usuário no teste histórico, reproduzidos aqui para consulta:
+Commands already executed by the user in the historical test, reproduced here for reference:
 
 ```text
 configure
@@ -54,13 +54,13 @@ commit
 end
 ```
 
-A coleta atual fecha a verificação que faltava após a restauração: rota primária, interfaces, adjacências e OAM confirmados. Não foi provocada nova falha.
+The current collection completes the previously missing post-restoration check: primary route, interfaces, adjacencies and OAM confirmed. No new failure was injected.
 
-## Revisão rápida e limites
+## Quick review and limitations
 
-- Na legenda do equipamento, `!` indica sucesso, `Q` requisição não enviada e `.` timeout.
-- O teste deste lab usa `ping sr-mpls` e `traceroute sr-mpls` para as loopbacks SR. `implicit-null` aparece no resultado de um salto; isso não representa uma pilha de labels em um backbone multissalto.
-- MRU 1500 foi reportado pelo traceroute; não foi realizado ensaio de MTU máxima.
-- O histórico demonstra mudança de caminho e OAM funcional no alternativo. Não mede tempo de convergência, perda durante a comutação nem prova reparo TI-LFA em ação.
-- R1/R2 tiveram configurações e interfaces coletadas; testes OAM desta entrega estão restritos a XR1↔XR2. Persistência após reboot não foi verificada.
+- In the device legend, `!` means success, `Q` means the request was not sent, and `.` means timeout.
+- This lab uses `ping sr-mpls` and `traceroute sr-mpls` to the SR loopbacks. `implicit-null` appears in a one-hop result; it does not represent a label stack across a multihop backbone.
+- Traceroute reported MRU 1500; no maximum-MTU test was performed.
+- Historical evidence demonstrates a path change and working OAM on the alternate path. It does not measure convergence time or switchover loss, or prove TI-LFA repair in action.
+- R1/R2 configurations and interfaces were collected; OAM tests in this delivery are restricted to XR1↔XR2. Persistence after reboot was not checked.
 

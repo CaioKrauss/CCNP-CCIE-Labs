@@ -1,6 +1,6 @@
-Origem: mensagem do usuário f5be590e-7e47-43c0-9532-6575327c9c1b
+Source: user message f5be590e-7e47-43c0-9532-6575327c9c1b
 Conversa: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b
-Saída histórica recuperada da interface em 03/12/2026.
+Historical output recovered from the interface on 2026-12-03.
 
 RP/0/0/CPU0:XR1#show l2vpn xconnect group EVPN-VPWS detail
 Thu Dec  3 01:40:27.553 UTC

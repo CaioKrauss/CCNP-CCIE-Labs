@@ -1,8 +1,8 @@
-# Roteiro reconstruído — não é show run
+# Reconstructed procedure — not show run
 
-A CLI histórica comprova os estados e motivos de reset; o snapshot atual comprova a configuração final. Os comandos de geração/limpeza abaixo vêm do roteiro da conversa e do relato do usuário, não de um transcript de execução no R2.
+Historical CLI proves states and reset reasons; the current snapshot proves final configuration. The generation/cleanup commands below come from the conversation procedure and user report, not an R2 execution transcript.
 
-## Limite inicial XR2
+## Initial XR2 limit
 
 ```text
 router bgp 65000
@@ -11,7 +11,7 @@ router bgp 65000
    maximum-prefix 2 75
 ```
 
-## R2 — gerar três prefixos de teste
+## R2 — generate three test prefixes
 
 ```text
 ip route 203.0.113.101 255.255.255.255 Null0
@@ -23,7 +23,7 @@ router bgp 65102
  network 203.0.113.103 mask 255.255.255.255
 ```
 
-## Limpeza R2 e recuperação XR2
+## R2 cleanup and XR2 recovery
 
 ```text
 router bgp 65102
@@ -41,9 +41,9 @@ router bgp 65000
    maximum-prefix 10 75
 ```
 
-Após commit e saída do modo configuração no XR2, foi orientado `clear bgp 10.0.24.2`. Esse comando interrompe a sessão; não foi executado durante a coleta de documentação.
+After committing and leaving configuration mode on XR2, `clear bgp 10.0.24.2` was advised. This command interrupts the session; it was not executed during documentation collection.
 
-## GTSM e autenticação
+## GTSM and authentication
 
 ```text
 ! XR2
@@ -57,4 +57,4 @@ router bgp 65102
  neighbor 10.0.24.1 password 0 <REDACTED>
 ```
 
-Fornecer a mesma chave localmente nos dois lados; REDACTED é um placeholder. No running XR, o armazenamento aparece como password <REDACTED>
+Supply the same key locally on both sides; REDACTED is a placeholder. The encrypted authentication value stored in the XR running-config was also redacted. Do not use one device's encrypted value as a cleartext key on the other.

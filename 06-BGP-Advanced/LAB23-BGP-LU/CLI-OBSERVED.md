@@ -4,7 +4,7 @@ Session: 2026-11-30 (America/Sao_Paulo). Device UTC timestamps are preserved. Th
 
 ## Source message 0a3b64aa-6946-4c30-8df9-fc5ff1fe5a51
 
-[Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
+[Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
 
 ```text
 R1#show ip bgp labels
@@ -53,7 +53,7 @@ RP/0/0/CPU0:XR1#
 
 ## Source message a101bab3-efd9-477a-ba5b-446dd848d94f
 
-[Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
+[Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
 
 ```text
 RP/0/0/CPU0:XR1#show bgp ipv4 labeled-unicast 203.0.113.24/32 detail
@@ -88,7 +88,7 @@ R1#show ip bgp labels
 
 ## Source message cab62bfb-ec63-4df5-b1dc-8f4dc8fe1108
 
-[Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
+[Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
 
 ```text
 R1#show ip bgp 203.0.113.24
@@ -107,7 +107,7 @@ R1#
 
 ## Source message 4c2e4d60-5dba-4232-975e-9891a389c981
 
-[Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
+[Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
 
 ```text
 RP/0/0/CPU0:XR1#
@@ -204,7 +204,7 @@ RP/0/0/CPU0:XR1#
 
 ## Source message ea776d10-1f2b-42e4-8359-60d71941014b
 
-[Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
+[Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14)
 
 ```text
 RP/0/0/CPU0:XR2#show bgp neighbors 1.1.1.1
@@ -432,7 +432,7 @@ RP/0/0/CPU0:XR1#
 
 ## Source message 6882156f-e9c3-4f49-b97a-2592620dd240
 
-[Análise BGP LU](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b)
+[BGP LU analysis](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b)
 
 ```text
 R2#show ip bgp 203.0.113.24
@@ -470,7 +470,7 @@ R2#
 
 ## Source message aea4877e-a046-48ee-8499-fdd03d253894
 
-[Análise BGP LU](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b)
+[BGP LU analysis](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b)
 
 ```text
 R1#show running-config | section router bgp

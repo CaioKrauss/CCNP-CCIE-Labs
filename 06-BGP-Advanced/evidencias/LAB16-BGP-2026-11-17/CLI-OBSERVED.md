@@ -1,6 +1,6 @@
 # Captured CLI evidence
 
-Source: [Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14) (account access required). User-pasted router outputs, preserved below; these are historical captures, not new tests. Section labels are editorial. Router timestamps are UTC.
+Source: [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14) (account access required). User-pasted router outputs, preserved below; these are historical captures, not new tests. Section labels are editorial. Router timestamps are UTC.
 
 ## Source message 2dbce5db-1613-47b1-842e-610304347dce
 

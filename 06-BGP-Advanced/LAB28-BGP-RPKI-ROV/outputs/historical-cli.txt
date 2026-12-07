@@ -1,7 +1,7 @@
-Fonte: mensagens do usuário na conversa Análise BGP LU. Ordem cronológica.
-Saídas reais; segredos substituídos por <REDACTED>. Timestamps CLI preservados em UTC.
+Source: user messages from the BGP LU analysis conversation. Chronological order.
+Real outputs; secrets replaced with <REDACTED>. CLI timestamps preserved in UTC.
 
-=== mensagem 8bb7e2ac-33e4-47af-8df7-b78c0ed75ada ===
+=== message 8bb7e2ac-33e4-47af-8df7-b78c0ed75ada ===
 RP/0/0/CPU0:XR1#configure
 Fri Dec  4 04:11:02.637 UTC
 RP/0/0/CPU0:XR1(config)#router bgp 65000
@@ -10,7 +10,7 @@ RP/0/0/CPU0:XR1(config-bgp)# rpki ?
   server  Configure RPKI cache-servers
 RP/0/0/CPU0:XR1(config-bgp)#
 
-=== mensagem 2db52d27-174a-48f4-ac7e-ca4e1ae9620b ===
+=== message 2db52d27-174a-48f4-ac7e-ca4e1ae9620b ===
 RP/0/0/CPU0:XR1#show running-config router bgp 65000
 Fri Dec  4 04:11:52.084 UTC
 router bgp 65000
@@ -95,7 +95,7 @@ router bgp 65000
 
 RP/0/0/CPU0:XR1#
 
-=== mensagem 6c264063-18d1-45aa-8a6c-f9ebe2a8757f ===
+=== message 6c264063-18d1-45aa-8a6c-f9ebe2a8757f ===
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#show bgp ipv4 unicast 198.51.100.0/24 detail
 Fri Dec  4 04:12:28.001 UTC
@@ -141,7 +141,7 @@ V*> 198.51.100.0/24    10.0.13.1                0             0 65101 i
 Processed 2 prefixes, 2 paths
 RP/0/0/CPU0:XR1#
 
-=== mensagem 9c20de59-fe2d-418b-8135-dbc3dd09e59f ===
+=== message 9c20de59-fe2d-418b-8135-dbc3dd09e59f ===
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#show bgp ipv4 unicast 198.51.100.0/24 detail
@@ -188,7 +188,7 @@ V*> 198.51.100.0/24    10.0.13.1                0             0 65101 i
 Processed 2 prefixes, 2 paths
 RP/0/0/CPU0:XR1#
 
-=== mensagem 3da00689-1b14-4dcc-985a-cc91863f9566 ===
+=== message 3da00689-1b14-4dcc-985a-cc91863f9566 ===
 RP/0/0/CPU0:XR2#
 RP/0/0/CPU0:XR2#
 RP/0/0/CPU0:XR2#
@@ -212,7 +212,7 @@ Paths: (1 available, best #1)
       Community: 65101:200
 RP/0/0/CPU0:XR2#
 
-=== mensagem 08d2d8e2-58dc-4fde-a911-559268316af9 ===
+=== message 08d2d8e2-58dc-4fde-a911-559268316af9 ===
 R2#
 R2#show ip bgp 198.51.100.0
 BGP routing table entry for 198.51.100.0/24, version 2
@@ -238,7 +238,7 @@ RPKI validation codes: V valid, I invalid, N Not found
 Total number of prefixes 1 
 R2#
 
-=== mensagem 8128c601-5644-461b-b336-6e836100a7e1 ===
+=== message 8128c601-5644-461b-b336-6e836100a7e1 ===
 RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
 Fri Dec  4 04:14:43.572 UTC
 
@@ -301,7 +301,7 @@ BGP neighbor is 10.0.24.2
   Last reset 00:00:00
 RP/0/0/CPU0:XR2#
 
-=== mensagem cd8f3f90-04e8-4ef1-84c9-c33d9b8c7f51 ===
+=== message cd8f3f90-04e8-4ef1-84c9-c33d9b8c7f51 ===
 RP/0/0/CPU0:XR1#show bgp ipv4 unicast 198.51.100.0/24 detail
 Fri Dec  4 04:15:17.150 UTC
 BGP routing table entry for 198.51.100.0/24
@@ -354,7 +354,7 @@ V*>                    10.0.13.1                0             0 65101 i
 Processed 2 prefixes, 3 paths
 RP/0/0/CPU0:XR1#
 
-=== mensagem e5936190-800e-44fc-b48e-b25f9c10b1cf ===
+=== message e5936190-800e-44fc-b48e-b25f9c10b1cf ===
 RP/0/0/CPU0:XR2#show bgp ipv4 unicast 198.51.100.0/24 detail
 Fri Dec  4 04:15:59.497 UTC
 BGP routing table entry for 198.51.100.0/24
@@ -408,7 +408,7 @@ N*>                    10.0.24.2                0             0 65102 i
 Processed 2 prefixes, 4 paths
 RP/0/0/CPU0:XR2#
 
-=== mensagem 9cdf2659-3b8f-4204-ab85-9b2078ab0fac ===
+=== message 9cdf2659-3b8f-4204-ab85-9b2078ab0fac ===
 RP/0/0/CPU0:XR2#show running-config router bgp 65000 | include rpki
 Fri Dec  4 04:16:27.525 UTC
  rpki route 198.51.100.0/24 max 24 origin 65101
@@ -437,7 +437,7 @@ I*>                    10.0.24.2                0             0 65102 i
 Processed 2 prefixes, 4 paths
 RP/0/0/CPU0:XR2#
 
-=== mensagem 84149801-62a2-4169-b3b5-208b51401ff8 ===
+=== message 84149801-62a2-4169-b3b5-208b51401ff8 ===
 RP/0/0/CPU0:XR2#
 RP/0/0/CPU0:XR2#
 RP/0/0/CPU0:XR2#show bgp ipv4 unicast 198.51.100.0/24 detail

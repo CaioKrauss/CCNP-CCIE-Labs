@@ -1,5 +1,5 @@
-Origem: mensagem do usuário ab17df43-4099-4002-bf96-2d17fb14a2c0
-Conversa: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (Análise BGP LU)
+Source: user message ab17df43-4099-4002-bf96-2d17fb14a2c0
+Conversation: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (BGP LU analysis)
 Recuperado da interface da conversa em 03/12/2026.
 
 RP/0/0/CPU0:XR1#

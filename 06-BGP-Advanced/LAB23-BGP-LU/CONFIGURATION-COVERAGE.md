@@ -4,7 +4,7 @@ No complete final four-router running-config snapshot was recovered. No device w
 
 ## R1 — observed BGP configuration
 
-Source: user message aea4877e-a046-48ee-8499-fdd03d253894 in Análise BGP LU. This is a BGP section only; referenced route-map/prefix-list definitions are not a complete configuration.
+Source: user message aea4877e-a046-48ee-8499-fdd03d253894 in BGP LU analysis. This is a BGP section only; referenced route-map/prefix-list definitions are not a complete configuration.
 
 ```text
 R1#show running-config | section router bgp

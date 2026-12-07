@@ -1,5 +1,11 @@
 # Documentation Changes
 
+## 2026-12-07 — English documentation throughout the repository
+
+- Translated the remaining Portuguese LAB24–29 guides, reconstruction procedures, provenance notes, tables, image captions and editorial evidence headers into English.
+- Preserved CLI commands, original outputs, configuration backups, images and stable file paths. Regenerated checksums for changed published files.
+- Kept the separate Notion notebook unchanged. This was a documentation-only update; no router commands or tests were run.
+
 ## 2026-12-06 — LABs 27, 28 and 29
 
 - Recovered 28 original user CLI messages and five original LAB27 screenshots, preserving DSCP0, EF46, TC5 and same-packet EF/TC5 evidence.
@@ -9,7 +15,7 @@
 
 ## 2026-12-01 — LAB 24 Inter-AS MPLS L3VPN
 
-- Recovered historical Option A/B/C CLI from Análise BGP LU; documented both Option B recursion fixes and adapted C transport recovery.
+- Recovered historical Option A/B/C CLI from BGP LU analysis; documented both Option B recursion fixes and adapted C transport recovery.
 - Published four live running-configs, two IOS startup-configs, full VPNv4 supplements, persistence evidence and hashes.
 - Recorded stale R1/R2 startup and four referenced-but-missing XR2 policies; no routing changes, save, commit or failure replay.
 - Preserved earlier labs; classic inter-AS BGP-LU Option C remains unvalidated.

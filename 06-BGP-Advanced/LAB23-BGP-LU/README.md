@@ -76,7 +76,7 @@ Historical commands: see CLI-OBSERVED.md. For a future evidence-only follow-up, 
 
 ## Provenance
 
-- [Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): recovered messages from 04:23–04:27 UTC; XR1 origination, R1 reception, initial XR capability state, proposed configs.
-- [Análise BGP LU](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b): R2 CLI and ping, R1 BGP config/route/labels, later assistant summary and closure request.
+- [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): recovered messages from 04:23–04:27 UTC; XR1 origination, R1 reception, initial XR capability state, proposed configs.
+- [BGP LU analysis](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b): R2 CLI and ping, R1 BGP config/route/labels, later assistant summary and closure request.
 - Both history reads requested 10 turns and returned 5 turns with no older cursor. This is a retrieval boundary, not a claim that the original conversations contain only five turns.
 - Later XR2 claims above come from assistant message b504a07b-57cf-45de-8a3b-6a13e850ee34. Original user CLI for those claims was not exposed.

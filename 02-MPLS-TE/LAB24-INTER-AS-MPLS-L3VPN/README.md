@@ -2,14 +2,14 @@
 
 I used the existing R1–XR1–XR2–R2 lab to compare a VRF interconnect, VPNv4 exchange at the AS border, and direct VPNv4 peering between the edge PEs. Historical CLI confirms successful Option A traffic and bidirectional Option B and adapted Option C traffic. The final working C transport uses shared IS-IS, LDP and SR-MPLS/SRMS; **classic inter-AS Option C with an independently validated BGP-LU transport was not achieved**.
 
-Documented on 2026-12-01 (America/Sao_Paulo). Router timestamps below are the original UTC timestamps; clock accuracy was not audited. The original conversation is [Análise BGP LU](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). The [Portuguese revision notebook](https://app.notion.com/p/42901f76d928812b931fd8ba3a9fa6c9) contains the same conclusions.
+Documented on 2026-12-01 (America/Sao_Paulo). Router timestamps below are the original UTC timestamps; clock accuracy was not audited. The original conversation is [BGP LU analysis](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). The [Portuguese revision notebook](https://app.notion.com/p/42901f76d928812b931fd8ba3a9fa6c9) contains the same conclusions.
 
 ## Evidence and files
 
 - [Four full running-configs and two IOS startup-configs](configs/), collected live after the historical tests.
 - [Live CLI, persistence checks, startup differences and collection manifest](evidence/).
 - [Historical test excerpts](HISTORICAL-EVIDENCE.md), transcribed from user-supplied CLI, rather than an assistant's success summary.
-- [Portuguese documentation](DOCUMENTACAO-PT.md).
+- [Detailed documentation](DOCUMENTACAO-PT.md).
 
 The snapshots retain settings from earlier labs. They represent the **combined final state**, not clean per-phase templates. No routing configuration, write memory, commit, failure injection or new ping test was executed during this collection. Terminal length/width were adjusted for capture. Configuration present in a snapshot is confirmed active configuration; it does not prove that every line was introduced in LAB 24. Historical configuration suggestions are only promoted to confirmed state when matching CLI or the collected configuration supports them.
 

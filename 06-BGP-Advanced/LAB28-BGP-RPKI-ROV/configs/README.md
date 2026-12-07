@@ -1,7 +1,7 @@
-# Proveniência das configurações
+# Configuration provenance
 
-Os [quatro running-configs completos atuais](../../../09-Automation/snapshots/LAB27-29-2026-12-06/) foram coletados diretamente dos consoles em 06/12/2026, às 22:48 America/Sao_Paulo. São snapshots posteriores aos testes, não reconstruções das configurações completas de 03–04/12 UTC.
+The [four complete current running-configs](../../../09-Automation/snapshots/LAB27-29-2026-12-06/) were collected directly from consoles on 2026-12-06 at 22:48 America/Sao_Paulo. These are post-test snapshots, not reconstructions of complete configurations from December 3–4 UTC.
 
-Os arquivos históricos desta pasta, quando presentes, são recortes literais colados pelo usuário. Os roteiros em RECONSTRUCAO.md são explicitamente reconstruídos e não substituem show run. As saídas originais estão em [historical-cli.txt](../outputs/historical-cli.txt).
+Historical files in this folder, where present, are literal excerpts pasted by the user. Procedures in RECONSTRUCAO.md are explicitly reconstructed and do not replace show run. Original outputs are in [historical-cli.txt](../outputs/historical-cli.txt).
 
-As configurações completas de cada instante histórico não foram fornecidas. A coleta atual preenche a disponibilidade de show run completo dos quatro equipamentos, mas não essa lacuna temporal. Não houve write memory, commit, clear BGP ou repetição dos testes de falha durante a coleta.
+Complete configurations for every historical instant were not supplied. Current collection provides complete show run output for all four devices but does not close that temporal gap. No write memory, commit, clear BGP or repeated failure tests occurred during collection.

@@ -1,7 +1,7 @@
-Fonte: mensagens do usuário na conversa Análise BGP LU. Ordem cronológica.
-Saídas reais; segredos substituídos por <REDACTED>. Timestamps CLI preservados em UTC.
+Source: user messages from the BGP LU analysis conversation. Chronological order.
+Real outputs; secrets replaced with <REDACTED>. CLI timestamps preserved in UTC.
 
-=== mensagem a7c4412c-4207-4ba0-897a-b0e3cf8d1463 ===
+=== message a7c4412c-4207-4ba0-897a-b0e3cf8d1463 ===
 0/0/CPU0:XR2#configure
 Fri Dec  4 04:19:12.114 UTC
 RP/0/0/CPU0:XR2(config)#router bgp 65000
@@ -11,7 +11,7 @@ RP/0/0/CPU0:XR2(config-bgp-nbr-af)#   maximum-prefix ?
   <1-4294967295>  maximum no. of prefix limit
 RP/0/0/CPU0:XR2(config-bgp-nbr-af)#   maximum-prefix
 
-=== mensagem 05153ba9-a5dd-4134-a600-bc9e55f4b1f1 ===
+=== message 05153ba9-a5dd-4134-a600-bc9e55f4b1f1 ===
 RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
 Fri Dec  4 04:20:32.148 UTC
 
@@ -75,7 +75,7 @@ BGP neighbor is 10.0.24.2
   Last reset 00:00:00
 RP/0/0/CPU0:XR2#
 
-=== mensagem 0c2e41ea-ac45-45d7-93a7-b2a86484c478 ===
+=== message 0c2e41ea-ac45-45d7-93a7-b2a86484c478 ===
 RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
 Fri Dec  4 04:20:58.607 UTC
 
@@ -134,7 +134,7 @@ BGP neighbor is 10.0.24.2
     01010000 0002
 RP/0/0/CPU0:XR2#
 
-=== mensagem beab4f8a-d08b-4b53-be53-b1964d5ee2ac ===
+=== message beab4f8a-d08b-4b53-be53-b1964d5ee2ac ===
 RP/0/0/CPU0:XR2#
 RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
 Fri Dec  4 04:22:30.480 UTC
@@ -410,12 +410,12 @@ Sent: 7 (retransmit: 1 fastretransmit: 0),with data: 4, total data bytes: 172
 
 R2#
 
-=== mensagem 664259f6-68e8-44ed-9703-4a86e3516a9f ===
+=== message 664259f6-68e8-44ed-9703-4a86e3516a9f ===
 RP/0/0/CPU0:XR2#RP/0/0/CPU0:Dec  4 04:23:56.634 : tcp[400]: %IP-TCP-3-BADAUTH : Invalid MD5 digest from 10.0.24.2:26796 to 10.0.24.1:179 
 
 RP/0
 
-=== mensagem 8aa8586d-e1d9-4d05-b7c4-a15e7cf777fa ===
+=== message 8aa8586d-e1d9-4d05-b7c4-a15e7cf777fa ===
 R2#show running-config | include neighbor 10.0.24.1 password
  neighbor 10.0.24.1 password <REDACTED>
 R2#
@@ -425,7 +425,7 @@ Fri Dec  4 04:24:48.331 UTC
   password encrypted <REDACTED>
 RP/0/0/CPU0:XR2#
 
-=== mensagem dba5beef-f67e-42ac-be85-4c85b6a4e7a4 ===
+=== message dba5beef-f67e-42ac-be85-4c85b6a4e7a4 ===
 RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
 Fri Dec  4 04:25:30.358 UTC
 

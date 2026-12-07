@@ -1,7 +1,7 @@
-Origem: mensagem do usuário 21e0d4b7-d1b0-4a8d-835d-8d0a4fa406be
-Conversa: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (Análise BGP LU)
+Source: user message 21e0d4b7-d1b0-4a8d-835d-8d0a4fa406be
+Conversation: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (BGP LU analysis)
 Recuperado da interface da conversa em 03/12/2026.
-Corpo CLI transcrito abaixo; rótulos de interface omitidos.
+CLI body transcribed below; interface labels omitted.
 
 RP/0/0/CPU0:XR1#show interfaces GigabitEthernet0/0/0/1.260 accounting
 Thu Dec  3 01:42:34.834 UTC

@@ -1,7 +1,7 @@
-Fonte: mensagens do usuário na conversa Análise BGP LU. Ordem cronológica.
-Saídas reais; segredos substituídos por <REDACTED>. Timestamps CLI preservados em UTC.
+Source: user messages from the BGP LU analysis conversation. Chronological order.
+Real outputs; secrets replaced with <REDACTED>. CLI timestamps preserved in UTC.
 
-=== mensagem 6c5ba8ae-383c-4899-ab9d-db5a2b2c02b3 ===
+=== message 6c5ba8ae-383c-4899-ab9d-db5a2b2c02b3 ===
 RP/0/0/CPU0:XR1#configure
 Thu Dec  3 02:08:18.298 UTC
 RP/0/0/CPU0:XR1(config)#policy-map LAB27-QOS
@@ -11,7 +11,7 @@ RP/0/0/CPU0:XR1(config-pmap-c)#  set mpls experimental ?
   topmost     Set topmost value
 RP/0/0/CPU0:XR1(config-pmap-c)#  set mpls experimental
 
-=== mensagem 7bfc46eb-da9d-49c3-ace0-0589753df9b4 ===
+=== message 7bfc46eb-da9d-49c3-ace0-0589753df9b4 ===
 Thu Dec  3 02:08:18.298 UTC
 RP/0/0/CPU0:XR1(config)#policy-map LAB27-QOS
 RP/0/0/CPU0:XR1(config-pmap)# class class-default
@@ -29,7 +29,7 @@ RP/0/0/CPU0:XR1#show qos interface GigabitEthernet0/0/0/0 output
 % Invalid input detected at '^' marker.
 RP/0/0/CPU0:XR1#
 
-=== mensagem c9361cf5-7d13-44a2-8334-b28d803eb82d ===
+=== message c9361cf5-7d13-44a2-8334-b28d803eb82d ===
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#
@@ -44,7 +44,7 @@ policy-map LAB27-QOS
 
 RP/0/0/CPU0:XR1#
 
-=== mensagem 36cbeb47-f669-47ce-9f9f-3461b3c8d775 ===
+=== message 36cbeb47-f669-47ce-9f9f-3461b3c8d775 ===
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#show running-config policy-map LAB27-QOS
 Thu Dec  3 02:10:26.679 UTC
@@ -63,7 +63,7 @@ policy-map LAB27-QOS
 
 RP/0/0/CPU0:XR1#
 
-=== mensagem 6017e3bf-af4c-4e3b-b7b6-eb52dca32431 ===
+=== message 6017e3bf-af4c-4e3b-b7b6-eb52dca32431 ===
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#configure
 Thu Dec  3 02:10:46.078 UTC
@@ -83,7 +83,7 @@ RP/0/0/CPU0:XR1(config)#
 RP/0/0/CPU0:XR1(config)#
 RP/0/0/CPU0:XR1(config)#
 
-=== mensagem 9b98b86d-5c92-4773-95ca-f74cbcf9b05c ===
+=== message 9b98b86d-5c92-4773-95ca-f74cbcf9b05c ===
 RP/0/0/CPU0:XR1(config)#show configuration failedshow configuration failed
                                                  ^
 % Invalid input detected at '^' marker.
@@ -103,7 +103,7 @@ end
 
 RP/0/0/CPU0:XR1(config)#
 
-=== mensagem 9459a13d-685c-42c3-9f5e-ca012efc7341 ===
+=== message 9459a13d-685c-42c3-9f5e-ca012efc7341 ===
 RP/0/0/CPU0:XR1#configure
 Thu Dec  3 02:11:38.275 UTC
 RP/0/0/CPU0:XR1(config)#policy-map LAB27-DSCP-TEST
@@ -138,7 +138,7 @@ end
 
 RP/0/0/CPU0:XR1(config-if)#
 
-=== mensagem 8330f118-e140-4cd6-a962-9863f5c67fe9 ===
+=== message 8330f118-e140-4cd6-a962-9863f5c67fe9 ===
 R1#ping 4.4.4.4 source 3.3.3.3 repeat 100
 Type escape sequence to abort.
 Sending 100, 100-byte ICMP Echos to 4.4.4.4, timeout is 2 seconds:
@@ -218,7 +218,7 @@ Extended IP access list LAB27-VOICE-TRAFFIC
     10 permit icmp host 4.4.4.4 host 3.3.3.3
 R2#
 
-=== mensagem be452acd-14d8-4d7c-9694-898b5479dbda ===
+=== message be452acd-14d8-4d7c-9694-898b5479dbda ===
 R1#ping   
 Protocol [ip]: 4.4.4.4 
 % Unknown protocol - "4.4.4.4", type "ping ?" for help
@@ -226,7 +226,7 @@ R1#
 R1#
 R1#
 
-=== mensagem e8047eaa-d09c-4b02-a317-a445b26b46b5 ===
+=== message e8047eaa-d09c-4b02-a317-a445b26b46b5 ===
 R1#ping
 Protocol [ip]: 
 Target IP address: 4.4.4.4

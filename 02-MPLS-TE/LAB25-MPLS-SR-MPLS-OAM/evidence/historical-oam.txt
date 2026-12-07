@@ -1,5 +1,5 @@
-Fonte: saídas fornecidas pelo usuário na conversa Análise BGP LU.
-Horários originais dos consoles preservados. Não são comandos executados pela coleta atual.
+Source: user-supplied outputs from the BGP LU analysis conversation.
+Original console timestamps preserved. These commands were not executed during the current collection.
 
 RP/0/0/CPU0:XR1#
 RP/0/0/CPU0:XR1#ping sr-mpls 2.2.2.2/32

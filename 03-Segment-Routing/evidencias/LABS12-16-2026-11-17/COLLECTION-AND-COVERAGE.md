@@ -53,7 +53,7 @@ The commit lists retain timestamps from Nov 16 20:40:30 to Nov 17 05:19:36 UTC o
 ## Chat provenance and retrieval limits
 
 - [Ideias para lab Multicast](https://chatgpt.com/c/6af4c0c1-7098-83e9-99c1-7f13b5e1cb49): user CLI for LAB 12 at 02:02–02:05 UTC; copied to the [LAB 12 evidence file](../LAB12-SRMS-LDP-2026-11-17/CLI-OBSERVED.md).
-- [Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): returned recent LAB 16 turns only, at 05:16–05:21 UTC; copied to the [LAB 16 evidence file](../../../06-BGP-Advanced/evidencias/LAB16-BGP-2026-11-17/CLI-OBSERVED.md).
+- [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): returned recent LAB 16 turns only, at 05:16–05:21 UTC; copied to the [LAB 16 evidence file](../../../06-BGP-Advanced/evidencias/LAB16-BGP-2026-11-17/CLI-OBSERVED.md).
 - The project chat **Integrar FRR ao EVE-NG** records the collection of the two XRs and saving this ZIP.
 
 The two ChatGPT history responses exposed no older-page cursor despite returning only recent portions. Other available project chat excerpts did not supply LAB 13–15 operational results; the web fallback required sign-in. The original chats may contain additional evidence. Their links require account access; the published CLI excerpts remain readable in GitHub.
@@ -68,4 +68,4 @@ The [LAB 17 guide](../../../06-BGP-Advanced/LAB17-BGP-MULTIPATH-ECMP-IOSXR.md) p
 
 [LAB 17 four-router collection](../../../06-BGP-Advanced/configs/LAB17-BGP-MULTIPATH-2026-11-17/README.md) now supplies actual running-configs and hashes. Detailed collection transcripts and the manifest remain local. The older archive and its evidence table above retain their original temporal scope.
 
-The owner confirmed that LAB 13–15 operational evidence is in **Próximo lab SR TE**. A renewed retrieval still returned only five recent turns, no older-page cursor and no attachments; the browser fallback was not signed in. This is a retrieval limitation, not a statement that the source lacks those results. No replacement test was performed.
+The owner confirmed that LAB 13–15 operational evidence is in **Next SR-TE lab**. A renewed retrieval still returned only five recent turns, no older-page cursor and no attachments; the browser fallback was not signed in. This is a retrieval limitation, not a statement that the source lacks those results. No replacement test was performed.

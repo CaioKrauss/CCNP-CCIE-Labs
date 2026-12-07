@@ -1,6 +1,6 @@
 # LAB 17 — Original XR1 CLI
 
-Source: [Próximo lab SR TE](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14), user message `7c1e3746-c438-44d9-8c94-63986b775a66`.
+Source: [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14), user message `7c1e3746-c438-44d9-8c94-63986b775a66`.
 
 Captured on 2026-11-17 at 05:34:22 UTC (02:34:22 São Paulo). The user-supplied output below is preserved verbatim. The assistant described this as recovery after the failover test; the returned chat history did not include the failure-stage CLI or traffic measurements. It returned five recent turns, no older-page cursor and no attachments.
 

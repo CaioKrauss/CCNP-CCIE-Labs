@@ -1,30 +1,30 @@
-# LAB 27 — MPLS QoS: DSCP EF e MPLS TC
+# LAB 27 — MPLS QoS: DSCP EF and MPLS TC
 
-**Resultado: marcações observadas nos pacotes; remarcação pela policy e causalidade DSCP→TC não comprovadas.** A policy XR1 foi criada, mas sua aplicação falhou com NetIO Invalid argument. No IOS7200, a policy de saída ficou aplicada; a classe de voz permaneceu com zero pacotes nos pings locais.
+**Result: packet markings observed; policy remarking and DSCP→TC causality not proven.** The XR1 policy was created, but applying it failed with NetIO Invalid argument. On IOS7200, the output policy was attached; the voice class remained at zero packets for locally originated pings.
 
-## O que é e o que foi testado
+## Purpose and tested scope
 
-DSCP identifica a classe no cabeçalho IP; EF usa o valor 46. O campo MPLS TC possui três bits e aparece neste Wireshark como EXP. Observar EF e TC5 no mesmo pacote prova a coexistência das marcações naquele ponto, mas não identifica qual equipamento ou policy as produziu. A distinção terminológica EXP/TC é descrita no [RFC 5462](https://www.rfc-editor.org/rfc/rfc5462.html).
+DSCP identifies the class in the IP header; EF uses value 46. MPLS TC is a three-bit field displayed as EXP in this Wireshark version. Seeing EF and TC5 in the same packet proves those markings coexist at that point, but does not identify which device or policy produced them. The EXP/TC terminology distinction is described in [RFC 5462](https://www.rfc-editor.org/rfc/rfc5462.html).
 
-## Topologia e endereçamento
+## Topology and addressing
 
 ```text
 R1 IOS7200 AS65101 -- XR1 IOS XRv 6.3.1 AS65000 -- XR2 IOS XRv 6.3.1 AS65000 -- R2 IOS7200 AS65102
 Lo0 3.3.3.3/32        Lo0 1.1.1.1/32              Lo0 2.2.2.2/32              Lo0 4.4.4.4/32
 ```
 
-| Enlace | Lado esquerdo | Lado direito |
+| Link | Left side | Right side |
 |---|---|---|
 | R1–XR1 | R1 Fa0/0 10.0.13.1/30 | XR1 Gi0/0/0/1 10.0.13.2/30 |
-| XR1–XR2 principal | XR1 Gi0/0/0/0 10.0.12.1/30 | XR2 Gi0/0/0/0 10.0.12.2/30 |
-| XR1–XR2 adicional herdado | XR1 Gi0/0/0/2 10.0.12.5/30 | XR2 Gi0/0/0/2 10.0.12.6/30 |
+| XR1–XR2 primary | XR1 Gi0/0/0/0 10.0.12.1/30 | XR2 Gi0/0/0/0 10.0.12.2/30 |
+| XR1–XR2 inherited additional link | XR1 Gi0/0/0/2 10.0.12.5/30 | XR2 Gi0/0/0/2 10.0.12.6/30 |
 | XR2–R2 | XR2 Gi0/0/0/1 10.0.24.1/30 | R2 Fa0/0 10.0.24.2/30 |
 
-O enlace adicional e endereços de interfaces foram confirmados na coleta atual. O cenário herda IS-IS, MPLS/LDP/SR e serviços anteriores; não é uma instalação limpa. AS dos peers e router IDs também aparecem na CLI histórica. Os endereços de loopback são os usados neste ambiente isolado.
+The additional link and interface addresses were confirmed in the current collection. This scenario inherits IS-IS, MPLS/LDP/SR and earlier services; it is not a clean installation. Peer AS numbers and router IDs also appear in historical CLI. Loopback addresses are those used in this isolated environment.
 
-## 1. XR1: criação da policy versus aplicação
+## 1. XR1: policy creation versus attachment
 
-O show running-config de 03/12 02:10:26 UTC registrou:
+The show running-config output from December 3 at 02:10:26 UTC recorded:
 
 ```text
 policy-map LAB27-QOS
@@ -40,9 +40,9 @@ policy-map LAB27-QOS
  end-policy-map
 ```
 
-[Recorte histórico completo](configs/XR1-policy-historical.txt). Houve uma primeira versão com class-default marcando 5, depois substituída pela versão acima. A existência da policy não significa que ela esteja vinculada à interface.
+[Complete historical excerpt](configs/XR1-policy-historical.txt). An earlier version marked class-default with 5 and was later replaced by the version above. A policy's existence does not mean it is attached to an interface.
 
-Ao aplicar `service-policy input LAB27-QOS` na Gi0/0/0/1, o commit falhou e reverteu a operação. O diagnóstico registrou:
+When `service-policy input LAB27-QOS` was applied to Gi0/0/0/1, the commit failed and reverted the operation. Diagnostics recorded:
 
 ```text
 interface GigabitEthernet0/0/0/1
@@ -50,61 +50,61 @@ interface GigabitEthernet0/0/0/1
 !!% 'NetIO' detected the 'warning' condition 'Netio or a feature DLL returned:': Invalid argument
 ```
 
-A tentativa `LAB27-DSCP-TEST`, com `set dscp ef` na class-default, falhou na mesma interface e com o mesmo erro. São falhas observadas neste XRv 6.3.1; não permitem afirmar que toda plataforma IOS XR rejeita QoS. O snapshot atual contém LAB27-QOS definida e não aplicada; LAB27-DSCP-TEST não está no running atual. O comando tentado `show qos interface GigabitEthernet0/0/0/0 output` também foi rejeitado pela CLI.
+The `LAB27-DSCP-TEST` attempt, with `set dscp ef` in class-default, failed on the same interface with the same error. These are observed failures on this XRv 6.3.1 instance; they do not establish that every IOS XR platform rejects QoS. The current snapshot contains LAB27-QOS defined but not attached; LAB27-DSCP-TEST is absent from the current running-config. The attempted `show qos interface GigabitEthernet0/0/0/0 output` command was also rejected by the CLI.
 
-## 2. IOS7200: policy aplicada e contadores
+## 2. IOS7200: attached policy and counters
 
-R1 e R2 receberam ACL ICMP entre loopbacks, classe LAB27-VOICE e policy LAB27-MARK-DSCP na saída de FastEthernet0/0. A configuração atual confirma esses objetos. R1 também tem LAB27-MPLS definida, mas sem service-policy associada; sua presença não prova marcação MPLS.
+R1 and R2 received ICMP ACLs between loopbacks, class LAB27-VOICE and output policy LAB27-MARK-DSCP on FastEthernet0/0. Current configuration confirms these objects. R1 also has LAB27-MPLS defined without an associated service-policy attachment; its presence does not prove MPLS marking.
 
-| Evidência histórica | R1 → R2 | R2 → R1 |
+| Historical evidence | R1 → R2 | R2 → R1 |
 |---|---|---|
-| Ping com origem na loopback | 100/100, RTT 32/54/92 ms | 100/100, RTT 1/14/60 ms |
+| Ping sourced from loopback | 100/100, RTT 32/54/92 ms | 100/100, RTT 1/14/60 ms |
 | LAB27-VOICE | 0 packets, 0 bytes | 0 packets, 0 bytes |
 | Packets marked EF | 0 | 0 |
 | class-default | 218 packets / 30952 bytes | 208 packets / 27058 bytes |
 
-As ACLs eram `permit icmp host 3.3.3.3 host 4.4.4.4` no R1 e o inverso no R2. Apesar da conectividade, os contadores não sustentam que esses pings originados localmente passaram pela classificação pretendida. Não extrapolar esse comportamento para tráfego de trânsito sem testá-lo. Houve ainda um ping com sweep ativado por engano, encerrado com 1096/1096 respostas; isso não é um teste controlado de remarcação.
+The ACLs were `permit icmp host 3.3.3.3 host 4.4.4.4` on R1 and the inverse on R2. Despite connectivity, counters do not support the claim that these locally originated pings traversed the intended classification. Do not extrapolate this behavior to transit traffic without testing it. Another ping accidentally enabled sweep and ended with 1096/1096 replies; this is not a controlled remarking test.
 
-## 3. Prints reais do Wireshark
+## 3. Real Wireshark screenshots
 
-### Antes: DSCP 0
+### Before: DSCP 0
 
-![Original: DSCP default 0; 3.3.3.3 para 4.4.4.4](images/01-dscp0.png)
+![Original: DSCP default 0; 3.3.3.3 to 4.4.4.4](images/01-dscp0.png)
 
-Campo DS 0x00, DSCP CS0/default 0, ICMP de R1 para R2. Não mostra EF.
+DS field 0x00, DSCP CS0/default 0, ICMP from R1 to R2. It does not show EF.
 
-### Geração de tráfego com ToS 184
+### Generating traffic with ToS 184
 
-![Original: prompt de ping com Type of service 184](images/02-ping-tos184.png)
+![Original: ping prompt with Type of service 184](images/02-ping-tos184.png)
 
-184 decimal = 0xb8, correspondente a DSCP 46 com ECN 0. Esse recorte mostra a escolha do ToS, mas não o diálogo completo do ping nem o prompt com hostname. Portanto, não atribuir por ele sozinho a origem do comando a um roteador específico.
+184 decimal = 0xb8, corresponding to DSCP46 with ECN0. This excerpt shows the ToS selection, but not the complete ping dialog or a hostname prompt. It therefore cannot independently identify which router originated the command.
 
-### EF 46 em IP
+### EF46 in IP
 
-![Original: DSCP EF 46, 3.3.3.3 para 4.4.4.4](images/03-dscp-ef46.png)
+![Original: DSCP EF46, 3.3.3.3 to 4.4.4.4](images/03-dscp-ef46.png)
 
-O pacote IP apresenta DS field 0xb8 e Expedited Forwarding (46). É evidência direta de EF, não de remarcação pela policy.
+The IP packet has DS field 0xb8 and Expedited Forwarding (46). This is direct evidence of EF, not policy remarking.
 
-### TC5 no MPLS
+### TC5 in MPLS
 
-![Original: frame 2816 com label 16003 e EXP 5](images/04-mpls-tc5.png)
+![Original: frame 2816 with label 16003 and EXP5](images/04-mpls-tc5.png)
 
-Frame 2816, label 16003, EXP/TC 5, S=1 e TTL MPLS 254; IP 4.4.4.4 → 3.3.3.3, portanto sentido R2 → R1. O label é o observado, não um valor fixo de projeto.
+Frame 2816, label 16003, EXP/TC5, S=1 and MPLS TTL254; IP 4.4.4.4 → 3.3.3.3, therefore R2 → R1. The label is an observed value, not a fixed design value.
 
-### EF e TC5 no mesmo pacote
+### EF and TC5 in the same packet
 
-![Original: mesmo pacote com MPLS TC5 e IP EF46](images/05-same-packet-ef46-tc5.png)
+![Original: same packet with MPLS TC5 and IP EF46](images/05-same-packet-ef46-tc5.png)
 
-O recorte expande simultaneamente MPLS (label 16003, TC5) e IP (4.4.4.4 → 3.3.3.3, DSCP EF46). **Não confundir com o print anterior de IP EF no sentido R1 → R2.** Os arquivos são cópias intactas dos PNGs anexados, com nomes originais e SHA-256 no [manifesto](images/manifest.json).
+The excerpt expands MPLS (label16003, TC5) and IP (4.4.4.4 → 3.3.3.3, DSCP EF46) simultaneously. **Do not confuse it with the earlier IP EF screenshot in the R1 → R2 direction.** Files are intact copies of the attached PNGs, with original names and SHA-256 recorded in the [manifest](images/manifest.json).
 
-## Limites e revisão
+## Limitations and review
 
-- Comprovado: policy XR1 criada; commits de aplicação rejeitados; policy IOS aplicada; contadores zero na classe; pings bem-sucedidos; DSCP0, EF46, TC5 e EF/TC5 simultâneos.
-- Não comprovado: remarcação efetiva pela policy, mapeamento causal DSCP→TC, filas/prioridade sob congestionamento, QoS fim a fim e modelos uniform/pipe/short-pipe.
-- Não foi recuperado arquivo PCAP/PCAPNG; há prints originais, sem reconstrução visual. O ponto exato de captura não está identificado em todos os recortes.
-- Para fechar a lacuna seria necessário tráfego de trânsito controlado e comparação antes/depois com contadores e captura nos pontos de imposição. Esse teste não foi executado nesta publicação.
+- Proven: XR1 policy created; attachment commits rejected; IOS policy attached; zero class counters; successful pings; DSCP0, EF46, TC5 and simultaneous EF/TC5.
+- Not proven: effective policy remarking, causal DSCP→TC mapping, queuing/priority under congestion, end-to-end QoS or uniform/pipe/short-pipe models.
+- No PCAP/PCAPNG was recovered; original screenshots are available without visual reconstruction. The exact capture point is not identified in every excerpt.
+- Closing the gap would require controlled transit traffic and before/after comparisons using counters and captures at label-imposition points. This test was not performed for this publication.
 
-## Comandos úteis
+## Useful commands
 
 ```text
 show running-config policy-map LAB27-QOS
@@ -114,16 +114,16 @@ show access-lists LAB27-VOICE-TRAFFIC
 ping 4.4.4.4 source 3.3.3.3 repeat 100
 ```
 
-Use show configuration failed dentro da sessão de configuração XR após um commit rejeitado. No Wireshark, `ip.dsfield.dscp == 46` identifica EF e `mpls.exp == 5` identifica o campo apresentado como EXP. A leitura simultânea dos cabeçalhos é a evidência principal deste lab.
+Use show configuration failed within the XR configuration session after a rejected commit. In Wireshark, `ip.dsfield.dscp == 46` identifies EF and `mpls.exp == 5` identifies the field displayed as EXP. Reading both headers together is this lab's main evidence.
 
-## Fontes e arquivos
+## Sources and files
 
-Fonte principal: [conversa Análise BGP LU](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). Os IDs de mensagem em outputs permitem rastrear cada trecho; acesso à conversa depende da conta. Documentado em 06/12/2026.
+Primary source: [BGP LU analysis conversation](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). Message IDs in outputs provide traceability; conversation access depends on the account. Documented on 2026-12-06.
 
-- [CLI histórica integral deste lab](outputs/historical-cli.txt): somente mensagens coladas pelo usuário, sanitizadas.
-- [Índice estruturado das mensagens](outputs/source-index.json).
-- [Configurações e cobertura temporal](configs/README.md).
-- [Quatro running-configs completos atuais e diagnósticos](../../09-Automation/snapshots/LAB27-29-2026-12-06/).
-- [Roteiro reconstruído, não show run](RECONSTRUCAO.md).
+- [Complete historical CLI for this lab](outputs/historical-cli.txt): sanitized user-pasted messages only.
+- [Structured message index](outputs/source-index.json).
+- [Configurations and temporal coverage](configs/README.md).
+- [Four complete current running-configs and diagnostics](../../09-Automation/snapshots/LAB27-29-2026-12-06/).
+- [Reconstructed procedure, not show run](RECONSTRUCAO.md).
 
-Nenhuma resposta anterior do assistente foi tratada como saída coletada. Comandos sugeridos anteriormente só são chamados de aplicados quando há evidência CLI, configuração atual ou relato explícito, com a origem indicada.
+No previous assistant response was treated as collected output. Previously suggested commands are described as applied only when supported by CLI, current configuration or an explicit report, with provenance identified.

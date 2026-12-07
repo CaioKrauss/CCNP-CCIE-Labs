@@ -57,5 +57,5 @@ I use this repository to document **what I configured, what I tested, what I obs
 
 **My rule:** configuration ≠ control-plane operation ≠ packet delivery. I report these separately, keep failed tests and limitations visible, and never publish secrets or unreviewed production data.
 
-My explanations are in English, with the LAB 26–29 detailed records in Portuguese. Router commands and captured outputs retain their original syntax. This is my independent study notebook, not an official Cisco course.
+All repository documentation is in English. Router commands and captured outputs retain their original syntax. This is my independent study notebook, not an official Cisco course.
 

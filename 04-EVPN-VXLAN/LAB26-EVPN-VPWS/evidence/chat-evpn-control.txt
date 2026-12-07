@@ -1,7 +1,7 @@
-Origem: mensagem do usuário cf7882ee-507f-46d4-9bb9-a53ab42018cc
-Conversa: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (Análise BGP LU)
+Source: user message cf7882ee-507f-46d4-9bb9-a53ab42018cc
+Conversation: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (BGP LU analysis)
 Recuperado da interface da conversa em 03/12/2026.
-Corpo CLI transcrito abaixo; rótulos de interface “Você disse/Mostrar mais” omitidos.
+CLI body transcribed below; chat interface labels omitted.
 
 RP/0/0/CPU0:XR2#
 RP/0/0/CPU0:XR2#show l2vpn xconnect

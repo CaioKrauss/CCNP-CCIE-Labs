@@ -1,49 +1,49 @@
-# LAB 26 — EVPN VPWS | IOS XR 6.3.1 em EVE-NG
+# LAB 26 — EVPN VPWS | IOS XR 6.3.1 in EVE-NG
 
-**Controle validado; data plane não validado.** O histórico do laboratório registra BGP EVPN Established, Route Type 1 recebida e xconnect EVPN UP, mas pings CE–CE com 0% de sucesso. A troca para VPWS LDP apresentou a mesma falha relatada. A coleta atual confirma o xconnect **LDP** UP nos dois PEs e contadores L2VPN zerados; não constitui uma nova validação do xconnect EVPN.
+**Control plane validated; data plane not validated.** Historical evidence records BGP EVPN Established, received Route Type 1 and EVPN xconnect UP, but CE–CE pings had 0% success. Switching to LDP VPWS produced the same reported failure. The current collection confirms **LDP** xconnect UP on both PEs and zero L2VPN counters; it is not a fresh validation of the EVPN xconnect.
 
-Publicação em 02/12/2026, America/Sao_Paulo. Coleta dos consoles entre 22:56 e 22:57; os equipamentos registram 03/12/2026, 01:56–01:57 UTC. Relógios não auditados.
+Published on 2026-12-02, America/Sao_Paulo. Console collection took place between 22:56 and 22:57; devices recorded 2026-12-03, 01:56–01:57 UTC. Clocks were not audited.
 
-## Escopo e integridade das evidências
+## Evidence scope and integrity
 
-Foram coletados os quatro `show running-config` completos diretamente dos consoles EVE-NG, além de estados operacionais e mudanças históricas dos commits IOS XR. O estado ativo já era o teste LDP. Não houve alteração de configuração, rollback, commit, gravação de startup-config ou reboot durante a coleta. Apenas ajustes de paginação/largura do terminal e comandos de consulta.
+Four complete `show running-config` outputs were collected directly from EVE-NG consoles, together with operational state and historical IOS XR commit changes. The active state was already the LDP test. No configuration changes, rollback, commit, startup-config save or reboot occurred during collection. Only terminal pagination/width adjustments and read-only commands.
 
-**Atualização em 03/12/2026:** os três prints originais do Wireshark e as saídas históricas de BGP EVPN, Route Type 1, xconnect UP, ping 0% e contadores zerados foram recuperados da conversa pelo navegador. As imagens foram preservadas sem edição. Os logs históricos estão separados da coleta posterior em LDP. Consulte [proveniência e limites](EVIDENCIAS-PENDENTES.md).
+**Update on 2026-12-03:** three original Wireshark screenshots and historical BGP EVPN, Route Type 1, xconnect UP, 0% ping and zero-counter outputs were recovered from the conversation through the browser. Images were preserved without editing. Historical logs are separate from the later LDP collection. See [provenance and limitations](EVIDENCIAS-PENDENTES.md).
 
-## Topologia
+## Topology
 
 ```mermaid
 flowchart LR
     R1["R1 — CE\n172.26.0.1/30"] ---|"Fa0/0.260 ↔ Gi0/0/0/1.260\n802.1Q VLAN 260"| XR1["XR1 — PE\nLo0 1.1.1.1/32"]
-    XR1 ---|"Gi0/0/0/0 — principal\n10.0.12.1/30 ↔ 10.0.12.2/30"| XR2["XR2 — PE\nLo0 2.2.2.2/32"]
-    XR1 ---|"Gi0/0/0/2 — alternativo\n10.0.12.5/30 ↔ 10.0.12.6/30"| XR2
+    XR1 ---|"Gi0/0/0/0 — primary\n10.0.12.1/30 ↔ 10.0.12.2/30"| XR2["XR2 — PE\nLo0 2.2.2.2/32"]
+    XR1 ---|"Gi0/0/0/2 — alternate\n10.0.12.5/30 ↔ 10.0.12.6/30"| XR2
     XR2 ---|"Gi0/0/0/1.260 ↔ Fa0/0.260\n802.1Q VLAN 260"| R2["R2 — CE\n172.26.0.2/30"]
 ```
 
-Diagrama lógico derivado das configurações, não uma captura do EVE-NG. XR1/XR2 utilizam AS 65000 e IS-IS com SR-MPLS. O serviço transporta Ethernet sobre MPLS; este LAB não utiliza VXLAN/VNI. Os equipamentos preservam configurações de outros laboratórios, inclusive L3 nas interfaces físicas CE–PE. Os arquivos completos não são templates mínimos.
+Logical diagram derived from configurations, not an EVE-NG screenshot. XR1/XR2 use AS65000 and IS-IS with SR-MPLS. The service carries Ethernet over MPLS; this lab does not use VXLAN/VNI. Devices retain other lab settings, including Layer 3 on the physical CE–PE interfaces. Complete files are not minimal templates.
 
-| Elemento | XR1 / R1 | XR2 / R2 |
+| Element | XR1 / R1 | XR2 / R2 |
 | --- | --- | --- |
 | PE loopback | 1.1.1.1/32 | 2.2.2.2/32 |
-| AC no PE | Gi0/0/0/1.260, l2transport | Gi0/0/0/1.260, l2transport |
+| PE attachment circuit | Gi0/0/0/1.260, l2transport | Gi0/0/0/1.260, l2transport |
 | CE | Fa0/0.260, 172.26.0.1/30 | Fa0/0.260, 172.26.0.2/30 |
 | VLAN | 260 | 260 |
 | EVPN EVI | 260 | 260 |
 | EVPN source / target | 10 / 20 | 20 / 10 |
-| PW LDP alternativo | vizinho 2.2.2.2, PW ID 260 | vizinho 1.1.1.1, PW ID 260 |
+| Alternate LDP PW | neighbor 2.2.2.2, PW ID 260 | neighbor 1.1.1.1, PW ID 260 |
 
-## Configurações completas coletadas
+## Complete collected configurations
 
 - [R1 — running-config](configs/R1-running.cfg)
 - [XR1 — running-config](configs/XR1-running.cfg)
 - [XR2 — running-config](configs/XR2-running.cfg)
 - [R2 — running-config](configs/R2-running.cfg)
 
-Os quatro arquivos representam o estado ativo **LDP** no horário da coleta. Não são backups completos do estágio EVPN anterior. Integridade em [SHA256SUMS](SHA256SUMS), metadados em [manifest.json](evidence/manifest.json).
+All four files represent active **LDP** state at collection time. They are not complete backups of the earlier EVPN stage. Integrity: [SHA256SUMS](SHA256SUMS); metadata: [manifest.json](evidence/manifest.json).
 
-### CEs e attachment circuits
+### CEs and attachment circuits
 
-Trechos reais dos running-configs:
+Real running-config excerpts:
 
 ```cisco
 ! R1
@@ -57,7 +57,7 @@ interface FastEthernet0/0.260
  ip address 172.26.0.2 255.255.255.252
 ```
 
-Em ambos os PEs:
+On both PEs:
 
 ```cisco
 interface GigabitEthernet0/0/0/1.260 l2transport
@@ -65,13 +65,13 @@ interface GigabitEthernet0/0/0/1.260 l2transport
  rewrite ingress tag pop 1 symmetric
 ```
 
-O histórico de commits mostra que o `rewrite` foi acrescentado depois da criação do xconnect EVPN: XR1 commit 1000000062; XR2 commit 1000000025. Sua presença não comprova encaminhamento.
+Commit history shows that `rewrite` was added after creation of the EVPN xconnect: XR1 commit 1000000062; XR2 commit 1000000025. Its presence does not prove forwarding.
 
-### EVPN VPWS recuperado dos commits reais
+### EVPN VPWS recovered from real commits
 
-Os trechos abaixo foram recuperados com `show configuration commit changes`, sem executar rollback. Evidência original: [XR1 — histórico](evidence/XR1-history-cli.txt) e [XR2 — histórico](evidence/XR2-history-cli.txt). São mudanças confirmadas no histórico, não um running-config histórico completo. Os logs recuperados mostram RDs 1.1.1.1:260 e 2.2.2.2:260 e labels EVPN 24016/24010. O valor de RT não aparece nessas saídas e não é presumido.
+The following excerpts were recovered with `show configuration commit changes`, without rollback. Original evidence: [XR1 history](evidence/XR1-history-cli.txt) and [XR2 history](evidence/XR2-history-cli.txt). These are confirmed historical changes, not a complete historical running-config. Recovered logs show RDs 1.1.1.1:260 and 2.2.2.2:260 and EVPN labels 24016/24010. RT values do not appear in these outputs and are not assumed.
 
-XR1 — BGP no commit 1000000060; xconnect no 1000000061:
+XR1 — BGP in commit 1000000060; xconnect in 1000000061:
 
 ```cisco
 router bgp 65000
@@ -91,7 +91,7 @@ l2vpn
    neighbor evpn evi 260 target 20 source 10
 ```
 
-XR2 — BGP no commit 1000000023; xconnect no 1000000024:
+XR2 — BGP in commit 1000000023; xconnect in 1000000024:
 
 ```cisco
 router bgp 65000
@@ -111,11 +111,11 @@ l2vpn
    neighbor evpn evi 260 target 10 source 20
 ```
 
-O running-config atual mantém `remote-as 65000`, `update-source Loopback0` e a família BGP EVPN. `PASS-ALL` contém `pass`. A relação source/target é recíproca entre os PEs. A [saída histórica de BGP](evidence/chat-evpn-control.txt) preserva os NLRIs Type 1 com AC IDs 10 e 20, locais e importados. A listagem de três prefixos por PE inclui contextos de RD; não significa três serviços distintos.
+The current running-config retains `remote-as 65000`, `update-source Loopback0` and the BGP EVPN family. `PASS-ALL` contains `pass`. Source/target values are reciprocal between PEs. The [historical BGP output](evidence/chat-evpn-control.txt) preserves local and imported Type 1 NLRIs with AC IDs 10 and 20. Three listed prefixes per PE include RD contexts; they do not mean three separate services.
 
-### Teste alternativo: VPWS LDP
+### Alternate test: LDP VPWS
 
-Os commits XR1 1000000063 e XR2 1000000026 removeram `xconnect group EVPN-VPWS` e adicionaram o grupo abaixo. Estes trechos também estão nos running-configs atuais:
+XR1 commit 1000000063 and XR2 commit 1000000026 removed `xconnect group EVPN-VPWS` and added the following group. These excerpts also appear in the current running-configs:
 
 ```cisco
 ! XR1
@@ -147,27 +147,27 @@ l2vpn
     pw-class LAB26-LDP
 ```
 
-O estado operacional confirma sessão targeted LDP entre as loopbacks dos PEs. A troca da sinalização não equivale a trocar o transporte SR-MPLS do backbone. O usuário relatou a mesma falha de tráfego após a troca; não foi executado um novo ping nesta coleta.
+Operational state confirms a targeted LDP session between PE loopbacks. Changing signaling is not the same as changing the backbone's SR-MPLS transport. The user reported the same traffic failure after the switch; no new ping was performed during collection.
 
-## Resultados e logs
+## Results and logs
 
-| Verificação | Resultado | Natureza da evidência |
+| Check | Result | Evidence type |
 | --- | --- | --- |
-| BGP EVPN Established, RT1 recebida e xconnect EVPN UP | Controle validado no histórico | [BGP summary](evidence/chat-bgp-summary.txt) e [RT1/xconnect nos dois PEs](evidence/chat-evpn-control.txt) |
-| Ping R1 → R2, 172.26.0.1 → 172.26.0.2 | 0% no teste histórico | [Saída original: 0/5](evidence/chat-ping-r1.txt) |
-| ARP 802.1Q VLAN 260 saindo do R1 | Observado no troubleshooting histórico | [Três prints originais](#prints-originais-do-wireshark) |
-| Contadores L2VPN no estágio EVPN | Pacotes/bytes AC e EVPN = 0 | [Contadores EVPN XR1](evidence/chat-evpn-counters.txt) |
-| Teste LDP | Mesma falha relatada | Resposta do usuário: “msm coisa” |
-| Xconnect LDP atual | UP; AC e PW UP em ambos | CLI coletada agora |
-| Labels LDP atuais | XR1 local 24017/remoto 24011; XR2 inverso | CLI coletada agora |
-| MTU de AC/PW LDP | 1500; local/remota iguais | CLI coletada agora |
-| Contadores de AC/PW LDP | Pacotes e bytes recebidos/enviados = 0 em ambos | CLI coletada agora; snapshot, não delta |
-| BGP EVPN atual | Sessão ativa, 0 prefixos recebidos; tabela sem rotas listadas | CLI após remoção do xconnect EVPN |
-| Plataforma atual | IOS XRv Series 6.3.1; PID IOSXRV, VID V01 | `show version` e `show inventory` dos dois PEs |
+| BGP EVPN Established, received RT1 and EVPN xconnect UP | Control plane historically validated | [BGP summary](evidence/chat-bgp-summary.txt) and [RT1/xconnect on both PEs](evidence/chat-evpn-control.txt) |
+| Ping R1 → R2, 172.26.0.1 → 172.26.0.2 | 0% in historical test | [Original output: 0/5](evidence/chat-ping-r1.txt) |
+| ARP with 802.1Q VLAN 260 leaving R1 | Observed during historical troubleshooting | [Three original screenshots](#original-wireshark-screenshots) |
+| L2VPN counters in EVPN stage | AC and EVPN packets/bytes = 0 | [XR1 EVPN counters](evidence/chat-evpn-counters.txt) |
+| LDP test | Same failure reported | User response, translated: same thing |
+| Current LDP xconnect | UP; AC and PW UP on both | Newly collected CLI |
+| Current LDP labels | XR1 local 24017/remote 24011; inverse on XR2 | Newly collected CLI |
+| LDP AC/PW MTU | 1500; local and remote match | Newly collected CLI |
+| LDP AC/PW counters | Received/sent packets and bytes = 0 on both | Newly collected CLI; snapshot, not a delta |
+| Current BGP EVPN | Active session, 0 received prefixes; no routes listed | CLI after EVPN xconnect removal |
+| Current platform | IOS XRv Series 6.3.1; PID IOSXRV, VID V01 | `show version` and `show inventory` on both PEs |
 
-Logs reais completos: [XR1](evidence/XR1-live-cli.txt), [XR2](evidence/XR2-live-cli.txt), [R1](evidence/R1-live-cli.txt), [R2](evidence/R2-live-cli.txt). Complementos de interfaces dos CEs: [R1](evidence/R1-history-cli.txt), [R2](evidence/R2-history-cli.txt).
+Complete real logs: [XR1](evidence/XR1-live-cli.txt), [XR2](evidence/XR2-live-cli.txt), [R1](evidence/R1-live-cli.txt), [R2](evidence/R2-live-cli.txt). CE interface supplements: [R1](evidence/R1-history-cli.txt), [R2](evidence/R2-history-cli.txt).
 
-Trecho real do XR1 no teste LDP, 01:56:20 UTC:
+Real XR1 excerpt from the LDP test, 01:56:20 UTC:
 
 ```text
 Group LAB26-LDP, XC VLAN260, state is up; Interworking none
@@ -179,55 +179,55 @@ Group LAB26-LDP, XC VLAN260, state is up; Interworking none
   PW: neighbor 2.2.2.2, PW ID 260, state is up ( established )
 ```
 
-Trecho selecionado: linhas intermediárias foram omitidas; o arquivo de CLI preserva a resposta integral. No XR1, `show interfaces Gi0/0/0/1.260` lista 78 pacotes de entrada e zero de saída, enquanto os contadores AC/PW são zero. Isso distingue os contadores da subinterface dos contadores L2VPN; não identifica sozinho o ponto exato de descarte.
+Selected excerpt: intervening lines were omitted; the CLI file preserves the full response. On XR1, `show interfaces Gi0/0/0/1.260` lists 78 input packets and zero output packets, while AC/PW counters are zero. This distinguishes subinterface counters from L2VPN counters; it does not independently identify the exact drop point.
 
-Dois comandos de consulta inicialmente tentados não eram aceitos: `show l2vpn forwarding xconnect detail location 0/0/CPU0` e `show interfaces Ethernet0/0.260` nos CEs. As respostas de erro foram preservadas. O segundo foi corrigido para `FastEthernet0/0.260` no complemento. Rejeição de sintaxe não é prova de ausência do recurso.
+Two initially attempted queries were not accepted: `show l2vpn forwarding xconnect detail location 0/0/CPU0` and `show interfaces Ethernet0/0.260` on the CEs. Error responses were preserved. The latter was corrected to `FastEthernet0/0.260` in the supplement. Syntax rejection is not proof that the feature is absent.
 
-## Troubleshooting dos pings 0%
+## Troubleshooting 0% ping success
 
-1. **Origem e destino:** R1 e R2 usam 172.26.0.1/30 e 172.26.0.2/30 nas subinterfaces VLAN 260. O comando histórico executado foi `ping 172.26.0.2 source 172.26.0.1`.
-2. **Enlace e tag:** o histórico registra quadros ARP transmitidos por R1 com 802.1Q VLAN 260. Isso demonstra a emissão no ponto capturado; não prova entrega ao R2. As imagens estão publicadas abaixo. O usuário corrigiu a atribuição do terceiro print; não há imagem comprobatória de recepção no enlace XR2–R2.
-3. **Controle EVPN:** sessão BGP, RT1 e xconnect UP foram registrados no histórico. O estado UP de sinalização não garante que os quadros atravessem o serviço.
-4. **Encaminhamento:** a falta de resposta ARP pode impedir que o CE envie os ICMPs ao destino. O usuário relatou ausência de tráfego no enlace XR1–XR2 e depois confirmou ausência no enlace XR2–R2. Uma captura de backbone filtrada apenas por ARP/VLAN 260 pode ocultar quadros encapsulados em MPLS; ausência nesse filtro não prova ausência de MPLS no fio. Não há PCAP para reanalisar filtros. Contadores L2VPN zerados reforçam a necessidade de verificar a passagem pelo AC/PW, mas um snapshot isolado não demonstra causalidade.
-5. **Isolamento por LDP:** mantendo VLAN, CEs e backbone, a troca EVPN → LDP não resolveu o problema relatado. A coleta confirma LDP/AC/PW UP, MTUs coincidentes e contadores zerados. Isso enfraquece a hipótese de falha exclusiva de sinalização EVPN, sem excluir problemas comuns de plataforma, interfaces ou transporte.
-6. **Plataforma:** a versão 6.3.1 isoladamente não identificava a família. A coleta agora fornece `cisco IOS XRv Series`, `IOS XRv Chassis`, `PID: IOSXRV` e imagem `xrvr-os-mbi-6.3.1/mbixrvr-rp.vm` em ambos. O nome do template e o arquivo de disco no host EVE-NG ainda não foram inspecionados.
+1. **Source and destination:** R1 and R2 use 172.26.0.1/30 and 172.26.0.2/30 on VLAN260 subinterfaces. The historical command was `ping 172.26.0.2 source 172.26.0.1`.
+2. **Link and tag:** historical evidence records R1 transmitting ARP frames with 802.1Q VLAN260. This demonstrates transmission at the capture point, not delivery to R2. Images are published below. The user corrected the third screenshot's attribution; no image proves reception on XR2–R2.
+3. **EVPN control:** BGP session, RT1 and xconnect UP were recorded historically. Signaling UP does not guarantee frames traverse the service.
+4. **Forwarding:** missing ARP replies can prevent the CE from sending ICMP to the destination. The user reported no traffic on XR1–XR2 and later confirmed none on XR2–R2. A backbone capture filtered only for ARP/VLAN260 may hide MPLS-encapsulated frames; absence under that filter does not prove absence of MPLS on the wire. No PCAP is available to recheck filters. Zero L2VPN counters reinforce the need to check passage through the AC/PW, but a single snapshot does not demonstrate causality.
+5. **LDP isolation test:** keeping VLAN, CEs and backbone unchanged, switching EVPN → LDP did not resolve the reported issue. Collection confirms LDP/AC/PW UP, matching MTUs and zero counters. This weakens an EVPN-signaling-only hypothesis without excluding shared platform, interface or transport problems.
+6. **Platform:** version 6.3.1 alone did not identify the family. Collection now provides `cisco IOS XRv Series`, `IOS XRv Chassis`, `PID: IOSXRV` and image `xrvr-os-mbi-6.3.1/mbixrvr-rp.vm` on both. The EVE-NG host template name and disk file have not been inspected.
 
-## Hipótese de limitação do data plane
+## Data-plane limitation hypothesis
 
-A [documentação Cisco para IOS XRv](https://developer.cisco.com/docs/modeling-labs/ios-xrv/) descreve L2 MPLS VPN ponto a ponto com controle estabelecido, mas sem encaminhamento, e distingue IOS XRv clássico de IOS XRv 9000. A identificação coletada é compatível com IOS XRv clássico; não estamos mais baseando essa distinção apenas no número 6.3.1.
+[Cisco's IOS XRv documentation](https://developer.cisco.com/docs/modeling-labs/ios-xrv/) describes point-to-point L2 MPLS VPN with established control but no forwarding, and distinguishes classic IOS XRv from IOS XRv 9000. The collected identification matches classic IOS XRv; that distinction is no longer based only on version 6.3.1.
 
-**Inferência:** o comportamento observado é consistente com a limitação documentada. A referência trata da imagem no contexto CML e não constitui, por si só, uma certificação do arquivo exato usado no EVE-NG. A limitação permanece a hipótese principal, não uma prova exclusiva da causa neste ambiente. Não foi feito teste comparativo em plataforma com suporte L2VPN confirmado.
+**Inference:** the observed behavior is consistent with the documented limitation. The reference describes the image in CML and does not independently certify the exact file used in EVE-NG. This remains the leading hypothesis, not exclusive proof of the cause in this environment. No comparison was performed on a platform with confirmed L2VPN support.
 
-## Critério de encerramento
+## Completion criterion
 
-**Plano de controle: validado no histórico EVPN e diretamente na coleta LDP. Plano de dados: não validado; falha de conectividade relatada.** O LAB não deve ser apresentado como EVPN VPWS funcional ponta a ponta.
+**Control plane: validated in historical EVPN evidence and directly in the LDP collection. Data plane: not validated; connectivity failure reported.** This lab must not be presented as end-to-end working EVPN VPWS.
 
-Os prints e logs históricos recuperados estão publicados. Permanecem indisponíveis PCAP/PCAPNG, running-config completo do estágio EVPN e identificação do disco/template no host EVE-NG. Para validar o data plane, seria necessário observar ARP request/reply atravessando o serviço, obter ping CE–CE bem-sucedido e correlacionar contadores/capturas nos dois sentidos em uma plataforma apropriada. Essa etapa não foi executada nesta publicação.
+Recovered historical screenshots and logs are published. PCAP/PCAPNG, a complete EVPN-stage running-config and EVE-NG host disk/template identification remain unavailable. Data-plane validation would require ARP requests/replies crossing the service, successful CE–CE pings and correlated counters/captures in both directions on an appropriate platform. That step was not performed in this publication.
 
-## Prints originais do Wireshark
+## Original Wireshark screenshots
 
-Downloads dos anexos reais da conversa, sem redesenho, recorte adicional ou geração de imagens. Hashes em [SHA256SUMS](SHA256SUMS). A numeração acompanha a conversa, não representa três pontos de captura distintos.
+Downloads of real conversation attachments, with no redrawing, additional cropping or image generation. Checksums are in [SHA256SUMS](SHA256SUMS). Numbering follows the conversation; it does not represent three separate capture points.
 
-### 1. ARP emitido pelo R1
+### 1. ARP transmitted by R1
 
-![ARP do R1 solicitando 172.26.0.2](images/01-arp-r1.png)
+![R1 ARP requesting 172.26.0.2](images/01-arp-r1.png)
 
-Os quadros 44 e 48 mostram “Who has 172.26.0.2? Tell 172.26.0.1”, MAC ca:01:0c:17:00:00, broadcast, 64 bytes. A captura também contém ARP 10.124.0.x de outro serviço; esse tráfego não comprova funcionamento da VLAN 260.
+Frames 44 and 48 show “Who has 172.26.0.2? Tell 172.26.0.1”, MAC ca:01:0c:17:00:00, broadcast, 64 bytes. The capture also contains ARP for 10.124.0.x from another service; that traffic does not prove VLAN260 works.
 
-### 2. Detalhe da tag 802.1Q
+### 2. 802.1Q tag detail
 
-![Detalhe original de 802.1Q VLAN 260 e ARP](images/02-dot1q-vlan260.png)
+![Original 802.1Q VLAN260 and ARP detail](images/02-dot1q-vlan260.png)
 
-EtherType 0x8100, VLAN ID 260, prioridade 0, DEI 0 e payload ARP (0x0806), com origem ca:01:0c:17:00:00. Comprova a tag no quadro capturado, não a travessia do pseudowire.
+EtherType 0x8100, VLAN ID 260, priority 0, DEI 0 and ARP payload (0x0806), sourced from ca:01:0c:17:00:00. This proves the tag in the captured frame, not traversal of the pseudowire.
 
-### 3. Requisições repetidas com filtro VLAN 260
+### 3. Repeated requests with a VLAN260 filter
 
-![ARP repetido com filtro arp e vlan.id 260](images/03-arp-filtrado-vlan260.png)
+![Repeated ARP with arp and vlan.id 260 filter](images/03-arp-filtrado-vlan260.png)
 
-Filtro visível: `arp && vlan.id == 260`. Há solicitações repetidas de 172.26.0.1 para 172.26.0.2. Após esse envio, o usuário esclareceu: “tinha mandado errado, dei o ping, e n chega nada na captura da 0/0/0/0”. Assim, este print **não é evidência de chegada ao XR2 ou R2**. As confirmações seguintes de ausência de pacotes permanecem relatos, não capturas brutas publicadas.
+Visible filter: `arp && vlan.id == 260`. Repeated requests go from 172.26.0.1 to 172.26.0.2. After sending this image, the user clarified that the wrong capture had been sent and that no packets appeared in the 0/0/0/0 capture after pinging (translated summary). Thus this screenshot **does not prove arrival at XR2 or R2**. Subsequent statements about missing packets remain reports, not published raw captures.
 
-### Sequência de troubleshooting recuperada
+### Recovered troubleshooting sequence
 
-As [saídas de interfaces e ARP](evidence/chat-access-interfaces.txt) mostram subinterfaces dos CEs UP, VLAN 260 e consultas ARP sem entrada para o destino. Em XR1, às 01:40:49 UTC, a configuração do AC ainda continha somente encapsulation dot1q 260. O histórico de commits confirma a posterior adição do rewrite nos dois PEs. O xconnect detalhado passou de MTU 1504 às 01:40:27 UTC para MTU 1500 às 01:42:35 UTC; os contadores permaneceram zerados. O ajuste não validou o forwarding.
+[Interface and ARP outputs](evidence/chat-access-interfaces.txt) show CE subinterfaces UP, VLAN260 and ARP queries without a destination entry. On XR1 at 01:40:49 UTC, the AC configuration still contained only encapsulation dot1q 260. Commit history confirms subsequent addition of rewrite on both PEs. Detailed xconnect MTU changed from 1504 at 01:40:27 UTC to 1500 at 01:42:35 UTC; counters remained zero. The adjustment did not validate forwarding.
 
-As interfaces físicas R1–XR1 estavam UP e sem erros CRC/input/output nas saídas publicadas. A mistura de tráfego de outros serviços no enlace exige filtrar e identificar corretamente a VLAN sob teste.
+Physical R1–XR1 interfaces were UP with no CRC/input/output errors in the published outputs. Mixed traffic from other services on the link requires correctly filtering and identifying the VLAN under test.

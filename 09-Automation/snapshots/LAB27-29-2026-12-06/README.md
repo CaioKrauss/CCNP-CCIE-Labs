@@ -1,12 +1,12 @@
-# Coleta atual — LABs 27, 28 e 29
+# Current collection — LABs 27, 28 and 29
 
-Quatro show running-config completos coletados em 06/12/2026, 22:48 America/Sao_Paulo, via consoles existentes do EVE-NG. Hostnames conferidos, início e término da configuração validados. Senhas e valores armazenados de autenticação foram substituídos por `<REDACTED>`; esses placeholders não são configurações utilizáveis sem fornecer credenciais localmente.
+Four complete show running-config outputs collected on 2026-12-06 at 22:48 America/Sao_Paulo through existing EVE-NG consoles. Hostnames were checked and configuration beginnings/endings validated. Passwords and stored authentication values were replaced with `<REDACTED>`; these placeholders are not usable configurations without supplying credentials locally.
 
-Somente leitura de configurações e diagnóstico, mais ajustes temporários de paginação/largura do terminal. Sem mudanças de roteamento, commit, salvamento, reboot ou clear BGP. Startup-config e persistência após reboot não foram verificadas.
+Read-only configuration and diagnostics, plus temporary terminal pagination/width adjustments. No routing changes, commit, save, reboot or clear BGP. Startup-config and persistence after reboot were not verified.
 
-Os equipamentos acumulam configuração de labs anteriores. Políticas PIC/EVPN/FlowSpec e VRFs antigas aparecem porque o snapshot é completo: isso não cria um LAB28 PIC nem valida novamente esses serviços. Não usar o backup como configuração mínima de um lab isolado.
+Devices retain configuration from earlier labs. PIC/EVPN/FlowSpec policies and older VRFs appear because this snapshot is complete: this does not create a LAB28 PIC or revalidate those services. Do not use the backup as a minimal configuration for an isolated lab.
 
-Os testes históricos foram realizados em 03–04/12 UTC. Este snapshot posterior não prova o estado completo em cada etapa anterior. Os outputs atuais ficam separados das mensagens históricas e os horários do roteador são preservados sem convertê-los em horário de coleta.
+Historical tests took place on December 3–4 UTC. This later snapshot does not prove the complete state at every earlier stage. Current outputs remain separate from historical messages, and router timestamps are preserved without converting them into collection times.
 
 - [R1 running](R1-running.cfg) / [outputs](R1-outputs.txt)
 - [XR1 running](XR1-running.cfg) / [outputs](XR1-outputs.txt)

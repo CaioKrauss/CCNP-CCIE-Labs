@@ -1,5 +1,5 @@
-Origem: mensagem do usuário 681a025c-cd43-4bf0-b9a5-b4713846dddd
-Conversa: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (Análise BGP LU)
+Source: user message 681a025c-cd43-4bf0-b9a5-b4713846dddd
+Conversation: 6b0cfba6-73f0-83e8-8e61-fbdb3779000b (BGP LU analysis)
 Recuperado da interface da conversa em 03/12/2026.
 
 R1#ping 172.26.0.2 source 172.26.0.1
