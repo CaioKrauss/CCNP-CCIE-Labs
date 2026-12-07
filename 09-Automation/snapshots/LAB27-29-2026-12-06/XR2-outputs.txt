@@ -1,0 +1,209 @@
+=== show version ===
+show version
+
+Mon Dec  7 01:48:14.883 UTC
+
+Cisco IOS XR Software, Version 6.3.1[Default]
+Copyright (c) 2017 by Cisco Systems, Inc.
+
+ROM: GRUB, Version 1.99(0), DEV RELEASE
+
+XR2 uptime is 8 minutes
+System image file is "bootflash:disk0/xrvr-os-mbi-6.3.1/mbixrvr-rp.vm"
+
+cisco IOS XRv Series (AMD 686 F6M6S3) processor with 3145215K bytes of memory.
+AMD 686 F6M6S3 processor at 3887MHz, Revision 2.174
+IOS XRv Chassis
+
+3 GigabitEthernet
+1 Management Ethernet
+97070k bytes of non-volatile configuration memory.
+866M bytes of hard disk.
+2321392k bytes of disk0: (Sector size 512 bytes).
+
+Configuration register on node 0/0/CPU0 is 0x2102
+Boot device on node 0/0/CPU0 is disk0:
+Package active on node 0/0/CPU0:
+iosxr-infra, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-infra-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-fwding, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-fwding-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-routing, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-routing-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-ce, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-ce-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-os-mbi, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-os-mbi-6.3.1
+    Built on Thu Sep 14 02:24:45 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-base, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-base-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-fwding, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-fwding-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-mgbl-x, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-mgbl-x-6.3.1
+    Built on Thu Sep 14 02:24:17 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-mpls, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-mpls-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-mgbl, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-mgbl-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-mcast, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-mcast-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-mcast-supp, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-mcast-supp-6.3.1
+    Built on Thu Sep 14 02:24:13 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-bng, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-bng-6.3.1
+    Built on Thu Sep 14 02:24:14 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-bng-supp, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-bng-supp-6.3.1
+    Built on Thu Sep 14 02:24:14 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+iosxr-security, V 6.3.1[Default], Cisco Systems, at disk0:iosxr-security-6.3.1
+    Built on Thu Sep 14 02:24:09 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+xrvr-fullk9-x, V 6.3.1[Default], Cisco Systems, at disk0:xrvr-fullk9-x-6.3.1
+    Built on Thu Sep 14 02:24:48 UTC 2017
+    By iox-lnx-052 in /auto/srcarchive11/production/6.3.1/xrvr/workspace for pie
+
+RP/0/0/CPU0:XR2#
+
+=== show bgp ipv4 unicast summary ===
+show bgp ipv4 unicast summary
+
+Mon Dec  7 01:48:15.653 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 9
+BGP main routing table version 9
+BGP NSR Initial initsync version 5 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker               9          9          9          9           9           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65000      19      12        9    0    0 00:05:58          2
+10.0.24.2         0 65102       9      12        9    0    0 00:06:07          0
+
+RP/0/0/CPU0:XR2#
+
+=== show bgp origin-as validity ===
+show bgp origin-as validity
+
+Mon Dec  7 01:48:15.933 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 9
+BGP main routing table version 9
+BGP NSR Initial initsync version 5 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+Origin-AS validation codes: V valid, I invalid, N not-found, D disabled
+    Network            Next Hop            Metric LocPrf Weight Path
+ *>i198.51.100.0/24    1.1.1.1                  0    100      0 65101 i
+ * i203.0.113.24/32    1.1.1.1                  0    100      0 i
+ *>i                   1.1.1.1                  0    100      0 i
+
+Processed 2 prefixes, 3 paths
+RP/0/0/CPU0:XR2#
+
+=== show bgp neighbors 10.0.24.2 ===
+show bgp neighbors 10.0.24.2
+
+Mon Dec  7 01:48:16.223 UTC
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 4.4.4.4
+  BGP state = Established, up for 00:06:07
+  NSR State: None
+  Last read 00:00:47, Last read before reset 00:00:00
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:55, attempted 19, written 19
+  Second last write 00:01:55, attempted 48, written 48
+  Last write before reset 00:00:00, attempted 0, written 0
+  Second last write before reset 00:00:00, attempted 0, written 0
+  Last write pulse rcvd  Dec  7 01:47:28.607 last full not set pulse count 17
+  Last write pulse rcvd before reset 00:00:00
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:00:00, second last 00:00:00
+  Last KA expiry before reset 00:00:00, second last 00:00:00
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:00:00, second last 00:00:00
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+  Received 9 messages, 0 notifications, 0 in queue
+  Sent 12 messages, 0 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 9
+  Update group: 0.4 Filter-group: 0.1  No Refresh request being processed
+    Extended Nexthop Encoding: advertised
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is LAB28-RPKI-IN
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 1. 
+    No policy: 0, Failed RT match: 0
+    By ORF policy: 0, By policy: 1
+  Prefix advertised 3, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 10
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 9, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 1; dropped 0
+  Local host: 10.0.24.1, Local port: 50594, IF Handle: 0x00000040
+  Foreign host: 10.0.24.2, Foreign port: 179
+  Last reset 00:00:00
+  TTL security is configured
+RP/0/0/CPU0:XR2#

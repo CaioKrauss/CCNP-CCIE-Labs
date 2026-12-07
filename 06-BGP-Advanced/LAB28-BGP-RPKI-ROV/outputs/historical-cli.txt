@@ -1,0 +1,524 @@
+Fonte: mensagens do usuário na conversa Análise BGP LU. Ordem cronológica.
+Saídas reais; segredos substituídos por <REDACTED>. Timestamps CLI preservados em UTC.
+
+=== mensagem 8bb7e2ac-33e4-47af-8df7-b78c0ed75ada ===
+RP/0/0/CPU0:XR1#configure
+Fri Dec  4 04:11:02.637 UTC
+RP/0/0/CPU0:XR1(config)#router bgp 65000
+RP/0/0/CPU0:XR1(config-bgp)# rpki ?
+  route   Configure an RPKI route
+  server  Configure RPKI cache-servers
+RP/0/0/CPU0:XR1(config-bgp)#
+
+=== mensagem 2db52d27-174a-48f4-ac7e-ca4e1ae9620b ===
+RP/0/0/CPU0:XR1#show running-config router bgp 65000
+Fri Dec  4 04:11:52.084 UTC
+router bgp 65000
+ bgp router-id 1.1.1.1
+ rpki route 198.51.100.0/24 max 24 origin 65101
+ bgp bestpath as-path multipath-relax
+ address-family ipv4 unicast
+  additional-paths send
+  additional-paths selection route-policy LAB19-ADDPATH
+  network 203.0.113.24/32
+  allocate-label route-policy LAB23-ALLOC
+ !
+ address-family vpnv4 unicast
+ !
+ address-family l2vpn evpn
+ !
+ address-family ipv4 flowspec
+ !
+ neighbor 2.2.2.2
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   route-policy IBGP-XR2-BASE in
+   route-reflector-client
+   route-policy PASS-ALL out
+   next-hop-self
+  !
+  address-family ipv4 labeled-unicast
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+  address-family vpnv4 unicast
+   route-policy SRTE-COLOR-VPN in
+   route-policy PASS-ALL out
+   next-hop-self
+  !
+  address-family l2vpn evpn
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+  address-family ipv4 flowspec
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+ !
+ neighbor 10.0.13.1
+  remote-as 65101
+  address-family ipv4 unicast
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+  address-family ipv4 labeled-unicast
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+  address-family vpnv4 unicast
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+ !
+ vrf SRTE-LAB
+  rd 65000:1
+  address-family ipv4 unicast
+   label mode per-vrf
+   redistribute connected
+  !
+ !
+ vrf INTER-AS-LAB
+  rd 65000:124
+  address-family ipv4 unicast
+   redistribute connected
+  !
+  neighbor 10.124.0.1
+   remote-as 65101
+   address-family ipv4 unicast
+    route-policy PASS-ALL in
+    route-policy PASS-ALL out
+   !
+  !
+ !
+!
+
+RP/0/0/CPU0:XR1#
+
+=== mensagem 6c264063-18d1-45aa-8a6c-f9ebe2a8757f ===
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show bgp ipv4 unicast 198.51.100.0/24 detail
+Fri Dec  4 04:12:28.001 UTC
+BGP routing table entry for 198.51.100.0/24
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 10          10
+    Flags: 0x00001028+0x00000000; 
+Last Modified: Dec  4 04:12:18.835 for 00:00:09
+Paths: (1 available, best #1)
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  Path #1: Received by speaker 0
+  Flags: 0x1000000001040003, import: 0x20
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  65101
+    10.0.13.1 from 10.0.13.1 (3.3.3.3)
+      Origin IGP, metric 0, localpref 100, valid, external, best, group-best
+      Received Path ID 0, Local Path ID 0, version 10
+      Community: 65101:200
+      Origin-AS validity: valid
+RP/0/0/CPU0:XR1#show bgp origin-as validity
+Fri Dec  4 04:12:28.791 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 10
+BGP main routing table version 10
+BGP NSR Initial initsync version 8 (Not Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+Origin-AS validation codes: V valid, I invalid, N not-found, D disabled
+    Network            Next Hop            Metric LocPrf Weight Path
+V*> 198.51.100.0/24    10.0.13.1                0             0 65101 i
+ *> 203.0.113.24/32    0.0.0.0                  0         32768 i
+
+Processed 2 prefixes, 2 paths
+RP/0/0/CPU0:XR1#
+
+=== mensagem 9c20de59-fe2d-418b-8135-dbc3dd09e59f ===
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show bgp ipv4 unicast 198.51.100.0/24 detail
+Fri Dec  4 04:13:16.928 UTC
+BGP routing table entry for 198.51.100.0/24
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 10          10
+    Flags: 0x00001028+0x00000000; 
+Last Modified: Dec  4 04:12:18.835 for 00:00:58
+Paths: (1 available, best #1)
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  Path #1: Received by speaker 0
+  Flags: 0x1000000001040003, import: 0x20
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  65101
+    10.0.13.1 from 10.0.13.1 (3.3.3.3)
+      Origin IGP, metric 0, localpref 100, valid, external, best, group-best
+      Received Path ID 0, Local Path ID 0, version 10
+      Community: 65101:200
+      Origin-AS validity: valid
+RP/0/0/CPU0:XR1#show bgp origin-as validity
+Fri Dec  4 04:13:20.268 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 10
+BGP main routing table version 10
+BGP NSR Initial initsync version 8 (Not Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+Origin-AS validation codes: V valid, I invalid, N not-found, D disabled
+    Network            Next Hop            Metric LocPrf Weight Path
+V*> 198.51.100.0/24    10.0.13.1                0             0 65101 i
+ *> 203.0.113.24/32    0.0.0.0                  0         32768 i
+
+Processed 2 prefixes, 2 paths
+RP/0/0/CPU0:XR1#
+
+=== mensagem 3da00689-1b14-4dcc-985a-cc91863f9566 ===
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#show bgp ipv4 unicast 198.51.100.0/24 detail
+Fri Dec  4 04:14:00.445 UTC
+BGP routing table entry for 198.51.100.0/24
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                  8           8
+    Flags: 0x00001001+0x00000000; 
+Last Modified: Dec  4 04:12:18.775 for 00:01:41
+Paths: (1 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Flags: 0x4000000001060005, import: 0x20
+  Not advertised to any peer
+  65101
+    1.1.1.1 (metric 10) from 1.1.1.1 (1.1.1.1)
+      Origin IGP, metric 0, localpref 100, valid, internal, best, group-best
+      Received Path ID 0, Local Path ID 0, version 8
+      Community: 65101:200
+RP/0/0/CPU0:XR2#
+
+=== mensagem 08d2d8e2-58dc-4fde-a911-559268316af9 ===
+R2#
+R2#show ip bgp 198.51.100.0
+BGP routing table entry for 198.51.100.0/24, version 2
+Paths: (1 available, best #1, table default)
+  Advertised to update-groups:
+     1         
+  Refresh Epoch 1
+  Local
+    0.0.0.0 from 0.0.0.0 (4.4.4.4)
+      Origin IGP, metric 0, localpref 100, weight 32768, valid, sourced, local, best
+      rx pathid: 0, tx pathid: 0x0
+R2#show ip bgp neighbors 10.0.24.1 advertised-routes
+BGP table version is 2, local router ID is 4.4.4.4
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal, 
+              r RIB-failure, S Stale, m multipath, b backup-path, f RT-Filter, 
+              x best-external, a additional-path, c RIB-compressed, 
+Origin codes: i - IGP, e - EGP, ? - incomplete
+RPKI validation codes: V valid, I invalid, N Not found
+
+     Network          Next Hop            Metric LocPrf Weight Path
+ *>  198.51.100.0     0.0.0.0                  0         32768 i
+
+Total number of prefixes 1 
+R2#
+
+=== mensagem 8128c601-5644-461b-b336-6e836100a7e1 ===
+RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
+Fri Dec  4 04:14:43.572 UTC
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 4.4.4.4
+  BGP state = Established, up for 00:04:02
+  NSR State: None
+  Last read 00:00:50, Last read before reset 00:00:00
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:52, attempted 19, written 19
+  Second last write 00:01:52, attempted 19, written 19
+  Last write before reset 00:00:00, attempted 0, written 0
+  Second last write before reset 00:00:00, attempted 0, written 0
+  Last write pulse rcvd  Dec  4 04:13:52.616 last full not set pulse count 11
+  Last write pulse rcvd before reset 00:00:00
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:00:00, second last 00:00:00
+  Last KA expiry before reset 00:00:00, second last 00:00:00
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:00:00, second last 00:00:00
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+  Received 7 messages, 0 notifications, 0 in queue
+  Sent 6 messages, 0 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 8
+  Update group: 0.4 Filter-group: 0.1  No Refresh request being processed
+  eBGP neighbor with no inbound or outbound policy; defaults to 'drop'
+    Extended Nexthop Encoding: advertised
+  Route refresh request: received 0, sent 0
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 1. 
+    No policy: 1, Failed RT match: 0
+    By ORF policy: 0, By policy: 0
+  Prefix advertised 0, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 8, Last synced ack version 0
+  Outstanding version objects: current 0, max 0
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 1; dropped 0
+  Local host: 10.0.24.1, Local port: 16885, IF Handle: 0x00000040
+  Foreign host: 10.0.24.2, Foreign port: 179
+  Last reset 00:00:00
+RP/0/0/CPU0:XR2#
+
+=== mensagem cd8f3f90-04e8-4ef1-84c9-c33d9b8c7f51 ===
+RP/0/0/CPU0:XR1#show bgp ipv4 unicast 198.51.100.0/24 detail
+Fri Dec  4 04:15:17.150 UTC
+BGP routing table entry for 198.51.100.0/24
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 12          12
+    Flags: 0x00003028+0x00000000; 
+Last Modified: Dec  4 04:15:02.835 for 00:00:14
+Paths: (2 available, best #2)
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  Path #1: Received by speaker 0
+  Flags: 0x4000000000060205, import: 0x20
+  Not advertised to any peer
+  65102, (Received from a RR-client)
+    2.2.2.2 (metric 10) from 2.2.2.2 (2.2.2.2)
+      Origin IGP, metric 0, localpref 100, valid, internal, add-path
+      Received Path ID 0, Local Path ID 1, version 12
+  Path #2: Received by speaker 0
+  Flags: 0x1000000001040003, import: 0x20
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  65101
+    10.0.13.1 from 10.0.13.1 (3.3.3.3)
+      Origin IGP, metric 0, localpref 100, valid, external, best, group-best
+      Received Path ID 0, Local Path ID 0, version 10
+      Community: 65101:200
+      Origin-AS validity: valid
+RP/0/0/CPU0:XR1#show bgp origin-as validity
+Fri Dec  4 04:15:17.780 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 12
+BGP main routing table version 12
+BGP NSR Initial initsync version 8 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+Origin-AS validation codes: V valid, I invalid, N not-found, D disabled
+    Network            Next Hop            Metric LocPrf Weight Path
+ * i198.51.100.0/24    2.2.2.2                  0    100      0 65102 i
+V*>                    10.0.13.1                0             0 65101 i
+ *> 203.0.113.24/32    0.0.0.0                  0         32768 i
+
+Processed 2 prefixes, 3 paths
+RP/0/0/CPU0:XR1#
+
+=== mensagem e5936190-800e-44fc-b48e-b25f9c10b1cf ===
+RP/0/0/CPU0:XR2#show bgp ipv4 unicast 198.51.100.0/24 detail
+Fri Dec  4 04:15:59.497 UTC
+BGP routing table entry for 198.51.100.0/24
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 10          10
+    Flags: 0x00003001+0x00000000; 
+Last Modified: Dec  4 04:15:02.775 for 00:00:56
+Paths: (2 available, best #2)
+  Advertised to peers (in unique update groups):
+    1.1.1.1         
+  Path #1: Received by speaker 0
+  Flags: 0x4000000001020005, import: 0x20
+  Not advertised to any peer
+  65101
+    1.1.1.1 (metric 10) from 1.1.1.1 (1.1.1.1)
+      Origin IGP, metric 0, localpref 100, valid, internal, group-best
+      Received Path ID 0, Local Path ID 0, version 0
+      Community: 65101:200
+  Path #2: Received by speaker 0
+  Flags: 0x4000000001040003, import: 0x20
+  Advertised to peers (in unique update groups):
+    1.1.1.1         
+  65102
+    10.0.24.2 from 10.0.24.2 (4.4.4.4)
+      Origin IGP, metric 0, localpref 100, valid, external, best, group-best
+      Received Path ID 0, Local Path ID 0, version 10
+      Origin-AS validity: not-found
+RP/0/0/CPU0:XR2#show bgp origin-as validity
+Fri Dec  4 04:15:59.957 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 10
+BGP main routing table version 10
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+Origin-AS validation codes: V valid, I invalid, N not-found, D disabled
+    Network            Next Hop            Metric LocPrf Weight Path
+ * i198.51.100.0/24    1.1.1.1                  0    100      0 65101 i
+N*>                    10.0.24.2                0             0 65102 i
+ * i203.0.113.24/32    1.1.1.1                  0    100      0 i
+ *>i                   1.1.1.1                  0    100      0 i
+
+Processed 2 prefixes, 4 paths
+RP/0/0/CPU0:XR2#
+
+=== mensagem 9cdf2659-3b8f-4204-ab85-9b2078ab0fac ===
+RP/0/0/CPU0:XR2#show running-config router bgp 65000 | include rpki
+Fri Dec  4 04:16:27.525 UTC
+ rpki route 198.51.100.0/24 max 24 origin 65101
+RP/0/0/CPU0:XR2#show bgp origin-as validity
+Fri Dec  4 04:16:29.645 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 11
+BGP main routing table version 11
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+Origin-AS validation codes: V valid, I invalid, N not-found, D disabled
+    Network            Next Hop            Metric LocPrf Weight Path
+ * i198.51.100.0/24    1.1.1.1                  0    100      0 65101 i
+I*>                    10.0.24.2                0             0 65102 i
+ * i203.0.113.24/32    1.1.1.1                  0    100      0 i
+ *>i                   1.1.1.1                  0    100      0 i
+
+Processed 2 prefixes, 4 paths
+RP/0/0/CPU0:XR2#
+
+=== mensagem 84149801-62a2-4169-b3b5-208b51401ff8 ===
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#show bgp ipv4 unicast 198.51.100.0/24 detail
+Fri Dec  4 04:17:26.461 UTC
+BGP routing table entry for 198.51.100.0/24
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 12          12
+    Flags: 0x00003001+0x00000200; 
+Last Modified: Dec  4 04:17:17.775 for 00:00:08
+Paths: (1 available, best #1)
+  Advertised to peers (in unique update groups):
+    10.0.24.2       
+  Path #1: Received by speaker 0
+  Flags: 0x4000000001060005, import: 0x20
+  Advertised to peers (in unique update groups):
+    10.0.24.2       
+  65101
+    1.1.1.1 (metric 10) from 1.1.1.1 (1.1.1.1)
+      Origin IGP, metric 0, localpref 100, valid, internal, best, group-best
+      Received Path ID 0, Local Path ID 0, version 12
+      Community: 65101:200
+RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
+Fri Dec  4 04:17:27.231 UTC
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 4.4.4.4
+  BGP state = Established, up for 00:06:46
+  NSR State: None
+  Last read 00:00:09, Last read before reset 00:00:00
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:09, attempted 51, written 51
+  Second last write 00:00:09, attempted 23, written 23
+  Last write before reset 00:00:00, attempted 0, written 0
+  Second last write before reset 00:00:00, attempted 0, written 0
+  Last write pulse rcvd  Dec  4 04:17:17.952 last full not set pulse count 23
+  Last write pulse rcvd before reset 00:00:00
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:00:00, second last 00:00:00
+  Last KA expiry before reset 00:00:00, second last 00:00:00
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:00:00, second last 00:00:00
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+  Received 12 messages, 0 notifications, 0 in queue
+  Sent 14 messages, 0 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 12
+  Update group: 0.1 Filter-group: 0.4  No Refresh request being processed
+    Extended Nexthop Encoding: advertised
+  Route refresh request: received 0, sent 2
+  Policy for incoming advertisements is LAB28-RPKI-IN
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 2. 
+    No policy: 1, Failed RT match: 0
+    By ORF policy: 0, By policy: 1
+  Prefix advertised 2, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 11, Last synced ack version 0
+  Outstanding version objects: current 1, max 1
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 1; dropped 0
+  Local host: 10.0.24.1, Local port: 16885, IF Handle: 0x00000040
+  Foreign host: 10.0.24.2, Foreign port: 179
+  Last reset 00:00:00
+RP/0/0/CPU0:XR2#

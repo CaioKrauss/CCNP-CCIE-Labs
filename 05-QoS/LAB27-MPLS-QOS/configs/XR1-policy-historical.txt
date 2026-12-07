@@ -1,0 +1,17 @@
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show running-config policy-map LAB27-QOS
+Thu Dec  3 02:10:26.679 UTC
+policy-map LAB27-QOS
+ class LAB27-VOICE
+  set mpls experimental imposition 5
+ ! 
+ class LAB27-BE
+  set mpls experimental imposition 0
+ ! 
+ class class-default
+  set mpls experimental imposition 0
+ ! 
+ end-policy-map
+! 
+
+RP/0/0/CPU0:XR1#

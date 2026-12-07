@@ -1,0 +1,495 @@
+Fonte: mensagens do usuário na conversa Análise BGP LU. Ordem cronológica.
+Saídas reais; segredos substituídos por <REDACTED>. Timestamps CLI preservados em UTC.
+
+=== mensagem a7c4412c-4207-4ba0-897a-b0e3cf8d1463 ===
+0/0/CPU0:XR2#configure
+Fri Dec  4 04:19:12.114 UTC
+RP/0/0/CPU0:XR2(config)#router bgp 65000
+RP/0/0/CPU0:XR2(config-bgp)# neighbor 10.0.24.2
+RP/0/0/CPU0:XR2(config-bgp-nbr)#  address-family ipv4 unicast
+RP/0/0/CPU0:XR2(config-bgp-nbr-af)#   maximum-prefix ?
+  <1-4294967295>  maximum no. of prefix limit
+RP/0/0/CPU0:XR2(config-bgp-nbr-af)#   maximum-prefix
+
+=== mensagem 05153ba9-a5dd-4134-a600-bc9e55f4b1f1 ===
+RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
+Fri Dec  4 04:20:32.148 UTC
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 4.4.4.4
+  BGP state = Established, up for 00:09:51
+  NSR State: None
+  Last read 00:00:13, Last read before reset 00:00:00
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:14, attempted 19, written 19
+  Second last write 00:01:14, attempted 19, written 19
+  Last write before reset 00:00:00, attempted 0, written 0
+  Second last write before reset 00:00:00, attempted 0, written 0
+  Last write pulse rcvd  Dec  4 04:20:19.009 last full not set pulse count 29
+  Last write pulse rcvd before reset 00:00:00
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:00:00, second last 00:00:00
+  Last KA expiry before reset 00:00:00, second last 00:00:00
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:00:00, second last 00:00:00
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+  Received 15 messages, 0 notifications, 0 in queue
+  Sent 17 messages, 0 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 13
+  Update group: 0.1 Filter-group: 0.4  No Refresh request being processed
+    Extended Nexthop Encoding: advertised
+  Route refresh request: received 0, sent 2
+  Policy for incoming advertisements is LAB28-RPKI-IN
+  Policy for outgoing advertisements is PASS-ALL
+  1 accepted prefixes, 1 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 2. 
+    No policy: 1, Failed RT match: 0
+    By ORF policy: 0, By policy: 1
+  Prefix advertised 2, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 2
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 13, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 1; dropped 0
+  Local host: 10.0.24.1, Local port: 16885, IF Handle: 0x00000040
+  Foreign host: 10.0.24.2, Foreign port: 179
+  Last reset 00:00:00
+RP/0/0/CPU0:XR2#
+
+=== mensagem 0c2e41ea-ac45-45d7-93a7-b2a86484c478 ===
+RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
+Fri Dec  4 04:20:58.607 UTC
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 0.0.0.0
+  BGP state = Idle
+  NSR State: None
+  Last read 00:00:00, Last read before reset 00:00:06
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:06, attempted 27, written 27
+  Second last write 00:00:40, attempted 19, written 19
+  Last write before reset 00:00:40, attempted 19, written 19
+  Second last write before reset 00:01:40, attempted 19, written 19
+  Last write pulse rcvd  Dec  4 04:20:52.427 last full not set pulse count 30
+  Last write pulse rcvd before reset 00:00:39
+  Socket not armed for io, not armed for read, not armed for write
+  Last write thread event before reset 00:00:39, second last 00:00:39
+  Last KA expiry before reset 00:00:40, second last 00:01:40
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:00:40, second last 00:01:40
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Received 16 messages, 0 notifications, 0 in queue
+  Sent 18 messages, 1 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 0
+  Update group: 0.1 Filter-group: 0.0  No Refresh request being processed
+  Route refresh request: received 0, sent 2
+  Policy for incoming advertisements is LAB28-RPKI-IN
+  Policy for outgoing advertisements is PASS-ALL
+  Maximum prefixes allowed 2
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 0, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 1; dropped 1
+  Local host: 10.0.24.1, Local port: 16885, IF Handle: 0x00000040
+  Foreign host: 10.0.24.2, Foreign port: 179
+  Last reset 00:00:06, due to Peer exceeding maximum prefix limit (CEASE notification sent - maximum number of prefixes reached)
+  Peer had exceeded the max. no. of prefixes configured.
+  Reduce the no. of prefix and use 'clear bgp 10.0.24.2' to restore peering
+  Time since last notification sent to neighbor: 00:00:06
+  Error Code: maximum number of prefixes reached
+  Notification data sent:
+    01010000 0002
+RP/0/0/CPU0:XR2#
+
+=== mensagem beab4f8a-d08b-4b53-be53-b1964d5ee2ac ===
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
+Fri Dec  4 04:22:30.480 UTC
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 4.4.4.4
+  BGP state = Established, up for 00:00:55
+  NSR State: None
+  Last read 00:00:55, Last read before reset 00:01:38
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:50, attempted 122, written 122
+  Second last write 00:00:55, attempted 88, written 88
+  Last write before reset 00:02:12, attempted 19, written 19
+  Second last write before reset 00:03:12, attempted 19, written 19
+  Last write pulse rcvd  Dec  4 04:21:40.414 last full not set pulse count 36
+  Last write pulse rcvd before reset 00:02:11
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:02:11, second last 00:02:11
+  Last KA expiry before reset 00:02:12, second last 00:03:12
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:02:12, second last 00:03:12
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+  Received 21 messages, 0 notifications, 0 in queue
+  Sent 23 messages, 1 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 16
+  Update group: 0.1 Filter-group: 0.1  No Refresh request being processed
+    Extended Nexthop Encoding: advertised
+  Route refresh request: received 0, sent 2
+  Policy for incoming advertisements is LAB28-RPKI-IN
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 1. 
+    No policy: 0, Failed RT match: 0
+    By ORF policy: 0, By policy: 1
+  Prefix advertised 2, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 10
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 0, Last synced ack version 0
+  Outstanding version objects: current 1, max 1
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 2; dropped 1
+  Local host: 10.0.24.1, Local port: 179, IF Handle: 0x00000040
+  Foreign host: 10.0.24.2, Foreign port: 26796
+  Last reset 00:00:59, due to User clear requested (CEASE notification sent - administrative reset)
+  Time since last notification sent to neighbor: 00:00:59
+  Error Code: administrative reset
+  Notification data sent:
+    None
+  TTL security is configured
+RP/0/0/CPU0:XR2#
+
+
+R2#
+R2#show ip bgp neighbors 10.0.24.1
+BGP neighbor is 10.0.24.1,  remote AS 65000, external link
+  BGP version 4, remote router ID 2.2.2.2
+  BGP state = Established, up for 00:00:54
+  Last read 00:00:48, last write 00:00:54, hold time is 180, keepalive interval is 60 seconds
+  Neighbor sessions:
+    1 active, is not multisession capable (disabled)
+  Neighbor capabilities:
+    Route refresh: advertised and received(new)
+    Four-octets ASN Capability: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Enhanced Refresh Capability: advertised
+    Multisession Capability: 
+    Stateful switchover support enabled: NO for session 1
+  Message statistics:
+    InQ depth is 0
+    OutQ depth is 0
+    
+                         Sent       Rcvd
+    Opens:                  1          1
+    Notifications:          0          0
+    Updates:                2          3
+    Keepalives:             2          1
+    Route Refresh:          0          0
+    Total:                  5          5
+  Default minimum time between advertisement runs is 30 seconds
+
+ For address family: IPv4 Unicast
+  Session: 10.0.24.1
+  BGP table version 11, neighbor version 11/0
+  Output queue size : 0
+  Index 2, Advertise bit 0
+  2 update-group member
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               1          2 (Consumes 160 bytes)
+    Prefixes Total:                 1          2
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          1
+    Used as multipath:            n/a          0
+
+                                   Outbound    Inbound
+  Local Policy Denied Prefixes:    --------    -------
+    Bestpath from this peer:              1        n/a
+    Total:                                1          0
+  Number of NLRIs in the update sent: max 2, min 0
+  Last detected as dynamic slow peer: never
+  Dynamic slow peer recovered: never
+  Refresh Epoch: 1
+  Last Sent Refresh Start-of-rib: never
+  Last Sent Refresh End-of-rib: never
+  Last Received Refresh Start-of-rib: never
+  Last Received Refresh End-of-rib: never
+                                       Sent       Rcvd
+        Refresh activity:              ----       ----
+          Refresh Start-of-RIB          0          0
+          Refresh End-of-RIB            0          0
+
+  Address tracking is enabled, the RIB does have a route to 10.0.24.1
+  Connections established 2; dropped 1
+  Last reset 00:01:31, due to Peer closed the session
+  External BGP neighbor may be up to 1 hop away.
+  Transport(tcp) path-mtu-discovery is enabled
+  Graceful-Restart is disabled
+Connection state is ESTAB, I/O status: 1, unread input bytes: 0        
+Connection is ECN Disabled
+Mininum incoming TTL 254, Outgoing TTL 255
+Local host: 10.0.24.2, Local port: 26796
+Foreign host: 10.0.24.1, Foreign port: 179
+Connection tableid (VRF): 0
+
+Enqueued packets for retransmit: 0, input: 0  mis-ordered: 0 (0 bytes)
+
+Event Timers (current time is 0xBB9E4):
+Timer          Starts    Wakeups            Next
+Retrans             4          1             0x0
+TimeWait            0          0             0x0
+AckHold             2          1             0x0
+SendWnd             0          0             0x0
+KeepAlive           0          0             0x0
+GiveUp              0          0             0x0
+PmtuAger            1          0        0x14059C
+DeadWait            0          0             0x0
+Linger              0          0             0x0
+
+iss: 1150595055  snduna: 1150595228  sndnxt: 1150595228     sndwnd:  32653
+irs: 3988070173  rcvnxt: 3988070384  rcvwnd:      16174  delrcvwnd:    210
+
+SRTT: 89 ms, RTTO: 1858 ms, RTV: 1769 ms, KRTT: 0 ms
+minRTT: 56 ms, maxRTT: 456 ms, ACK hold: 200 ms
+Status Flags: none
+Option Flags: higher precendence, nagle, path mtu capable
+
+Datagrams (max data segment is 1436 bytes):
+Rcvd: 5 (out of order: 0), with data: 2, total data bytes: 210
+Sent: 7 (retransmit: 1 fastretransmit: 0),with data: 4, total data bytes: 172
+
+R2#
+R2#
+R2#show ip bgp neighbors 10.0.24.1
+BGP neighbor is 10.0.24.1,  remote AS 65000, external link
+  BGP version 4, remote router ID 2.2.2.2
+  BGP state = Established, up for 00:00:54
+  Last read 00:00:48, last write 00:00:54, hold time is 180, keepalive interval is 60 seconds
+  Neighbor sessions:
+    1 active, is not multisession capable (disabled)
+  Neighbor capabilities:
+    Route refresh: advertised and received(new)
+    Four-octets ASN Capability: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Enhanced Refresh Capability: advertised
+    Multisession Capability: 
+    Stateful switchover support enabled: NO for session 1
+  Message statistics:
+    InQ depth is 0
+    OutQ depth is 0
+    
+                         Sent       Rcvd
+    Opens:                  1          1
+    Notifications:          0          0
+    Updates:                2          3
+    Keepalives:             2          1
+    Route Refresh:          0          0
+    Total:                  5          5
+  Default minimum time between advertisement runs is 30 seconds
+
+ For address family: IPv4 Unicast
+  Session: 10.0.24.1
+  BGP table version 11, neighbor version 11/0
+  Output queue size : 0
+  Index 2, Advertise bit 0
+  2 update-group member
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               1          2 (Consumes 160 bytes)
+    Prefixes Total:                 1          2
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          1
+    Used as multipath:            n/a          0
+
+                                   Outbound    Inbound
+  Local Policy Denied Prefixes:    --------    -------
+    Bestpath from this peer:              1        n/a
+    Total:                                1          0
+  Number of NLRIs in the update sent: max 2, min 0
+  Last detected as dynamic slow peer: never
+  Dynamic slow peer recovered: never
+  Refresh Epoch: 1
+  Last Sent Refresh Start-of-rib: never
+  Last Sent Refresh End-of-rib: never
+  Last Received Refresh Start-of-rib: never
+  Last Received Refresh End-of-rib: never
+                                       Sent       Rcvd
+        Refresh activity:              ----       ----
+          Refresh Start-of-RIB          0          0
+          Refresh End-of-RIB            0          0
+
+  Address tracking is enabled, the RIB does have a route to 10.0.24.1
+  Connections established 2; dropped 1
+  Last reset 00:01:31, due to Peer closed the session
+  External BGP neighbor may be up to 1 hop away.
+  Transport(tcp) path-mtu-discovery is enabled
+  Graceful-Restart is disabled
+Connection state is ESTAB, I/O status: 1, unread input bytes: 0        
+Connection is ECN Disabled
+Mininum incoming TTL 254, Outgoing TTL 255
+Local host: 10.0.24.2, Local port: 26796
+Foreign host: 10.0.24.1, Foreign port: 179
+Connection tableid (VRF): 0
+
+Enqueued packets for retransmit: 0, input: 0  mis-ordered: 0 (0 bytes)
+
+Event Timers (current time is 0xBB9E4):
+Timer          Starts    Wakeups            Next
+Retrans             4          1             0x0
+TimeWait            0          0             0x0
+AckHold             2          1             0x0
+SendWnd             0          0             0x0
+KeepAlive           0          0             0x0
+GiveUp              0          0             0x0
+PmtuAger            1          0        0x14059C
+DeadWait            0          0             0x0
+Linger              0          0             0x0
+
+iss: 1150595055  snduna: 1150595228  sndnxt: 1150595228     sndwnd:  32653
+irs: 3988070173  rcvnxt: 3988070384  rcvwnd:      16174  delrcvwnd:    210
+
+SRTT: 89 ms, RTTO: 1858 ms, RTV: 1769 ms, KRTT: 0 ms
+minRTT: 56 ms, maxRTT: 456 ms, ACK hold: 200 ms
+Status Flags: none
+Option Flags: higher precendence, nagle, path mtu capable
+
+Datagrams (max data segment is 1436 bytes):
+Rcvd: 5 (out of order: 0), with data: 2, total data bytes: 210
+Sent: 7 (retransmit: 1 fastretransmit: 0),with data: 4, total data bytes: 172
+
+R2#
+
+=== mensagem 664259f6-68e8-44ed-9703-4a86e3516a9f ===
+RP/0/0/CPU0:XR2#RP/0/0/CPU0:Dec  4 04:23:56.634 : tcp[400]: %IP-TCP-3-BADAUTH : Invalid MD5 digest from 10.0.24.2:26796 to 10.0.24.1:179 
+
+RP/0
+
+=== mensagem 8aa8586d-e1d9-4d05-b7c4-a15e7cf777fa ===
+R2#show running-config | include neighbor 10.0.24.1 password
+ neighbor 10.0.24.1 password <REDACTED>
+R2#
+
+RP/0/0/CPU0:XR2#show running-config router bgp 65000 | include password
+Fri Dec  4 04:24:48.331 UTC
+  password encrypted <REDACTED>
+RP/0/0/CPU0:XR2#
+
+=== mensagem dba5beef-f67e-42ac-be85-4c85b6a4e7a4 ===
+RP/0/0/CPU0:XR2#show bgp neighbors 10.0.24.2
+Fri Dec  4 04:25:30.358 UTC
+
+BGP neighbor is 10.0.24.2
+ Remote AS 65102, local AS 65000, external link
+ Remote router ID 4.4.4.4
+  BGP state = Established, up for 00:00:59
+  NSR State: None
+  Last read 00:00:01, Last read before reset 00:02:49
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:54, attempted 122, written 122
+  Second last write 00:00:59, attempted 19, written 19
+  Last write before reset 00:01:50, attempted 19, written 19
+  Second last write before reset 00:02:50, attempted 19, written 19
+  Last write pulse rcvd  Dec  4 04:25:29.258 last full not set pulse count 45
+  Last write pulse rcvd before reset 00:02:49
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:01:31, second last 00:01:35
+  Last KA expiry before reset 00:01:50, second last 00:02:50
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:01:50, second last 00:02:50
+  Precedence: internet
+  Non-stop routing is enabled
+  Enforcing first AS is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+  Received 28 messages, 0 notifications, 0 in queue
+  Sent 31 messages, 2 notifications, 0 in queue
+  Minimum time between advertisement runs is 30 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 16
+  Update group: 0.1 Filter-group: 0.4  No Refresh request being processed
+    Extended Nexthop Encoding: advertised
+  Route refresh request: received 0, sent 2
+  Policy for incoming advertisements is LAB28-RPKI-IN
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 1. 
+    No policy: 0, Failed RT match: 0
+    By ORF policy: 0, By policy: 1
+  Prefix advertised 2, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 10
+  Threshold for warning message 75%, restart interval 0 min
+  An EoR was received during read-only mode
+  Last ack version 0, Last synced ack version 0
+  Outstanding version objects: current 1, max 1
+  Additional-paths operation: None
+  Advertise routes with local-label via Unicast SAFI
+
+  Connections established 3; dropped 2
+  Local host: 10.0.24.1, Local port: 45253, IF Handle: 0x00000040
+  Foreign host: 10.0.24.2, Foreign port: 179
+  Last reset 00:01:00, due to User clear requested (CEASE notification sent - administrative reset)
+  Time since last notification sent to neighbor: 00:01:00
+  Error Code: administrative reset
+  Notification data sent:
+    None
+  TTL security is configured
+RP/0/0/CPU0:XR2#

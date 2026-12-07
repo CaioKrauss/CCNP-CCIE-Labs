@@ -1,5 +1,12 @@
 # Documentation Changes
 
+## 2026-12-06 — LABs 27, 28 and 29
+
+- Recovered 28 original user CLI messages and five original LAB27 screenshots, preserving DSCP0, EF46, TC5 and same-packet EF/TC5 evidence.
+- Documented XRv QoS commit failures and unproven policy remarking; static RPKI ROV filtering; maximum-prefix CEASE, GTSM, MD5 failure/recovery.
+- Captured four complete current running-configs via existing EVE-NG consoles; separated current snapshots, historical evidence and reconstructed procedures.
+- Sanitized authentication secrets and encrypted password values. No routing changes, failure replay or persistence claim. LAB28 is RPKI, not a repeated PIC lab.
+
 ## 2026-12-01 — LAB 24 Inter-AS MPLS L3VPN
 
 - Recovered historical Option A/B/C CLI from Análise BGP LU; documented both Option B recursion fixes and adapted C transport recovery.
@@ -80,3 +87,4 @@ These edits are documentation only: **I did not rerun the EVE-NG devices or chan
 - Retained existing paths for link compatibility. Planned study areas are explicitly labeled as planned, with no invented operational results.
 
 This is an editorial and publication update. No new multicast, fault-injection or customer-B test was performed, and no router configuration was changed as part of the rewrite. The separate Notion revision notebook remains in Portuguese.
+

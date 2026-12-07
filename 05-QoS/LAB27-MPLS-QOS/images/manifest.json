@@ -1,0 +1,27 @@
+[
+  {
+    "original": "image(20261203-022346).png",
+    "published": "05-same-packet-ef46-tc5.png",
+    "sha256": "4e9cb83845f5fd6883cc371278532c5bab05ea588db8c575b3e0bf2b94b5b5e1"
+  },
+  {
+    "original": "image(20261203-022232).png",
+    "published": "04-mpls-tc5.png",
+    "sha256": "4ed7fdaff28b4e3c86187a50b895c839e4296cde4b9f7aa8e51ef4b4076ed989"
+  },
+  {
+    "original": "image(20261203-022100).png",
+    "published": "03-dscp-ef46.png",
+    "sha256": "71d54fea7bfcb4f142232de8124b4508ea348ba08ebf5ba9f0902ed89a485fcd"
+  },
+  {
+    "original": "image(20261203-021953).png",
+    "published": "02-ping-tos184.png",
+    "sha256": "8a0b087d83565a541eb0fe98157699fd43671d09cda0e838939fac0c140ac033"
+  },
+  {
+    "original": "image(20261203-021513).png",
+    "published": "01-dscp0.png",
+    "sha256": "e9f2077f43d280b5507cadaf4b77a8ea6070064051f094041fd317abbabdbf41"
+  }
+]

@@ -14,3 +14,8 @@
 [Original CLI](evidencias/LAB16-BGP-2026-11-17/CLI-OBSERVED.md) · [Shared XR configs](../03-Segment-Routing/configs/LABS12-16-2026-11-17/README.md)
 
 **Next topics:** XR1 OL-bit investigation, missing Originator-ID rejection evidence, measured PIC and RPKI. LAB 19 validates negotiated ADD-PATH in the current two-XR setup. Two paths in BGP do not by themselves establish two forwarding paths.
+
+## LAB 28 — RPKI ROV
+
+[Full LAB 28 record](LAB28-BGP-RPKI-ROV/): static origin validation, AS65101 Valid / AS65102 Invalid, XR2 rejection policy and preserved Established session. Historical XR1 BGP block, real CLI and current full configs are included. LAB28 is RPKI ROV; the proposed repeated PIC lab was removed.
+
