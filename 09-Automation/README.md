@@ -16,3 +16,7 @@ The script connects to selected EVE-NG Telnet consoles, disables paging, runs `s
 I still want to test YANG models, NETCONF/RESTCONF, Ansible and automated validation. Each future lab needs a real execution and captured result.
 
 [My lab template](../LAB-TEMPLATE.md).
+
+## LAB 30
+
+[Python multirouter collector and health checks](LAB30-MULTIROUTER-COLLECTOR/README.md). Historic successful 4/4 result; contemporaneous raw output and the final corrected collector source are not stored in this folder.
