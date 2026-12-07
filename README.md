@@ -4,6 +4,9 @@ I use this repository to document **what I configured, what I tested, what I obs
 
 ## Lab results
 
+**Latest reports (2026-12-07):** [LAB 30 — Collector](09-Automation/LAB30-MULTIROUTER-COLLECTOR/README.md) · [LAB 31 — IPv6 multicast](10-IPv6/LAB31-IPV6-MULTICAST/README.md) · [LAB 32 — 6VPE](10-IPv6/LAB32-6VPE/README.md) · [LAB 33 — 6PE](10-IPv6/LAB33-6PE/README.md). Complete contemporaneous running-configs for these sessions remain unavailable for publication; see each report's evidence boundary.
+
+
 | Lab | What I learned | Result I recorded |
 |---|---|---|
 | [01 — PIM-SM / ASM](01-Multicast/LAB01-PIM-SM-ASM.md) | How receivers build `(*,G)` toward an RP | IGMP, RPF and SPT state; no comparable receiver counters |
