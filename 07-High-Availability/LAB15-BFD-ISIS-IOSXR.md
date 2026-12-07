@@ -31,3 +31,10 @@ A single running-config is not a history of every test performed that night. I n
 **Evidence:** [Shared XR snapshot](../03-Segment-Routing/configs/LABS12-16-2026-11-17/README.md) · [Coverage and outstanding sources](../03-Segment-Routing/evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).
 
 **Snapshot status (2026-11-17 update):** the linked 05:23 UTC backup is historical, not a verified final/current restore point. Updated running-configs are requested; missing intermediate operational evidence remains pending.
+
+## Retrospective conversation cross-check (2026-12-07)
+
+A recovered **prior assistant summary** from 2026-11-17 describes BFD/IS-IS configuration being attempted on both XRs and the BFD client/process being associated with IS-IS, but **no BFD session reached UP**. It reported `Unknown/Retry: 2`, `UP: 0`, with XR2 BFD adjacency in `Init` in the historical test. Therefore **fast BFD failure detection and convergence were not validated**.
+
+**Evidence classification:** retrospective assistant summary, **not original user CLI** or a contemporaneous running-config. The absence of BFD directives in the separately captured snapshot remains accurately documented above. This experiment should not be scheduled again as a fresh BFD fundamentals lab on the same unsupported/non-working image without a material change in testing conditions.
+
