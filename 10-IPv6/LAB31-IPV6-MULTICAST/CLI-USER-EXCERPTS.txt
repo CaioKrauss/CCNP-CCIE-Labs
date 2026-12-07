@@ -1,0 +1,97 @@
+LAB31 — TRANSCRIÇÕES ORIGINAIS SELECIONADAS, FORNECIDAS PELO USUÁRIO
+Origem: conversa ChatGPT do projeto CCNP/CCIE, 07/12/2026. Não é coleta atual nem show run completo.
+A seguir: blocos selecionados literalmente das saídas compartilhadas.
+
+R2#show ipv6 pim interface FastEthernet0/0
+Interface          PIM   Nbr   Hello  DR
+                         Count Intvl  Prior
+FastEthernet0/0    on    1     30     1
+    Address: FE80::C802:BFF:FECA:0
+    DR     : this system
+
+R2#show ipv6 mld groups
+MLD Connected Group Membership
+Group Address                           Interface          Uptime    Expires
+FF1E::1234                              FastEthernet0/0    00:04:10  never
+
+R2#show ipv6 mroute FF1E::1234
+(*, FF1E::1234), 00:04:10/never, RP 2001:DB8:13::2, flags: SCLJ
+  Incoming interface: FastEthernet0/0
+  RPF nbr: FE80::5200:FF:FE0A:2
+  Outgoing interface list: Null
+
+[Depois: MLD no Loopback31]
+R2#show ipv6 mld groups
+FF1E::1234                              Loopback31         00:00:19  never
+
+R2#show ipv6 mroute FF1E::1234
+(*, FF1E::1234), 00:05:01/never, RP 2001:DB8:13::2, flags: SCLJ
+  Incoming interface: FastEthernet0/0
+  RPF nbr: FE80::5200:FF:FE0A:2
+  Immediate Outgoing interface list:
+    Loopback31, Forward, 00:00:19/never
+
+RP/0/0/CPU0:XR2#show pim ipv6 topology
+Mon Dec  7 04:32:02.720 UTC
+(*,ff1e::1234)
+SM Up: 00:05:21 JP: Join(00:00:51) Flags:
+RP: 2001:db8:13::2
+RPF: GigabitEthernet0/0/0/0,fe80::5200:ff:fe09:1
+  GigabitEthernet0/0/0/1      00:05:21  fwd Join(00:03:00)
+
+RP/0/0/CPU0:XR1#show pim ipv6 topology
+Mon Dec  7 04:32:54.457 UTC
+(*,ff1e::1234)
+SM Up: 00:02:24 JP: Join(never) Flags:
+RP: 2001:db8:13::2*
+RPF: Decaps6tunnel0,2001:db8:13::2
+  GigabitEthernet0/0/0/0      00:02:24  fwd Join(00:02:34)
+
+RP/0/0/CPU0:XR1#show pim ipv6 topology
+Mon Dec  7 04:34:29.670 UTC
+(*,ff1e::1234)
+SM Up: 00:04:00 JP: Join(never) Flags:
+RP: 2001:db8:13::2*
+RPF: Decaps6tunnel0,2001:db8:13::2
+  GigabitEthernet0/0/0/0      00:04:00  fwd Join(00:02:41)
+(2001:db8:13::1,ff1e::1234) SPT
+SM Up: 00:00:32 JP: Join(00:00:45) Flags: KAT(00:03:00) RA
+RPF: GigabitEthernet0/0/0/1,fe80::c801:cff:fe07:0*
+  GigabitEthernet0/0/0/0      00:00:29  fwd Join(00:03:00)
+
+R1#ping ipv6 FF1E::1234 source 2001:DB8:13::1 repeat 20
+Output Interface: FastEthernet0/0
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to FF1E::1234, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:13::1
+Request 0 timed out
+Reply to request 1 received from 2001:DB8:31::2, 76 ms
+Reply to request 2 received from 2001:DB8:31::2, 56 ms
+Reply to request 3 received from 2001:DB8:31::2, 28 ms
+Reply to request 4 received from 2001:DB8:31::2, 36 ms
+Reply to request 5 received from 2001:DB8:31::2, 32 ms
+Reply to request 6 received from 2001:DB8:31::2, 36 ms
+Reply to request 7 received from 2001:DB8:31::2, 24 ms
+Reply to request 8 received from 2001:DB8:31::2, 36 ms
+Reply to request 9 received from 2001:DB8:31::2, 24 ms
+Reply to request 10 received from 2001:DB8:31::2, 32 ms
+Reply to request 11 received from 2001:DB8:31::2, 32 ms
+Reply to request 12 received from 2001:DB8:31::2, 40 ms
+Reply to request 13 received from 2001:DB8:31::2, 32 ms
+Reply to request 14 received from 2001:DB8:31::2, 32 ms
+Reply to request 15 received from 2001:DB8:31::2, 24 ms
+Reply to request 16 received from 2001:DB8:31::2, 36 ms
+Success rate is 94 percent (16/17), round-trip min/avg/max = 24/36/76 ms
+16 multicast replies and 0 errors.
+
+R2#show ipv6 mroute FF1E::1234
+(*, FF1E::1234), 00:07:57/never, RP 2001:DB8:13::2, flags: SCLJ
+  Incoming interface: FastEthernet0/0
+  RPF nbr: FE80::5200:FF:FE0A:2
+  Immediate Outgoing interface list:
+    Loopback31, Forward, 00:03:16/never
+(2001:DB8:13::1, FF1E::1234), 00:00:57/00:02:32, flags: SJT
+  Incoming interface: FastEthernet0/0
+  RPF nbr: FE80::5200:FF:FE0A:2
+  Inherited Outgoing interface list:
+    Loopback31, Forward, 00:03:16/never
