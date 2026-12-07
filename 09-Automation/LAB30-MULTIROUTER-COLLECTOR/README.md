@@ -7,3 +7,7 @@ EVE-NG console host: `192.168.238.128`. Corrected ports: **R1 32769, XR1 32777, 
 **Evidence policy:** no raw final output, unverified adjusted script or contemporaneous complete show run is represented as uploaded. Earlier backup tooling: [Automation guide](../README.md). Historic configurations from other dates: [snapshot 2026-12-06](../snapshots/LAB27-29-2026-12-06/README.md), **not** claimed as LAB30 backups.
 
 **Review:** Connected ≠ complete collection; check prompt synchronization, output terminators, pagination and truncation before publishing collected logs.
+
+## Script anexado recuperado
+
+O usuário forneceu o arquivo Python [coletor_multirroteador_eve_v2.py — cópia histórica](coletor_multirroteador_eve_v2_historical.py), arquivado sem modificações de lógica. **Atenção:** este script contém R1 porta 32776 e R2 porta 32779, não as portas corrigidas 32769/32770, e não é o script final `coletor_lab30_ajustado.py`. Não afirmar que o código foi executado com sucesso como está.
