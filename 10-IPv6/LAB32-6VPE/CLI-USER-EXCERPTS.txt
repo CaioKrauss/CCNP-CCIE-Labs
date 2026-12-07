@@ -1,0 +1,94 @@
+LAB32 — SAÍDAS CLI FORNECIDAS PELO USUÁRIO, 07/12/2026
+Transcrição selecionada do chat. Não é coleta atual. Trechos omitidos são cabeçalhos de legenda e outros prefixos não essenciais.
+
+XR2#show bgp vpnv6 unicast summary
+Mon Dec  7 04:38:24.844 UTC
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65000     203     189        0    0    0 00:00:22          0
+
+XR2#show bgp vpnv6 unicast
+Mon Dec  7 04:38:24.914 UTC
+Route Distinguisher: 65000:322 (default for vrf LAB32-6VPE)
+*  2001:db8:320:2::/64
+                      2001:db8:2432::2
+                                               0         32768 ?
+*  2001:db8:2432::/64 ::                       0         32768 ?
+Processed 2 prefixes, 2 paths
+
+XR1#show bgp vpnv6 unicast summary
+Mon Dec  7 04:38:20.654 UTC
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+2.2.2.2           0 65000     189     203        0    0    0 00:00:19          0
+
+XR1#show bgp vpnv6 unicast
+Mon Dec  7 04:38:20.704 UTC
+Route Distinguisher: 65000:321 (default for vrf LAB32-6VPE)
+*  2001:db8:320:1::/64
+                      2001:db8:1320::1
+                                               0         32768 ?
+*  2001:db8:1320::/64 ::                       0         32768 ?
+Processed 2 prefixes, 2 paths
+
+[Após label mode per-vrf nos dois XRs]
+XR1#show bgp vpnv6 unicast
+Mon Dec  7 04:39:35.259 UTC
+Route Distinguisher: 65000:321 (default for vrf LAB32-6VPE)
+*> 2001:db8:320:1::/64
+                      2001:db8:1320::1
+                                               0         32768 ?
+*>i2001:db8:320:2::/64
+                      2.2.2.2                  0    100      0 ?
+*> 2001:db8:1320::/64 ::                       0         32768 ?
+*>i2001:db8:2432::/64 2.2.2.2                  0    100      0 ?
+Route Distinguisher: 65000:322
+*>i2001:db8:320:2::/64
+                      2.2.2.2                  0    100      0 ?
+*>i2001:db8:2432::/64 2.2.2.2                  0    100      0 ?
+Processed 6 prefixes, 6 paths
+
+XR1#show route vrf LAB32-6VPE ipv6
+Mon Dec  7 04:39:37.969 UTC
+S    2001:db8:320:1::/64
+      [1/0] via 2001:db8:1320::1
+B    2001:db8:320:2::/64
+      [200/0] via ::ffff:2.2.2.2 (nexthop in vrf default)
+C    2001:db8:1320::/64 is directly connected, GigabitEthernet0/0/0/1.320
+B    2001:db8:2432::/64
+      [200/0] via ::ffff:2.2.2.2 (nexthop in vrf default)
+
+XR2#show route vrf LAB32-6VPE ipv6
+Mon Dec  7 04:40:00.667 UTC
+B    2001:db8:320:1::/64
+      [200/0] via ::ffff:1.1.1.1 (nexthop in vrf default)
+S    2001:db8:320:2::/64
+      [1/0] via 2001:db8:2432::2
+B    2001:db8:1320::/64
+      [200/0] via ::ffff:1.1.1.1 (nexthop in vrf default)
+C    2001:db8:2432::/64 is directly connected, GigabitEthernet0/0/0/1.320
+
+R1#ping ipv6 2001:DB8:320:2::2 source 2001:DB8:320:1::1
+Sending 5, 100-byte ICMP Echos to 2001:DB8:320:2::2, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:320:1::1
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 40/74/168 ms
+
+R2#ping ipv6 2001:DB8:320:1::1 source 2001:DB8:320:2::2
+Sending 5, 100-byte ICMP Echos to 2001:DB8:320:1::1, timeout is 2 seconds:
+Packet sent with a source address of 2001:DB8:320:2::2
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 44/48/56 ms
+
+XR1#show bgp vpnv6 unicast rd 65000:322 2001:DB8:320:2::/64 detail
+Mon Dec  7 04:41:23.812 UTC
+BGP routing table entry for 2001:db8:320:2::/64, Route Distinguisher: 65000:322
+Paths: (1 available, best #1)
+  Local
+    2.2.2.2 (metric 10) from 2.2.2.2 (2.2.2.2)
+      Received Label 24012
+      Origin incomplete, metric 0, localpref 100, valid, internal, best, group-best, import-candidate, not-in-vrf
+      Extended community: RT:65000:320
+
+XR1#show mpls forwarding
+Mon Dec  7 04:41:25.462 UTC
+16002  Pop         SR Pfx (idx 2)     Gi0/0/0/0    10.0.12.2       6760
+24017  Aggregate   LAB32-6VPE: Per-VRF Aggr[V]   LAB32-6VPE 101920
