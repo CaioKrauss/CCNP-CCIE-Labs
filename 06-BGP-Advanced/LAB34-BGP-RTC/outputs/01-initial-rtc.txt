@@ -1,0 +1,103 @@
+RP/0/0/CPU0:XR2#show bgp ipv4 rt-filter summary
+Tue Dec  8 06:26:54.201 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 0
+BGP main routing table version 1
+BGP NSR Initial initsync version 0 (Not Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker               1          1          1          1           1           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65000      33      24        0    0    0 00:00:17          0
+
+RP/0/0/CPU0:XR2#show bgp ipv4 rt-filter
+Tue Dec  8 06:26:54.271 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 0
+BGP main routing table version 1
+BGP NSR Initial initsync version 0 (Not Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+*  65000:2:65000:100/96
+                      0.0.0.0                            32768 i
+*  65000:2:65000:124/96
+                      0.0.0.0                            32768 i
+*  65000:2:65000:320/96
+                      0.0.0.0                            32768 i
+
+Processed 3 prefixes, 3 paths
+RP/0/0/CPU0:XR2#show bgp ipv4 rt-filter neighbors 1.1.1.1 advertised-routes
+Tue Dec  8 06:26:54.331 UTC
+RP/0/0/CPU0:XR2#show bgp ipv4 rt-filter neighbors 1.1.1.1 routes
+Tue Dec  8 06:26:54.851 UTC
+RP/0/0/CPU0:XR2#
+
+/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show bgp ipv4 rt-filter summary
+Tue Dec  8 06:26:43.392 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 0
+BGP main routing table version 1
+BGP NSR Initial initsync version 0 (Not Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker               1          1          1          1           1           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+2.2.2.2           0 65000      24      33        0    0    0 00:00:07          0
+
+RP/0/0/CPU0:XR1#show bgp ipv4 rt-filter
+Tue Dec  8 06:26:43.472 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 0
+BGP main routing table version 1
+BGP NSR Initial initsync version 0 (Not Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+*  65000:2:65000:100/96
+                      0.0.0.0                            32768 i
+*  65000:2:65000:124/96
+                      0.0.0.0                            32768 i
+*  65000:2:65000:320/96
+                      0.0.0.0                            32768 i
+
+Processed 3 prefixes, 3 paths
+RP/0/0/CPU0:XR1#show bgp ipv4 rt-filter neighbors 2.2.2.2 advertised-routes
+Tue Dec  8 06:26:43.532 UTC
+RP/0/0/CPU0:XR1#show bgp ipv4 rt-filter neighbors 2.2.2.2 routes
+Tue Dec  8 06:26:46.762 UTC
+RP/0/0/CPU0:XR1#

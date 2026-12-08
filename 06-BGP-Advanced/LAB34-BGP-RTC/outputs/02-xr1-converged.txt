@@ -1,0 +1,245 @@
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show bgp ipv4 rt-filter 65000:2:65000:320/96 detail
+Tue Dec  8 06:27:42.918 UTC
+BGP routing table entry for 65000:2:65000:320/96
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                  4           4
+    Flags: 0x00000001+0x00020000; 
+Last Modified: Dec  8 06:27:41.192 for 00:00:01
+Paths: (2 available, best #1)
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  Path #1: Received by speaker 0
+  Flags: 0x400000000104000b, import: 0x20
+  Advertised to peers (in unique update groups):
+    2.2.2.2         
+  Local
+    0.0.0.0 from 0.0.0.0 (1.1.1.1)
+      Received Label 4 
+      Origin IGP, localpref 100, weight 32768, valid, redistributed, best, group-best
+      Received Path ID 0, Local Path ID 0, version 4
+  Path #2: Received by speaker 0
+  Flags: 0x4000000000020005, import: 0x20
+  Not advertised to any peer
+  Local
+    2.2.2.2 (metric 10) from 2.2.2.2 (2.2.2.2)
+      Origin IGP, localpref 100, valid, internal
+      Received Path ID 0, Local Path ID 0, version 0
+RP/0/0/CPU0:XR1#show bgp neighbors 2.2.2.2
+Tue Dec  8 06:27:43.598 UTC
+
+BGP neighbor is 2.2.2.2
+ Remote AS 65000, local AS 65000, internal link
+ Remote router ID 2.2.2.2
+ Cluster ID 1.1.1.1
+  BGP state = Established, up for 00:01:07
+  NSR State: None
+  Last read 00:00:00, Last read before reset 00:01:34
+  Hold time is 180, keepalive interval is 60 seconds
+  Configured hold time: 180, keepalive: 60, min acceptable hold time: 3
+  Last write 00:00:00, attempted 128, written 128
+  Second last write 00:00:00, attempted 200, written 200
+  Last write before reset 00:02:22, attempted 19, written 19
+  Second last write before reset 00:03:22, attempted 69, written 69
+  Last write pulse rcvd  Dec  8 06:27:43.488 last full not set pulse count 43
+  Last write pulse rcvd before reset 00:01:34
+  Socket not armed for io, armed for read, armed for write
+  Last write thread event before reset 00:01:34, second last 00:02:16
+  Last KA expiry before reset 00:02:22, second last 00:04:32
+  Last KA error before reset 00:00:00, KA not sent 00:00:00
+  Last KA start before reset 00:02:22, second last 00:03:22
+  Precedence: internet
+  Non-stop routing is enabled
+  Multi-protocol capability received
+  Neighbor capabilities:
+    Route refresh: advertised (old + new) and received (old + new)
+    4-byte AS: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Address family IPv4 Labeled-unicast: advertised and received
+    Address family VPNv4 Unicast: advertised and received
+    Address family IPv6 Labeled-unicast: advertised and received
+    Address family VPNv6 Unicast: advertised and received
+    Address family RT Constraint: advertised and received
+    Address family L2VPN EVPN: advertised and received
+    Address family IPv4 Flowspec: advertised and received
+  Received 33 messages, 0 notifications, 0 in queue
+  Sent 46 messages, 0 notifications, 0 in queue
+  Minimum time between advertisement runs is 0 secs
+  Inbound message logging enabled, 3 messages buffered
+  Outbound message logging enabled, 3 messages buffered
+
+ For Address Family: IPv4 Unicast
+  BGP neighbor version 11
+  Update group: 0.3 Filter-group: 0.5  No Refresh request being processed
+  Route-Reflector Client
+  NEXT_HOP is always this router
+  AF-dependent capabilities:
+    Additional-paths Send: advertised
+    Additional-paths Receive: received
+    Extended Nexthop Encoding: advertised and received
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is IBGP-XR2-BASE
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 2, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 11, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: Send
+  Send Multicast Attributes
+  Advertise routes with local-label via Unicast SAFI
+
+ For Address Family: IPv4 Labeled-unicast
+  BGP neighbor version 11
+  Update group: 0.4 Filter-group: 0.4  No Refresh request being processed
+  AF-dependent capabilities:
+    Additional-paths Send: advertised
+    Additional-paths Receive: received
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 1, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 131072
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 11, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: Send
+  Send Multicast Attributes
+
+ For Address Family: VPNv4 Unicast
+  BGP neighbor version 19
+  Update group: 0.2 Filter-group: 0.1  No Refresh request being processed
+  NEXT_HOP is always this router
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is SRTE-COLOR-VPN
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 6, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 2097152
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 19, Last synced ack version 0
+  Outstanding version objects: current 1, max 1
+  Additional-paths operation: None
+  Send Multicast Attributes
+
+ For Address Family: IPv6 Labeled-unicast
+  BGP neighbor version 11
+  Update group: 0.2 Filter-group: 0.2  No Refresh request being processed
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  1 accepted prefixes, 1 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 1, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 131072
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 11, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Send Multicast Attributes
+
+ For Address Family: VPNv6 Unicast
+  BGP neighbor version 25
+  Update group: 0.2 Filter-group: 0.1  No Refresh request being processed
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  2 accepted prefixes, 2 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 4, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 21, Last synced ack version 0
+  Outstanding version objects: current 1, max 1
+  Additional-paths operation: None
+  Send Multicast Attributes
+
+ For Address Family: RT Constraint
+  BGP neighbor version 4
+  Update group: 0.1 Filter-group: 0.1  No Refresh request being processed  RT constraint nbr enabled for VPN updates:
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  3 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 3, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 4, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Send Multicast Attributes
+
+ For Address Family: L2VPN EVPN
+  BGP neighbor version 1
+  Update group: 0.2 Filter-group: 0.1  No Refresh request being processed
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 0, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 2097152
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 1, Last synced ack version 0
+  Outstanding version objects: current 0, max 0
+  Additional-paths operation: None
+  Send Multicast Attributes
+
+ For Address Family: IPv4 Flowspec
+  BGP neighbor version 3
+  Update group: 0.2 Filter-group: 0.2  No Refresh request being processed
+  Community attribute sent to this neighbor
+  GSHUT Community attribute sent to this neighbor
+  Extended community attribute sent to this neighbor
+  Route refresh request: received 0, sent 0
+  Policy for incoming advertisements is PASS-ALL
+  Policy for outgoing advertisements is PASS-ALL
+  0 accepted prefixes, 0 are bestpaths
+  Exact no. of prefixes denied : 0.
+  Cumulative no. of prefixes denied: 0. 
+  Prefix advertised 1, suppressed 0, withdrawn 0
+  Maximum prefixes allowed 1048576
+  Threshold for warning message 75%, restart interval 0 min
+  AIGP is enabled
+  An EoR was received during read-only mode
+  Last ack version 3, Last synced ack version 0
+  Outstanding version objects: current 0, max 1
+  Additional-paths operation: None
+  Send Multicast Attributes
+
+  Connections established 2; dropped 1
+  Local host: 1.1.1.1, Local port: 179, IF Handle: 0x00000000
+  Foreign host: 2.2.2.2, Foreign port: 61039
+  Last reset 00:01:26, due to Address family activated
+RP/0/0/CPU0:XR1#
