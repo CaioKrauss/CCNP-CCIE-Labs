@@ -66,3 +66,7 @@ All repository documentation is in English. Router commands and captured outputs
 ## LAB 34 â€” BGP RTC
 
 [LAB34 evidence and configurations](06-BGP-Advanced/LAB34-BGP-RTC/): negotiated RTC, three RT interests exchanged per PE and bidirectional IPv6 5/5. Selective suppression was not tested. Later running-config snapshots are explicitly separated from historical evidence.
+
+## LAB 35 — VRF selective import/export
+
+[LAB35 evidence, incremental configuration and results](02-MPLS-TE/LAB35-VRF-IMPORT-EXPORT/README.md): XR2 selectively adds RT65000:350 to one VPNv6 prefix; XR1 imports only that prefix into test VRF. Original CLI evidence preserved; baseline CE ping 5/5 before final configuration, no post-final ping collected. Full final show runs outstanding.
