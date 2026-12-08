@@ -1,0 +1,56 @@
+{
+  "collection_timezone": "America/Sao_Paulo",
+  "read_only": true,
+  "terminal_length": 0,
+  "historical_end_state": false,
+  "devices": [
+    {
+      "device": "R1",
+      "started_at": "2026-12-08T04:13:58.703030-03:00",
+      "complete": true,
+      "lines": 173,
+      "bytes": 3051,
+      "consecutive_captures_equal": true,
+      "finished_at": "2026-12-08T04:14:01.807902-03:00",
+      "redacted_lines": 0,
+      "sanitized_sha256": "213774efb5eef0680d006bd7192c05c3e14e7303664ccbad65b66004dec85880",
+      "sanitized_bytes": 3051
+    },
+    {
+      "device": "XR1",
+      "started_at": "2026-12-08T04:14:01.808732-03:00",
+      "complete": true,
+      "lines": 472,
+      "bytes": 8748,
+      "consecutive_captures_equal": true,
+      "finished_at": "2026-12-08T04:14:03.472118-03:00",
+      "redacted_lines": 0,
+      "sanitized_sha256": "413a10c3fb26c172e2502018c3653641ac90d813d0081b89a5b0f4bf0b046b1b",
+      "sanitized_bytes": 8748
+    },
+    {
+      "device": "XR2",
+      "started_at": "2026-12-08T04:14:03.472565-03:00",
+      "complete": true,
+      "lines": 304,
+      "bytes": 5403,
+      "consecutive_captures_equal": true,
+      "finished_at": "2026-12-08T04:14:04.899193-03:00",
+      "redacted_lines": 1,
+      "sanitized_sha256": "f905fce09db0d40799a7508864e1a7e00861fd8cfdd0546baa2146b84124e40f",
+      "sanitized_bytes": 5396
+    },
+    {
+      "device": "R2",
+      "started_at": "2026-12-08T04:14:04.899912-03:00",
+      "complete": true,
+      "lines": 149,
+      "bytes": 2424,
+      "consecutive_captures_equal": true,
+      "finished_at": "2026-12-08T04:14:08.327765-03:00",
+      "redacted_lines": 1,
+      "sanitized_sha256": "4abf531873191e611bfa512d6afa1d6c79b76df334b0652750248dfe55774c26",
+      "sanitized_bytes": 2424
+    }
+  ]
+}

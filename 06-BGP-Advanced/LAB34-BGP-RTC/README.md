@@ -120,3 +120,9 @@ On each PE, remove `address-family ipv4 rt-filter` under the corresponding neigh
 ## Sources
 
 Primary: user messages and attachment in Análise BGP LU, chat ID `6b0cfba6-73f0-83e8-8e61-fbdb3779000b`. The source chat also references chapter 12, Route Target Constraint, of `CCIP_CCIE.epub`; that book reference is inherited context, not a newly verified excerpt. Protocol reference: [RFC 4684](https://www.rfc-editor.org/rfc/rfc4684).
+
+## Current shared-environment snapshot — 2026-12-08
+
+[Complete sanitized running-configs for R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) were collected live via EVE-NG Telnet on **2026-12-08, 04:13:58–04:14:08 America/Sao_Paulo (07:13:58–07:14:08 UTC)**. This is one shared snapshot referenced by LABs 34, 35 and 36, not the exact historical end state of any individual lab. Earlier snapshots and original CLI evidence are preserved.
+
+Each device was collected with `terminal length 0`; hostname, configuration header, final `end`, expected EXEC prompt and two identical consecutive captures were checked. Secrets were sanitized before publication. No configuration, commit, save or reload was performed on the routers. This records running state only; startup persistence and operational tests were not revalidated.

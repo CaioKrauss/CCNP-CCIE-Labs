@@ -52,4 +52,10 @@ No routers were added. The existing 6VPE LAB32, selective import LAB35 and BGP R
 
 ## Conclusion
 
-**LAB36 operational objectives met and rollback confirmed by R2 route/LSDB and post-rollback 10/10 ping.** Device-running persistence and complete final router backups remain separate evidence gaps.
+**LAB36 operational objectives met and rollback confirmed by R2 route/LSDB and post-rollback 10/10 ping.** Startup persistence and exact historical end-state backups remain unverified. A later full running snapshot is now available below.
+
+## Current shared-environment snapshot — 2026-12-08
+
+[Complete sanitized running-configs for R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) were collected live via EVE-NG Telnet on **2026-12-08, 04:13:58–04:14:08 America/Sao_Paulo (07:13:58–07:14:08 UTC)**. This is one shared snapshot referenced by LABs 34, 35 and 36, not the exact historical end state of any individual lab. Earlier snapshots and original CLI evidence are preserved.
+
+Each device was collected with `terminal length 0`; hostname, configuration header, final `end`, expected EXEC prompt and two identical consecutive captures were checked. Secrets were sanitized before publication. No configuration, commit, save or reload was performed on the routers. This records running state only; startup persistence and operational tests were not revalidated.

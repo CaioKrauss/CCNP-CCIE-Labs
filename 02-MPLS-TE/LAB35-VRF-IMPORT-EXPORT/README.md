@@ -45,4 +45,10 @@ The existing CE–PE VLAN 320 connectivity and routing were not modified by this
 
 **Completed:** prefix-selective additive export at XR2; VPNv6 propagation of modified RT communities to XR1; RT-specific import and IPv6 RIB installation into XR1 test VRF. **Preservation of existing data plane:** R2→R1 passed before final selectivity changes; a new bidirectional CE ping **after the final import test** was not provided. No forwarding test from inside the test VRF was run; it has no CE interface.
 
-This lab does not claim packet-level validation of new test VRF forwarding, selective RTC suppression, new per-lab full router backups, or a fresh live console collection. The standalone lab can be considered **complete for its import/export policy objective**. Backup/persistence coverage is separate.
+This lab does not claim packet-level validation of new test VRF forwarding, selective RTC suppression, new per-lab full router backups, or a fresh live console collection as part of the original lab evidence. The separately dated collection below now supplies current full running-configs. The standalone lab can be considered **complete for its import/export policy objective**. Backup/persistence coverage is separate.
+
+## Current shared-environment snapshot — 2026-12-08
+
+[Complete sanitized running-configs for R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) were collected live via EVE-NG Telnet on **2026-12-08, 04:13:58–04:14:08 America/Sao_Paulo (07:13:58–07:14:08 UTC)**. This is one shared snapshot referenced by LABs 34, 35 and 36, not the exact historical end state of any individual lab. Earlier snapshots and original CLI evidence are preserved.
+
+Each device was collected with `terminal length 0`; hostname, configuration header, final `end`, expected EXEC prompt and two identical consecutive captures were checked. Secrets were sanitized before publication. No configuration, commit, save or reload was performed on the routers. This records running state only; startup persistence and operational tests were not revalidated.
