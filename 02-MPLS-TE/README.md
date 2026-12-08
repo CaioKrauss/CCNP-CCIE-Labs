@@ -30,3 +30,7 @@ My original MPLS screenshot illustrates the **L3VPN** path; it does not show all
 ## LAB 35 — VRF import/export policies
 
 [LAB35 — selective VPNv6 RT export/import](LAB35-VRF-IMPORT-EXPORT/README.md): RT65000:350 additive on one XR2 prefix, selective import into XR1 test VRF; original CLI and configuration provenance linked. Complete final running-configs not collected.
+
+## LAB 36 — OSPF PE–CE Domain-ID and DN Bit
+
+[LAB36 — OSPF VPNv4 Domain-ID test](LAB36-OSPF-PE-CE-DN-BIT-DOMAIN-ID/README.md): CE–PE adjacencies FULL, VPNv4 OSPF attributes, Type-3→Type-5→Type-3 on XR2 Domain-ID mismatch/restore, DN bit and External Route Tag observed, successful CE traffic and rollback. Original CLI excerpts archived; final full configs outstanding.
