@@ -111,7 +111,7 @@ ping ipv6 2001:DB8:320:1::1 source 2001:DB8:320:2::2
 
 An unmatched-RT negative test, before/after VPN advertisement comparison and packet-level RTC capture remain unexecuted in the recovered evidence. A future controlled test could vary one import interest while preserving the service RT and compare advertisements. No such changes or failure tests were performed during documentation collection.
 
-Complete historical LAB34 running-configs were not pasted in its recovered messages. Three later complete sanitized configs were collected; R1 collection remained incomplete because privileged EXEC was unavailable on retry. An older R1 backup is not substituted as the LAB34 state.
+Complete historical LAB34 running-configs were not pasted in its recovered messages. Four later complete sanitized configs were collected. The R1 follow-up succeeded at privileged EXEC after the initial incomplete reads. These are later shared-lab snapshots, not exact historical LAB34 end-state backups.
 
 ## Suggested rollback (not executed)
 
