@@ -70,3 +70,7 @@ All repository documentation is in English. Router commands and captured outputs
 ## LAB 35 — VRF selective import/export
 
 [LAB35 evidence, incremental configuration and results](02-MPLS-TE/LAB35-VRF-IMPORT-EXPORT/README.md): XR2 selectively adds RT65000:350 to one VPNv6 prefix; XR1 imports only that prefix into test VRF. Original CLI evidence preserved; baseline CE ping 5/5 before final configuration, no post-final ping collected. Full final show runs outstanding.
+
+## LAB 36 — OSPF PE–CE, Domain-ID and DN bit
+
+[LAB36 evidence and configuration history](02-MPLS-TE/LAB36-OSPF-PE-CE-DN-BIT-DOMAIN-ID/README.md): both PE–CE adjacencies FULL; VPNv4 OSPF-domain extended communities and label 24019; Type-3/DN and O IA with matching domain; temporary XR2 mismatch induced Type-5/DN, O E2 and tag 3489725928; original Domain-ID restored with Type-3/O IA and 10/10 CE ping. Original CLI excerpts included; full final show runs unavailable.
