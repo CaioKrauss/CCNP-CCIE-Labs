@@ -26,3 +26,7 @@ My original MPLS screenshot illustrates the **L3VPN** path; it does not show all
 ![My initial MPLS canvas](topology/mpls-eve-ng.png)
 
 **Evidence:** Each lab has links to its own running/startup configs and captured CLI. I keep them separate from my conclusions. SR-MPLS is documented in [LAB 11](../03-Segment-Routing/LAB11-SR-MPLS-ISIS-IOSXR.md).
+
+## LAB 35 — VRF import/export policies
+
+[LAB35 — selective VPNv6 RT export/import](LAB35-VRF-IMPORT-EXPORT/README.md): RT65000:350 additive on one XR2 prefix, selective import into XR1 test VRF; original CLI and configuration provenance linked. Complete final running-configs not collected.
