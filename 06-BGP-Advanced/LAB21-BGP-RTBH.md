@@ -1,4 +1,4 @@
-# LAB 21 — BGP RTBH
+# LAB 22 — BGP RTBH
 
 ## What I could verify
 
@@ -61,9 +61,9 @@ R1's complete running-config contains neither the /32 network statement nor its 
 
 ## Temporary configuration and remaining work
 
-- R1 is back in AS65101; the previous LAB20 AS65000 and static workaround for 2.2.2.2 are absent from this running-config.
-- XR1 OL bit is now 0 in the live IS-IS database, unlike LAB20. The cause of the previous OL=1 was not investigated here.
-- LAB21 prefix-list and route-map branches remain on R1; LAB21 policies remain active on XR2. Prior lab features also remain.
+- R1 is back in AS65101; the previous LAB 21 AS65000 and static workaround for 2.2.2.2 are absent from this running-config.
+- XR1 OL bit is now 0 in the live IS-IS database, unlike LAB 21. The cause of the previous OL=1 was not investigated here.
+- LAB 22 prefix-list and route-map branches remain on R1; LAB 22 policies remain active on XR2. Prior lab features also remain.
 - Direct original R1/XR1 active-trigger CLI and XR2 active RIB CLI remain missing. Recover original logs, or perform a separately identified controlled replay if full direct evidence is required.
 - No reload or data-plane traffic test was performed.
 

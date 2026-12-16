@@ -1,8 +1,8 @@
-# LAB 22 — BGP FlowSpec
+# LAB 23 — BGP FlowSpec
 
 ## What I could verify
 
-After blackholing a whole /32 in LAB 21, I wanted to narrow the match to UDP port 53. XR2 received the FlowSpec rule, but the tested XRv 6.3.1 image rejected local installation. I verified the control plane and couldn’t demonstrate a packet drop.
+After blackholing a whole /32 in LAB 22, I wanted to narrow the match to UDP port 53. XR2 received the FlowSpec rule, but the tested XRv 6.3.1 image rejected local installation. I verified the control plane and couldn’t demonstrate a packet drop.
 
 I validated an IPv4 FlowSpec rule originated by XR1 and received by XR2 in AS65000: destination **198.51.100.77/32**, protocol **UDP (17)**, destination port **53**, action **Traffic-rate: 0 bps**.
 

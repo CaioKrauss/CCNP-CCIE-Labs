@@ -1,6 +1,6 @@
-# LAB 10 — CLI observations supplied by the lab owner
+# LAB 11 — CLI observations supplied by the lab owner
 
-**Provenance:** selected verbatim excerpts from R1/R3 console outputs posted by the lab owner during the interactive LAB 10 session on 2026-11-16. They were **not present in the final collector ZIP**. Omitted lines are not implied to have been recaptured. Keep observed operational state separate from the final configuration snapshots.
+**Provenance:** selected verbatim excerpts from R1/R3 console outputs posted by the lab owner during the interactive LAB 11 session on 2026-11-16. They were **not present in the final collector ZIP**. Omitted lines are not implied to have been recaptured. Keep observed operational state separate from the final configuration snapshots.
 
 ## Stage 1 — CSPF dynamic picks the lower metric (R1 via R2)
 

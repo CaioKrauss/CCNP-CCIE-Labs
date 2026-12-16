@@ -1,4 +1,4 @@
-# LAB 17 — Original XR1 CLI
+# LAB 18 — Original XR1 CLI
 
 Source: [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14), user message `7c1e3746-c438-44d9-8c94-63986b775a66`.
 

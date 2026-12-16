@@ -1,4 +1,4 @@
-# LAB 20 — Evidence inventory
+# LAB 21 — Evidence inventory
 
 - *-live-cli.txt: direct EVE-NG captures, 2026-11-25 22:52–22:53 America/Sao_Paulo. XR command timestamps are UTC on November 26.
 - *-persistence.txt: post-review save checks for XR1/XR2/R2. XR candidates were empty; no new commit ID. R2 write memory [OK].

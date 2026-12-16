@@ -1,4 +1,4 @@
-# LAB 16 — Advanced BGP Policy and Best Path
+# LAB 17 — Advanced BGP Policy and Best Path
 
 I followed `198.51.100.0/24` from R1 through XR1 to XR2. The interesting part was the point where I could already see the community, but LOCAL_PREF was still 100. That gave me a way to check what the policy on XR1 actually changed.
 
@@ -11,7 +11,7 @@ R1 AS 65101 ----- XR1 AS 65000 ===== iBGP ===== XR2 AS 65000 ----- R2 AS 65102
   10.0.13.1    10.0.13.2 / 1.1.1.1          2.2.2.2 / 10.0.24.1    10.0.24.2
 ```
 
-The tested prefix is **198.51.100.0/24**. The XRs run IOS XR 6.3.1. Their iBGP sessions use Loopback0 and next-hop-self; R1/R2 running-configs were subsequently collected in the LAB 17 state.
+The tested prefix is **198.51.100.0/24**. The XRs run IOS XR 6.3.1. Their iBGP sessions use Loopback0 and next-hop-self; R1/R2 running-configs were subsequently collected in the LAB 18 state.
 
 ## What I configured
 

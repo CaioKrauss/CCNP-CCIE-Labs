@@ -1,4 +1,4 @@
-# LAB 20 — Real configurations: TEMPORARY snapshot
+# LAB 21 — Real configurations: TEMPORARY snapshot
 
 Collected 2026-11-25 22:52–22:53 America/Sao_Paulo. These files are actual CLI captures, not suggested templates. **Do not promote this directory to a definitive baseline.**
 

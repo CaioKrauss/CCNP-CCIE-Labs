@@ -1,4 +1,4 @@
-# LAB 28 — BGP RPKI Route Origin Validation
+# LAB 29 — BGP RPKI Route Origin Validation
 
 I used two origins for the same prefix. XR1 marked the path from AS65101 **Valid** and XR2 marked the one from AS65102 **Invalid**. I then applied `LAB28-RPKI-IN` on XR2 and checked what stayed in the table. The invalid path disappeared, the route through XR1 remained and the eBGP session stayed up.
 

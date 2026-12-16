@@ -1,4 +1,4 @@
-# LAB 36 — OSPF PE–CE, Domain-ID, DN Bit over MPLS L3VPN
+# LAB 37 — OSPF PE–CE, Domain-ID, DN Bit over MPLS L3VPN
 
 I changed the OSPF Domain-ID on XR2 and watched the same prefix on R2 go from **O IA to O E2**. When I restored the original value, it came back as **O IA**. I followed the route through VPNv4 and the OSPF database to see what changed in the LSAs.
 
@@ -49,7 +49,7 @@ I reused the four routers and kept LAB36-OSPF separate from the 6VPE and selecti
 
 - [My original CLI excerpts](outputs/CLI-USER-EXCERPTS.md) — original command text, date/time, and selected supporting output lines (omitted lines explicitly indicated), covering both failures and successes.
 - [Incremental configuration and fixes](configs/INCREMENTAL-CONFIG.md) — proposed commands and changes that were verified through operational state, clearly separated from full collected running-configs.
-- I kept the [LAB34 backups](../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) separate because they predate this experiment.
+- I kept the [LAB 35 backups](../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) separate because they predate this experiment.
 - I didn’t capture every router’s full LSDB in both states, take a packet capture or deliberately create a loop.
 
 ## What I checked after restoring the Domain-ID
@@ -58,6 +58,6 @@ I checked the rollback on R2. The route was back to O IA, the database showed a 
 
 ## What I backed up on 8 December 2026
 
-I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 34–36. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
+I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 35–37. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
 
 With `terminal length 0`, two reads matched on each router. I checked the hostname, header, final `end` and EXEC prompt and masked credentials before publication. The collection was read-only. I didn’t check startup persistence or repeat the tests.

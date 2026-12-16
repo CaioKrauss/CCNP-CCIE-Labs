@@ -1,4 +1,4 @@
-# LAB 24 — Inter-AS MPLS L3VPN: Options A, B and adapted C
+# LAB 25 — Inter-AS MPLS L3VPN: Options A, B and adapted C
 
 I kept R1, XR1, XR2 and R2 in place and changed what crossed the AS boundary. With Option A I handed off traffic between VRFs. With Option B I exchanged VPNv4 routes at the border. For my last test I moved VPNv4 peering to the edge PEs.
 
@@ -13,7 +13,7 @@ Documented on 2026-12-01 (America/Sao_Paulo). Router timestamps below are the or
 - [Historical test excerpts](HISTORICAL-EVIDENCE.md), transcribed from my saved CLI, rather than an assistant's success summary.
 - [Detailed documentation](DOCUMENTACAO-PT.md).
 
-The snapshots retain settings from earlier labs. They represent the **combined final state**, not clean per-phase templates. No routing configuration, write memory, commit, failure injection or new ping test was executed during this collection. Terminal length/width were adjusted for capture. Configuration present in a snapshot is confirmed active configuration; it does not prove that every line was introduced in LAB 24. Historical configuration suggestions are only promoted to confirmed state when matching CLI or the collected configuration supports them.
+The snapshots retain settings from earlier labs. They represent the **combined final state**, not clean per-phase templates. No routing configuration, write memory, commit, failure injection or new ping test was executed during this collection. Terminal length/width were adjusted for capture. Configuration present in a snapshot is confirmed active configuration; it does not prove that every line was introduced in LAB 25. Historical configuration suggestions are only promoted to confirmed state when matching CLI or the collected configuration supports them.
 
 ## Topology and addressing
 
@@ -129,7 +129,7 @@ R1 label23 for .1 in INTER-AS-LAB showed 1000 bytes. XR1 at 02:24:32 showed labe
 
 The earlier XR1–R1 labeled-unicast AF showed `(NoNeg)`. After the IOS `send-label` configuration, the AF negotiated, but XR1 still received no loopback route through that labeled AF. Adding `network 3.3.3.3 mask 255.255.255.255` put the loopback in R1's BGP table, yet its labels were `nolabel/nolabel`; XR1 learned it via IPv4 unicast while its LU neighbor route listing was empty. `send-label explicit-null` was also tried: the neighbor output acknowledged explicit-null, but the prefix remained unlabeled. The final R1 snapshot retains plain `send-label`, not explicit-null, and no BGP network statement for 3.3.3.3/32.
 
-XR1 still advertised the separate LAB23 prefix203.0.113.24/32 with label3 toward XR2. That does not prove a working LU path for the PE loopback. The evidence does **not** establish a general IOS-image limitation or a complete root cause for the LU trial. AF negotiation, prefix advertisement, label allocation and LFIB programming are separate checks.
+XR1 still advertised the separate LAB 24 prefix203.0.113.24/32 with label3 toward XR2. That does not prove a working LU path for the PE loopback. The evidence does **not** establish a general IOS-image limitation or a complete root cause for the LU trial. AF negotiation, prefix advertisement, label allocation and LFIB programming are separate checks.
 
 ### Direct VPNv4 session and service
 
@@ -192,7 +192,7 @@ This is a reconstruction from programmed forwarding entries, **not a packet capt
 | C, R2→R1 | .22→.11 in OPTION-C | 5/5 | 40/51/56 |
 | C, R1→R2 | .11→.22 in OPTION-C | 5/5 | 48/55/60 |
 
-All abbreviated service addresses are192.0.2.x. Passing ICMP establishes reachability at the recorded time, not throughput, convergence, maximum MTU, inter-VRF isolation or reboot persistence. No failover or maximum-size DF test was captured for LAB24.
+All abbreviated service addresses are192.0.2.x. Passing ICMP establishes reachability at the recorded time, not throughput, convergence, maximum MTU, inter-VRF isolation or reboot persistence. No failover or maximum-size DF test was captured for LAB 25.
 
 ## What I found when I compared the saved configs
 
@@ -200,8 +200,8 @@ Four complete running-configs were captured on2026-12-01 around00:05–00:06 Ame
 
 | Device | Active snapshot | Persistence evidence |
 |---|---|---|
-| R1 | A/B configuration and OPTION-C present; no BGP network3.3.3.3 | Startup differs and lacks LAB24 VRFs and direct VPNv4 peer |
-| R2 | INTER-AS-LAB trial plus OPTION-C and direct VPNv4 peer | Startup differs and lacks LAB24 VRFs/direct VPNv4 peer |
+| R1 | A/B configuration and OPTION-C present; no BGP network3.3.3.3 | Startup differs and lacks LAB 25 VRFs and direct VPNv4 peer |
+| R2 | INTER-AS-LAB trial plus OPTION-C and direct VPNv4 peer | Startup differs and lacks LAB 25 VRFs/direct VPNv4 peer |
 | XR1 | VPNv4 next-hop-self and10.0.13.1/32 static present | Persistent diff empty; no history alarms returned |
 | XR2 | INTER-AS-LAB andPASS-ALL present | Persistent diff empty; inconsistency alarm cleared01:53UTC |
 
@@ -218,7 +218,7 @@ The full running-config defines PASS-ALL only, but references these missing poli
 | EBGP-R2-ECMP-IN | neighbor10.0.24.2 IPv4 unicast inbound |198.51.100.0/24 → local-preference200; pass |
 | LAB21-R2-OUT | neighbor10.0.24.2 IPv4 unicast outbound |198.51.100.77/32 → drop; else pass |
 
-These are historical descriptions for review, not freshly restored configuration or proof that older labs remain operational. Earlier repository snapshots and Notion pages were preserved. Repairing this device drift is separate from collecting/documenting LAB24; no automatic policy recreation was attempted.
+These are historical descriptions for review, not freshly restored configuration or proof that older labs remain operational. Earlier repository snapshots and Notion pages were preserved. Repairing this device drift is separate from collecting/documenting LAB 25; no automatic policy recreation was attempted.
 
 ## Checks I’ll run next time
 

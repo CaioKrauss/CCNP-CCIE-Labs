@@ -1,4 +1,4 @@
-# LAB 08 — Collection and persistence manifest
+# LAB 09 — Collection and persistence manifest
 
 **Collection source:** `20261116-012150.rar`, supplied by the lab owner. Device console snapshots taken on 16 November 2026 at approximately 01:21:50–01:21:52 (-03:00).
 

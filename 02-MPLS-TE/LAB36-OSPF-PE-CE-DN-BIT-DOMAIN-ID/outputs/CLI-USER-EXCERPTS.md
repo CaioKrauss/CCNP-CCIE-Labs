@@ -1,4 +1,4 @@
-# LAB 36 — Original CLI excerpts from user (2026-12-08 UTC)
+# LAB 37 — Original CLI excerpts from user (2026-12-08 UTC)
 
 The following extracts retain commands and key original output lines; where not all output is included, the excerpt is identified as truncated. This is chat-pasted primary evidence, not a live console capture.
 

@@ -1,4 +1,4 @@
-# LAB 06 — VPWS over MPLS (Ethernet Pseudowire)
+# LAB 07 — VPWS over MPLS (Ethernet Pseudowire)
 
 I used VC 100 to put two CEs on the same Ethernet subnet. While checking the path, I found R2’s core interface running at 10 Mb/s half-duplex. I corrected that before the final test, then checked ARP, pings in both directions and the pseudowire counters.
 

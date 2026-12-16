@@ -1,4 +1,4 @@
-# LAB 09 — RSVP-TE Fast Reroute (NNHOP)
+# LAB 10 — RSVP-TE Fast Reroute (NNHOP)
 
 My first long ping gave me 122 replies out of 154, and FRR still showed **Ready**. I needed a better way to tell whether R1 had actually used the NNHOP bypass through R2 when the primary path through R3 failed.
 

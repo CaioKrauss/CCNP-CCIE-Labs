@@ -1,6 +1,6 @@
-# LAB 15 — BFD + IS-IS
+# LAB 16 — BFD + IS-IS
 
-After looking at the backup path in LAB 14, I went back one step. How would IS-IS learn that the link had failed? I tried to bring up BFD between the XRs so I could separate detection time from forwarding recovery.
+After looking at the backup path in LAB 15, I went back one step. How would IS-IS learn that the link had failed? I tried to bring up BFD between the XRs so I could separate detection time from forwarding recovery.
 
 My later notes say neither BFD session reached UP. The XR backup I have shows IS-IS with no BFD directives, so I can’t use that snapshot to reconstruct the test.
 

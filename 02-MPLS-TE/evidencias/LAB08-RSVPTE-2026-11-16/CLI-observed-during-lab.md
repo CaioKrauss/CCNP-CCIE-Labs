@@ -1,4 +1,4 @@
-# LAB 08 — Observed CLI evidence from the guided session
+# LAB 09 — Observed CLI evidence from the guided session
 
 > Provenance: console output pasted by the lab owner in the conversation during 16 November 2026. These excerpts are **not** part of the 01:21:50–01:21:52 -03:00 RAR capture. The archive independently contains four running/startup configs and their console transcripts. Command output below is verbatim where shown; some long outputs are intentionally excerpted and marked.
 

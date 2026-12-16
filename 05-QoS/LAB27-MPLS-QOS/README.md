@@ -1,4 +1,4 @@
-# LAB 27 — MPLS QoS: DSCP EF and MPLS TC
+# LAB 28 — MPLS QoS: DSCP EF and MPLS TC
 
 I could see the markings in Wireshark, but I couldn’t show that my policy put them there. XR1 accepted the policy definition and returned `NetIO Invalid argument` when I tried to attach it. On the Cisco 7200 I got the output policy attached, but my locally generated pings left the voice class at zero packets.
 

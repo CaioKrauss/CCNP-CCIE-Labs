@@ -1,4 +1,4 @@
-# LAB 09 — Observed CLI (lab-owner pasted outputs, 2026-11-16)
+# LAB 10 — Observed CLI (lab-owner pasted outputs, 2026-11-16)
 
 This document contains **selected faithful excerpts** of CLI output sent in the conversation. These are not new commands run by the publisher, and not derived from the `routers.zip` baseline config collection. Text is shortened for clarity; results and status transitions are preserved verbatim.
 

@@ -1,4 +1,4 @@
-# LAB 09 — Collection and persistence manifest (2026-11-16)
+# LAB 10 — Collection and persistence manifest (2026-11-16)
 
 ## Origin and collection
 

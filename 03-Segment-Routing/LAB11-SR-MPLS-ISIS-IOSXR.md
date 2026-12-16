@@ -1,4 +1,4 @@
-# LAB 11 — SR-MPLS Fundamentals with Two IOS XRv
+# LAB 12 — SR-MPLS Fundamentals with Two IOS XRv
 
 I started Segment Routing with just two classic IOS XRv 6.3.1 routers. I followed each loopback’s Prefix-SID from IS-IS into the LFIB. On XR1 the Prefix-SID counter went from 520 to 1,560 bytes, while both Adj-SID counters stayed at zero.
 

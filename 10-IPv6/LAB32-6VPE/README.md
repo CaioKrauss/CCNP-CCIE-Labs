@@ -1,4 +1,4 @@
-# LAB 32 — 6VPE IPv6 L3VPN over SR-MPLS
+# LAB 33 — 6VPE IPv6 L3VPN over SR-MPLS
 
 I had an established VPNv6 session with **zero prefixes received**. The local routes weren’t best. I added `label mode per-vrf` under `router bgp 65000 / vrf LAB32-6VPE / address-family ipv6 unicast` on both PEs and checked the remote /64s again.
 

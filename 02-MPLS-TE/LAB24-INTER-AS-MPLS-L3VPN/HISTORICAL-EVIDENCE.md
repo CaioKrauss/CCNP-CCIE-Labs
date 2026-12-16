@@ -1,4 +1,4 @@
-# Historical CLI excerpts — LAB 24
+# Historical CLI excerpts — LAB 25
 
 Source: user-supplied CLI in [BGP LU analysis](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). These are selected excerpts, not a complete raw chat export. Omitted prompts, repeated blank lines and banners do not indicate additional tests. The live collection is separate in `evidence/`.
 

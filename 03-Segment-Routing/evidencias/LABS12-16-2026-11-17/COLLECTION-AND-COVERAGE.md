@@ -26,7 +26,7 @@ The original [manifest](manifest.json) records hashes/lengths of the configs wit
 
 | Event | UTC | São Paulo (UTC−03:00) |
 |---|---|---|
-| LAB 12 mapping / forwarding captures | Nov 17, 02:02–02:05 | Nov 16, 23:02–23:05 |
+| LAB 13 mapping / forwarding captures | Nov 17, 02:02–02:05 | Nov 16, 23:02–23:05 |
 | XR2 last recorded configuration change | Nov 17, 05:04:54 | Nov 17, 02:04:54 |
 | XR1 last recorded configuration change | Nov 17, 05:19:36 | Nov 17, 02:19:36 |
 | Latest retrieved BGP RIB capture | Nov 17, 05:21:13.599 | Nov 17, 02:21:13.599 |
@@ -34,7 +34,7 @@ The original [manifest](manifest.json) records hashes/lengths of the configs wit
 | XR1 show running-config timestamp | Nov 17, 05:23:43.679 | Nov 17, 02:23:43.679 |
 | XR2 show running-config timestamp | Nov 17, 05:23:44.749 | Nov 17, 02:23:44.749 |
 
-The filename's **02:23 is local time**, whereas router outputs show UTC. This snapshot follows the retrieved LAB 16 checks at 05:21 UTC, but **predates LAB 17's recovered 05:34:22 UTC output**. The prior conclusion that no newer XR show run was needed was limited to the earlier recovered excerpt and is superseded. This is a historical snapshot, not a verified final/current configuration for LABs 13–17. Small host/router timestamp differences are retained; no clock synchronization measurement is claimed.
+The filename's **02:23 is local time**, whereas router outputs show UTC. This snapshot follows the retrieved LAB 17 checks at 05:21 UTC, but **predates LAB 18's recovered 05:34:22 UTC output**. The prior conclusion that no newer XR show run was needed was limited to the earlier recovered excerpt and is superseded. This is a historical snapshot, not a verified final/current configuration for LABs 14–18. Small host/router timestamp differences are retained; no clock synchronization measurement is claimed.
 
 The commit lists retain timestamps from Nov 16 20:40:30 to Nov 17 05:19:36 UTC on XR1, and Nov 16 20:41:04 to Nov 17 05:04:54 UTC on XR2. They list changes, but contain no historical config diffs. They cannot reconstruct the state at each lab stage.
 
@@ -42,30 +42,30 @@ The commit lists retain timestamps from Nov 16 20:40:30 to Nov 17 05:19:36 UTC o
 
 | Lab | Supported result | Remaining gap |
 |---|---|---|
-| [12 — SRMS/LDP](../../LAB12-SR-MPLS-SRMS-LDP-INTERWORKING.md) | SID mappings, LFIB swaps/counters, 20/20 pings both ways | Exact contemporaneous full configs, R1/R2 configs, packet-level capture |
-| [13 — SR-TE](../../LAB13-SR-TE-IOSXR.md) | Committed explicit policy and color/VPN configuration | Original policy state, label meaning, steering and delivery results |
-| [14 — LFA/TI-LFA](../../LAB14-LFA-TI-LFA-ISIS-IOSXR.md) | XR1 per-prefix FRR/TI-LFA directives | Computed repair, failure/recovery and timing evidence |
-| [15 — BFD + IS-IS](../../../07-High-Availability/LAB15-BFD-ISIS-IOSXR.md) | Session topic identified; historical snapshot contains no BFD directives | Original BFD config, session state, timers and failure/recovery outputs |
-| [16 — BGP Advanced](../../../06-BGP-Advanced/LAB16-BGP-POLICY-BESTPATH-IOSXR.md) | MED test state, community/LOCAL_PREF changes, iBGP best-path and RIB results | Earlier prepending/baseline outputs, R1/R2 configs; traffic/multipath not demonstrated |
+| [13 — SRMS/LDP](../../LAB12-SR-MPLS-SRMS-LDP-INTERWORKING.md) | SID mappings, LFIB swaps/counters, 20/20 pings both ways | Exact contemporaneous full configs, R1/R2 configs, packet-level capture |
+| [14 — SR-TE](../../LAB13-SR-TE-IOSXR.md) | Committed explicit policy and color/VPN configuration | Original policy state, label meaning, steering and delivery results |
+| [15 — LFA/TI-LFA](../../LAB14-LFA-TI-LFA-ISIS-IOSXR.md) | XR1 per-prefix FRR/TI-LFA directives | Computed repair, failure/recovery and timing evidence |
+| [16 — BFD + IS-IS](../../../07-High-Availability/LAB15-BFD-ISIS-IOSXR.md) | Session topic identified; historical snapshot contains no BFD directives | Original BFD config, session state, timers and failure/recovery outputs |
+| [17 — BGP Advanced](../../../06-BGP-Advanced/LAB16-BGP-POLICY-BESTPATH-IOSXR.md) | MED test state, community/LOCAL_PREF changes, iBGP best-path and RIB results | Earlier prepending/baseline outputs, R1/R2 configs; traffic/multipath not demonstrated |
 
 “Partial evidence” describes what this publication can substantiate. It does not turn an inaccessible test into a failed test.
 
 ## Chat provenance and retrieval limits
 
-- [Ideias para lab Multicast](https://chatgpt.com/c/6af4c0c1-7098-83e9-99c1-7f13b5e1cb49): user CLI for LAB 12 at 02:02–02:05 UTC; copied to the [LAB 12 evidence file](../LAB12-SRMS-LDP-2026-11-17/CLI-OBSERVED.md).
-- [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): returned recent LAB 16 turns only, at 05:16–05:21 UTC; copied to the [LAB 16 evidence file](../../../06-BGP-Advanced/evidencias/LAB16-BGP-2026-11-17/CLI-OBSERVED.md).
+- [Ideias para lab Multicast](https://chatgpt.com/c/6af4c0c1-7098-83e9-99c1-7f13b5e1cb49): user CLI for LAB 13 at 02:02–02:05 UTC; copied to the [LAB 13 evidence file](../LAB12-SRMS-LDP-2026-11-17/CLI-OBSERVED.md).
+- [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): returned recent LAB 17 turns only, at 05:16–05:21 UTC; copied to the [LAB 17 evidence file](../../../06-BGP-Advanced/evidencias/LAB16-BGP-2026-11-17/CLI-OBSERVED.md).
 - The project chat **Integrar FRR ao EVE-NG** records the collection of the two XRs and saving this ZIP.
 
-The two ChatGPT history responses exposed no older-page cursor despite returning only recent portions. Other available project chat excerpts did not supply LAB 13–15 operational results; the web fallback required sign-in. The original chats may contain additional evidence. Their links require account access; the published CLI excerpts remain readable in GitHub.
+The two ChatGPT history responses exposed no older-page cursor despite returning only recent portions. Other available project chat excerpts did not supply LAB 14–16 operational results; the web fallback required sign-in. The original chats may contain additional evidence. Their links require account access; the published CLI excerpts remain readable in GitHub.
 
-No config was invented and no device was reconfigured or retested during publication. **Update: current XR1/XR2/R1/R2 show runs were collected at 05:48–05:49 UTC; see the new collection below. Historical LAB 13–15, LAB 16 prepending/baseline and LAB 17 failure-stage outputs remain unretrieved.** Future edits should update these existing guides and indexes.
+No config was invented and no device was reconfigured or retested during publication. **Update: current XR1/XR2/R1/R2 show runs were collected at 05:48–05:49 UTC; see the new collection below. Historical LAB 14–16, LAB 17 prepending/baseline and LAB 18 failure-stage outputs remain unretrieved.** Future edits should update these existing guides and indexes.
 
-## Update — LAB 17
+## Update — LAB 18
 
-The [LAB 17 guide](../../../06-BGP-Advanced/LAB17-BGP-MULTIPATH-ECMP-IOSXR.md) preserves the newly retrieved 05:34:22 UTC CLI. No newer attachment was returned. The workspace ZIP hash matches the archive documented above. The raw CFG/transcript/manifest files remain unchanged.
+The [LAB 18 guide](../../../06-BGP-Advanced/LAB17-BGP-MULTIPATH-ECMP-IOSXR.md) preserves the newly retrieved 05:34:22 UTC CLI. No newer attachment was returned. The workspace ZIP hash matches the archive documented above. The raw CFG/transcript/manifest files remain unchanged.
 
 ## New collection and owner clarification
 
-[LAB 17 four-router collection](../../../06-BGP-Advanced/configs/LAB17-BGP-MULTIPATH-2026-11-17/README.md) now supplies actual running-configs and hashes. Detailed collection transcripts and the manifest remain local. The older archive and its evidence table above retain their original temporal scope.
+[LAB 18 four-router collection](../../../06-BGP-Advanced/configs/LAB17-BGP-MULTIPATH-2026-11-17/README.md) now supplies actual running-configs and hashes. Detailed collection transcripts and the manifest remain local. The older archive and its evidence table above retain their original temporal scope.
 
-The owner confirmed that LAB 13–15 operational evidence is in **Next SR-TE lab**. A renewed retrieval still returned only five recent turns, no older-page cursor and no attachments; the browser fallback was not signed in. This is a retrieval limitation, not a statement that the source lacks those results. No replacement test was performed.
+The owner confirmed that LAB 14–16 operational evidence is in **Next SR-TE lab**. A renewed retrieval still returned only five recent turns, no older-page cursor and no attachments; the browser fallback was not signed in. This is a retrieval limitation, not a statement that the source lacks those results. No replacement test was performed.

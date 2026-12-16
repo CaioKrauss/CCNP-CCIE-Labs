@@ -1,6 +1,6 @@
-# LAB 29 — BGP Peering Security
+# LAB 30 — BGP Peering Security
 
-I kept the RPKI policy from LAB 28 on XR2 and worked on the peering with R2. First I triggered a Maximum-Prefix CEASE. I brought the session back with a limit of 10 prefixes and a 75% warning threshold, then checked TTL Security and TCP MD5 on both ends. The final session was Established. I removed the authentication values from the published files.
+I kept the RPKI policy from LAB 29 on XR2 and worked on the peering with R2. First I triggered a Maximum-Prefix CEASE. I brought the session back with a limit of 10 prefixes and a 75% warning threshold, then checked TTL Security and TCP MD5 on both ends. The final session was Established. I removed the authentication values from the published files.
 
 ## Topology and addressing
 
@@ -105,7 +105,7 @@ Password configuration outputs from both sides and the subsequent Established st
 | RPKI | LAB28-RPKI-IN preserved; 0 prefixes accepted from peer in final output |
 | Startup/reboot | Persistence not checked in this collection |
 
-No attack test, negative TTL test, convergence measurement or TCP MD5 PCAP capture was performed. Screenshots sent in the conversation belong to LAB27; no images were fabricated for LAB28/29.
+No attack test, negative TTL test, convergence measurement or TCP MD5 PCAP capture was performed. Screenshots sent in the conversation belong to LAB 28; no images were fabricated for LABs 29 and 30.
 
 ## Review commands
 

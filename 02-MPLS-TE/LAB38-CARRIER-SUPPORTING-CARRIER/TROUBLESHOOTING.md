@@ -1,4 +1,4 @@
-# LAB 38 — How I traced the forwarding failure to XR2
+# LAB 39 — How I traced the forwarding failure to XR2
 
 [Lab overview](README.md) · [R1](outputs/R1.txt) · [XR1](outputs/XR1.txt) · [XR2](outputs/XR2.txt) · [R2](outputs/R2.txt)
 
@@ -33,7 +33,7 @@ On R1 and R2 the initial checks were `show ip bgp labels`, `show mpls forwarding
 
 ### Path preference change · retained
 
-I chose weight 500 because I wanted to keep the existing peers up. I verified the setting on [R1](configs/R1.cfg) and [R2](configs/R2.cfg). The proposed sequence included a soft inbound refresh, but I didn’t capture its execution. I also considered filtering the LAB38 prefixes on the global sessions. I have no evidence that filter was applied.
+I chose weight 500 because I wanted to keep the existing peers up. I verified the setting on [R1](configs/R1.cfg) and [R2](configs/R2.cfg). The proposed sequence included a soft inbound refresh, but I didn’t capture its execution. I also considered filtering the LAB 39 prefixes on the global sessions. I have no evidence that filter was applied.
 
 ```cisco
 conf t

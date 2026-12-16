@@ -1,4 +1,4 @@
-# LAB 37 — MPLS L3VPN Shared Services / Extranet
+# LAB 38 — MPLS L3VPN Shared Services / Extranet
 
 I wanted R1 and R2 to reach the same service on XR2 without learning each other’s loopbacks. Both got 10/10 to the service and 0/5 to the other customer. I went back to the three VRF tables to see how the service could reply to both sites while the customer routes stayed separate.
 

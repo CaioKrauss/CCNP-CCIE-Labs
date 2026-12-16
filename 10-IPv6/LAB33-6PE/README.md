@@ -1,4 +1,4 @@
-# LAB 33 — 6PE IPv6 labeled-unicast over IPv4/SR-MPLS
+# LAB 34 — 6PE IPv6 labeled-unicast over IPv4/SR-MPLS
 
 After 6VPE, I wanted to carry IPv6 across the same IPv4 core in the global table. My first `show bgp ipv6 labeled-unicast` on XR1 looked empty and the summary showed zero received. I followed the local /128 in the IPv6 unicast detail output instead.
 

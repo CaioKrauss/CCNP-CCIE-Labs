@@ -1,4 +1,4 @@
-# LAB 01 — MPLS L3VPN with IOS and IOS XR
+# LAB 06 — MPLS L3VPN with IOS and IOS XR
 
 I started with an existing CUST-A service. I wanted to follow the two customer loopbacks across the MPLS core and check where those routes appeared. I left the configuration alone and worked from the CE routing tables back through VPNv4 and the forwarding labels.
 

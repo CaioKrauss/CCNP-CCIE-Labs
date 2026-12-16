@@ -1,4 +1,4 @@
-# LAB 36 — Incremental commands and provenance
+# LAB 37 — Incremental commands and provenance
 
 **Not a full final running-config.** These blocks reproduce incremental configuration **proposed in the chat** and confirmed indirectly by operational output, plus two corrected errors. The exact final `show running-config` on all four nodes was not pasted; do not mislabel this as a backup.
 
@@ -125,4 +125,4 @@ router ospf LAB36
   domain-id type 0105 value 0000001AF236
 ```
 
-**Provenance:** all of the above are incremental commands supplied in conversation and operationally corroborated. They have **not** been retrieved as full running-config snapshots after LAB36. Existing earlier LAB34 full snapshots are historical and do not capture this lab state.
+**Provenance:** all of the above are incremental commands supplied in conversation and operationally corroborated. They have **not** been retrieved as full running-config snapshots after LAB 37. Existing earlier LAB 35 full snapshots are historical and do not capture this lab state.

@@ -1,4 +1,4 @@
-# LAB 31 — IPv6 multicast PIM-SM / MLD / SPT
+# LAB 32 — IPv6 multicast PIM-SM / MLD / SPT
 
 I first joined `FF1E::1234` on R2’s transit interface. Fa0/0 showed up as the incoming interface and the outgoing list was Null. R2 was already the DR. I moved the MLD join to Loopback31, enabled `ipv6 pim` there and finally saw `Loopback31, Forward`. I used `FF1E::1234` for ASM after setting aside `FF3E::1234`.
 

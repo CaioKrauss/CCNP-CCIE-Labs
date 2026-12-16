@@ -16,5 +16,5 @@ When I run this lab, I will link the real configs, CLI outputs and results here.
 
 ## Documented lab
 
-- [LAB 27 — MPLS QoS](LAB27-MPLS-QOS/): real DSCP0/EF46/TC5 screenshots, XRv NetIO failure and zero IOS voice-class counters. Policy remarking and causal DSCP→TC mapping remain unproven.
+- [LAB 28 — MPLS QoS](LAB27-MPLS-QOS/): real DSCP0/EF46/TC5 screenshots, XRv NetIO failure and zero IOS voice-class counters. Policy remarking and causal DSCP→TC mapping remain unproven.
 

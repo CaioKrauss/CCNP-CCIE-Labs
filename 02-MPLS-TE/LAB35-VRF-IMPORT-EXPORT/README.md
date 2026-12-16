@@ -1,12 +1,12 @@
-# LAB 35 — Selective VRF Import/Export Policies (6VPE)
+# LAB 36 — Selective VRF Import/Export Policies (6VPE)
 
-On 8 December 2026, I used the 6VPE setup from LAB 32 to test a change on just one prefix. I wanted XR1 to import `2001:db8:320:2::/64` into a separate VRF while keeping the transit /64 out. Both routes already carried RT 65000:320, so I added a second RT on XR2 and checked the two routes side by side.
+On 8 December 2026, I used the 6VPE setup from LAB 33 to test a change on just one prefix. I wanted XR1 to import `2001:db8:320:2::/64` into a separate VRF while keeping the transit /64 out. Both routes already carried RT 65000:320, so I added a second RT on XR2 and checked the two routes side by side.
 
 I kept both IOS XRv 6.3.1 PEs in AS 65000 and used the existing interfaces. Device times below are UTC.
 
-## Goal and difference from LAB 34
+## Goal and difference from LAB 35
 
-In LAB 34 I checked which RT interests the PEs exchanged. Here I changed the RTs attached to individual VPNv6 routes and checked what made it into the test VRF. The two tests answer different questions.
+In LAB 35 I checked which RT interests the PEs exchanged. Here I changed the RTs attached to individual VPNv6 routes and checked what made it into the test VRF. The two tests answer different questions.
 
 ## Topology and preserved service
 
@@ -41,7 +41,7 @@ The existing CE–PE VLAN 320 connectivity and routing were not modified by this
 
 - [My original CLI, ordered evidence](outputs/CLI-OBSERVED.md) — failed commit, successful association, route-policy and prefix-set, before/after VPNv6 routes, R2 ping, XR2/XR1 BGP attributes and final VRF import.
 - [Final incremental configuration inferred/partly shown](configs/FINAL-INCREMENTAL-CONFIG.md) — labels each portion as directly observed or inferred from successful operational results.
-- [Earlier XR1/XR2/R2 sanitized full configs](../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) — captured at ~03:48 America/Sao_Paulo **before** the final LAB35 selective configuration. I kept those files as a record of the earlier state.
+- [Earlier XR1/XR2/R2 sanitized full configs](../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) — captured at ~03:48 America/Sao_Paulo **before** the final LAB 36 selective configuration. I kept those files as a record of the earlier state.
 
 ## Validation boundary
 
@@ -51,6 +51,6 @@ The part I could verify was route selection. I didn’t attach a CE to the test 
 
 ## What I backed up on 8 December 2026
 
-I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 34–36. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
+I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 35–37. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
 
 With `terminal length 0`, two reads matched on each router. I checked the hostname, header, final `end` and EXEC prompt and masked credentials before publication. The collection was read-only. I didn’t check startup persistence or repeat the tests.

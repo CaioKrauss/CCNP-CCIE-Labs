@@ -1,4 +1,4 @@
-# LAB 26 — EVPN VPWS | IOS XR 6.3.1 in EVE-NG
+# LAB 27 — EVPN VPWS | IOS XR 6.3.1 in EVE-NG
 
 I had an established EVPN session, a Type 1 route and an xconnect showing **UP**. The CEs still got **0%** on the ping test. I switched to LDP VPWS and got the same result.
 

@@ -17,6 +17,6 @@ I still want to test YANG models, NETCONF/RESTCONF, Ansible and automated valida
 
 [My lab template](../LAB-TEMPLATE.md).
 
-## LAB 30
+## LAB 31
 
 [Python multirouter collector and health checks](LAB30-MULTIROUTER-COLLECTOR/README.md). Historic successful 4/4 result; contemporaneous raw output and the final corrected collector source are not stored in this folder.

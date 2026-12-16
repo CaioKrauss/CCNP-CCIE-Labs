@@ -8,4 +8,4 @@ I collected these from the device consoles on **2026-11-13, around 15:43 (Brazil
 - I removed console prompts/collection headers; I did not modify service commands.
 - I reviewed the published files for secrets. Loopbacks using public IPv4 values belong **only** in the isolated lab.
 
-My router responses are in the [CLI evidence folder](../../evidencias/LAB01-L3VPN-2026-11-13/), with the associated `SHA256SUMS.txt`. These config files show what was configured; my ping/traceroute results are documented separately in [LAB 01](../../LAB01-L3VPN-ISIS-LDP-IOS-XR.md).
+My router responses are in the [CLI evidence folder](../../evidencias/LAB01-L3VPN-2026-11-13/), with the associated `SHA256SUMS.txt`. These config files show what was configured; my ping/traceroute results are documented separately in [LAB 06](../../LAB01-L3VPN-ISIS-LDP-IOS-XR.md).

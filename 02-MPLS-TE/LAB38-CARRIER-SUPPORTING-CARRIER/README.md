@@ -1,4 +1,4 @@
-# LAB 38 — Carrier Supporting Carrier (CsC)
+# LAB 39 — Carrier Supporting Carrier (CsC)
 
 **Partially validated · 16 December 2026**  
 I got 10/10 in both directions on my first test. Then I checked CEF. Both routers were still using the global BGP sessions I’d set up in earlier labs.
@@ -29,7 +29,7 @@ I sourced each ping from Loopback38. I only have the R1 result after the path ch
  10.38.1.1/32                                                            10.38.2.2/32
 ```
 
-I kept the same four routers from [LAB 37](../LAB37-MPLS-L3VPN-SHARED-SERVICES-EXTRANET/README.md) and reused the IS-IS and SR-MPLS backbone. This time I wanted to see how the backbone carrier would transport the customer carrier’s loopbacks using BGP labeled-unicast on the CE–PE links.
+I kept the same four routers from [LAB 38](../LAB37-MPLS-L3VPN-SHARED-SERVICES-EXTRANET/README.md) and reused the IS-IS and SR-MPLS backbone. This time I wanted to see how the backbone carrier would transport the customer carrier’s loopbacks using BGP labeled-unicast on the CE–PE links.
 
 I used VLAN 380 on both sides so I could keep the earlier labs running. That also left a second path to each loopback, which turned out to be the first thing I needed to check. I kept the scope to carrier loopback transport. I didn’t build a downstream customer VPN or test customer isolation.
 
@@ -55,7 +55,7 @@ I used VLAN 380 on both sides so I could keep the earlier labs running. That als
 | 10.38.1.1/32 | 10.38.13.1, eBGP | 1.1.1.1, iBGP | XR2 24020 → 24029, XR1 pop toward R1 |
 | 10.38.2.2/32 | 2.2.2.2, iBGP | 10.38.24.2, eBGP | XR1 24027 → 24018, XR2 pop toward R2 |
 
-[XR1](outputs/XR1.txt) and [XR2](outputs/XR2.txt) show local routes at distance 20 and remote routes at 200. The remote paths, RD-qualified LFIB entries and configured VPNv4 peers support VPN route exchange. The record contains no dedicated full VPNv4 dump for LAB 38. XR2's explicit LU summary shows two received prefixes. The VRF also carries 198.51.100.0/24 from the shared environment. Label numbers are local observations and may change.
+[XR1](outputs/XR1.txt) and [XR2](outputs/XR2.txt) show local routes at distance 20 and remote routes at 200. The remote paths, RD-qualified LFIB entries and configured VPNv4 peers support VPN route exchange. The record contains no dedicated full VPNv4 dump for LAB 39. XR2's explicit LU summary shows two received prefixes. The VRF also carries 198.51.100.0/24 from the shared environment. Label numbers are local observations and may change.
 
 ## Evidence inventory
 

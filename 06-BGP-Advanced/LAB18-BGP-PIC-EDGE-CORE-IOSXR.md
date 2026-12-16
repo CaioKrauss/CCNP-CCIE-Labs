@@ -1,4 +1,4 @@
-# LAB 18 — BGP PIC Edge / Core
+# LAB 19 — BGP PIC Edge / Core
 
 ## What I learned
 
@@ -34,7 +34,7 @@ router bgp 65000
   additional-paths selection route-policy PIC-EDGE-TEST
 ```
 
-XR1 retains `bgp bestpath as-path multipath-relax`, but the LAB 17 `maximum-paths eibgp 2` statement is absent. The observed state is primary/backup, not two active ECMP exits.
+XR1 retains `bgp bestpath as-path multipath-relax`, but the LAB 18 `maximum-paths eibgp 2` statement is absent. The observed state is primary/backup, not two active ECMP exits.
 
 XR2 applies `EBGP-R2-ECMP-IN` inbound from R2 and sets LOCAL_PREF 200 for the test prefix. XR1 uses `IBGP-XR2-BASE` inbound from XR2 and `PASS-ALL` inbound from R1. Therefore the current preferred route is the iBGP path via XR2 (LOCAL_PREF 200); R1 is the eBGP backup (LOCAL_PREF 100). Defined but unattached policies must not be mistaken for active policy.
 
@@ -94,7 +94,7 @@ I had to read the recursive next hop and its resolved adjacency together. A top-
 
 ## Live collection and persistence
 
-Collected directly through EVE-NG Telnet consoles on **2026-11-18, 16:13–16:14 America/Sao_Paulo (19:13–19:14 UTC)**, before LAB 19.
+Collected directly through EVE-NG Telnet consoles on **2026-11-18, 16:13–16:14 America/Sao_Paulo (19:13–19:14 UTC)**, before LAB 20.
 
 - XR1 and XR2: entered configuration mode, checked an empty candidate, executed `commit`; both returned `No configuration changes to commit.` Their running configurations were already committed. No new commit ID was created.
 - R1 and R2: `write memory` returned `[OK]`; extracted startup configurations matched running configurations exactly.
@@ -106,6 +106,6 @@ Collected directly through EVE-NG Telnet consoles on **2026-11-18, 16:13–16:14
 
 The evidence establishes backup state, functional Core forwarding-table recovery and current persistence. It does not establish subsecond convergence, prefix-count independence, uninterrupted packet delivery, hardware forwarding performance or recovery after reboot. The prefix is originated toward Null0 on both edges; successful control-plane selection is not an end-to-end service test.
 
-To measure PIC performance, I’d capture continuous traffic, loss and recovery timing across multiple prefix counts. Recover the original Edge before/failure/restored CLI if available. LAB 19 can use these actual saved configurations as its starting point.
+To measure PIC performance, I’d capture continuous traffic, loss and recovery timing across multiple prefix counts. Recover the original Edge before/failure/restored CLI if available. LAB 20 can use these actual saved configurations as its starting point.
 
 Concept reference: [Cisco — BGP Prefix Independent Convergence](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-routing-optimisation-and-convergence-techniques/c-bgp-prefix-independent-convergence.html). PIC preinstalls alternate paths to accelerate recovery. This newer platform guide is conceptual context, not proof of feature or performance parity with XRv 6.3.1.

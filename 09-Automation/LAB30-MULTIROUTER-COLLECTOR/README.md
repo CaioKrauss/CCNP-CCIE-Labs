@@ -1,4 +1,4 @@
-# LAB 30 — Collecting CLI from four EVE-NG routers with Python
+# LAB 31 — Collecting CLI from four EVE-NG routers with Python
 
 On 7 December 2026 I worked on a problem I kept running into while documenting these labs. A console could accept the connection and still leave me with half a command response. I also had two old port numbers in the script.
 

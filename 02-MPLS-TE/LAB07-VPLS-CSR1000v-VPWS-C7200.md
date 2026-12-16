@@ -1,4 +1,4 @@
-# LAB 07 — VPLS Bridge with a VPWS Spoke
+# LAB 08 — VPLS Bridge with a VPWS Spoke
 
 After connecting two CEs with VPWS, I added a bridge domain on the CSR1000v. Three CEs were local and CE1 was behind the Cisco 7200 pseudowire. I wanted to see exactly where R1 learned each MAC before testing all 12 directions in `192.168.100.0/24`.
 
@@ -12,7 +12,7 @@ CE4 (.4) -- Gi1       |
                              PW VC 100
 ```
 
-R1 connects three local Ethernet service instances and one VFI to **bridge-domain 100**. R2 uses a **point-to-point xconnect**, not a multipoint VFI. The R1–R2 underlay has static loopback routes; I did **not** use LAB06's IS-IS transit core.
+R1 connects three local Ethernet service instances and one VFI to **bridge-domain 100**. R2 uses a **point-to-point xconnect**, not a multipoint VFI. The R1–R2 underlay has static loopback routes; I did **not** use LAB 07's IS-IS transit core.
 
 ## What I configured
 

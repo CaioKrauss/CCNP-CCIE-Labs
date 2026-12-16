@@ -1,4 +1,4 @@
-# LAB 11 — SR-MPLS Fundamentals with IS-IS (IOS XRv 6.3.1)
+# LAB 12 — SR-MPLS Fundamentals with IS-IS (IOS XRv 6.3.1)
 
 **Platform:** 2 Cisco IOS XRv classic 6.3.1 instances in EVE-NG.  
 **Observed:** 2026-11-16.  
@@ -202,4 +202,4 @@ show running-config
 
 The lab demonstrates working **SR-MPLS fundamentals on two IOS XRv classic instances** within these evidence limits.
 
-**Related:** [LAB 10 — RSVP-TE CSPF, Affinity and Preemption](../../../02-MPLS-TE/LAB10-MPLS-TE-CSPF-AFFINITY-PREEMPTION-IOS.md).
+**Related:** [LAB 11 — RSVP-TE CSPF, Affinity and Preemption](../../../02-MPLS-TE/LAB10-MPLS-TE-CSPF-AFFINITY-PREEMPTION-IOS.md).

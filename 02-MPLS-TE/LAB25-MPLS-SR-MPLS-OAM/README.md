@@ -1,4 +1,4 @@
-# LAB 25 — MPLS / SR-MPLS OAM
+# LAB 26 — MPLS / SR-MPLS OAM
 
 I wanted to know which link my MPLS probes actually used. I started with a one-hop trace over the primary link, followed the route through Gi0/0/0/2 during the test, then checked that both XRs went back to the metric-10 path.
 

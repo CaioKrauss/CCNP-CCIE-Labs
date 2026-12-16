@@ -1,8 +1,8 @@
-# LAB 19 — BGP ADD-PATH + Route Reflection
+# LAB 20 — BGP ADD-PATH + Route Reflection
 
 ## What I learned
 
-In LAB 17 I looked at how many paths XR1 could use locally. Here I wanted to see what XR2 could learn from it. XR1 preferred AS65102 and still advertised its other path through AS65101.
+In LAB 18 I looked at how many paths XR1 could use locally. Here I wanted to see what XR2 could learn from it. XR1 preferred AS65102 and still advertised its other path through AS65101.
 
 I saw both routes on XR2, with traffic using R2. During the failure test the selected next hop moved to XR1 and then back to R2 after recovery. I could follow that sequence in the outputs, but I didn’t time the change.
 
@@ -57,7 +57,7 @@ A Route Reflector reduces the need for a full iBGP mesh. Originator ID and Clust
 
 With ordinary best-only advertisement, an alternate path can remain hidden from other routers. Here XR1 prefers the route learned from XR2; returning that same path to its originator is not the objective. ADD-PATH allows XR1 to advertise the eligible R1 alternative instead.
 
-My LAB 19 notes start at 19:29, after configuration. I don’t have a matching capture from just before I enabled ADD-PATH. The [earlier LAB18 XR2 capture](evidencias/LAB18-BGP-PIC-2026-11-18/XR2-live-cli.txt) shows only AS65102 at 19:14:29; it is contextual evidence, not a controlled before/after RR test.
+My LAB 20 notes start at 19:29, after configuration. I don’t have a matching capture from just before I enabled ADD-PATH. The [earlier LAB 19 XR2 capture](evidencias/LAB18-BGP-PIC-2026-11-18/XR2-live-cli.txt) shows only AS65102 at 19:14:29; it is contextual evidence, not a controlled before/after RR test.
 
 ADD-PATH identifies a path using the prefix plus a sender-assigned 32-bit Path Identifier. The number is not a preference, AS number, hop count or global identifier. XR1 Local Path ID 3 matches XR2 Received Path ID 3 in the current session. Historical values 2 → 0 → 3 must be preserved as observed, not rewritten or interpreted as preference changes. A displayed zero alone does not establish that ADD-PATH is disabled.
 

@@ -1,4 +1,4 @@
-# LAB 24 — Inter-AS MPLS L3VPN: Options A, B and adapted C
+# LAB 25 — Inter-AS MPLS L3VPN: Options A, B and adapted C
 
 Record consolidated on 2026-12-01, America/Sao_Paulo. CLI timestamps remain in UTC; router clock accuracy was not audited.
 
@@ -181,7 +181,7 @@ The selected routes/labels support B forwarding despite A remaining configured. 
 
 The XR1–R1 labeled-unicast AF initially showed `(NoNeg)` and negotiated after `send-label`. Even so, XR1 did not receive the expected loopback through LU. When `network 3.3.3.3 mask 255.255.255.255` was announced, R1 showed the local BGP prefix with `nolabel/nolabel`; XR1 learned it through IPv4 unicast, while the LU neighbor route listing remained empty.
 
-`send-label explicit-null` was also tested; the neighbor detail acknowledged explicit-null, but the prefix remained unlabeled. The final state retains ordinary `send-label`. The LAB23 advertisement of 203.0.113.24/32 with label 3 between the XRs does not prove LU transport for 3.3.3.3/32. The evidence does not establish a universal IOS-image limitation or a definitive root cause for the LU trial.
+`send-label explicit-null` was also tested; the neighbor detail acknowledged explicit-null, but the prefix remained unlabeled. The final state retains ordinary `send-label`. The LAB 24 advertisement of 203.0.113.24/32 with label 3 between the XRs does not prove LU transport for 3.3.3.3/32. The evidence does not establish a universal IOS-image limitation or a definitive root cause for the LU trial.
 
 ### Direct VPNv4 session and dedicated VRF
 
@@ -283,12 +283,12 @@ Collection took place on 2026-12-01 around 00:05–00:06 America/Sao_Paulo; the 
 
 | Device | Confirmed running state | Observed persistence |
 | --- | --- | --- |
-| R1 | A/B and OPTION-C; peer 4.4.4.4; no network 3.3.3.3 | Old startup, without LAB24 VRFs or direct VPNv4 peer |
-| R2 | INTER-AS-LAB and OPTION-C; peer 3.3.3.3 | Old startup, without LAB24 VRFs or direct VPNv4 peer |
+| R1 | A/B and OPTION-C; peer 4.4.4.4; no network 3.3.3.3 | Old startup, without LAB 25 VRFs or direct VPNv4 peer |
+| R2 | INTER-AS-LAB and OPTION-C; peer 3.3.3.3 | Old startup, without LAB 25 VRFs or direct VPNv4 peer |
 | XR1 | VPNv4 next-hop-self; static 10.0.13.1/32 | Empty persistent diff; no alarm records |
 | XR2 | INTER-AS-LAB and PASS-ALL | Empty persistent diff; alarm cleared at 01:53 UTC |
 
-**A running-config backup is not a startup save.** No write memory was executed; R1/R2 are not claimed to preserve LAB24 after reload. An empty persistent diff on XR2 does not mean earlier policies are correct or restored.
+**A running-config backup is not a startup save.** No write memory was executed; R1/R2 are not claimed to preserve LAB 25 after reload. An empty persistent diff on XR2 does not mean earlier policies are correct or restored.
 
 ### Caveat: four earlier policies missing on XR2
 

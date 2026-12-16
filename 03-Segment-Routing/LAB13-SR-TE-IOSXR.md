@@ -1,4 +1,4 @@
-# LAB 13 — SR Traffic Engineering
+# LAB 14 — SR Traffic Engineering
 
 With a second link between XR1 and XR2, I could finally test steering. I wanted traffic matching Color 100 to take the higher-cost link. The question was whether the bytes switched on that link would back up the policy state.
 
@@ -45,7 +45,7 @@ The snapshot also retains color 100 policies for global prefix 172.20.2.1/32 and
 
 When I revisit Color 100, I’ll check the current meaning of the adjacency label first. Then I’ll send one matching flow and compare both interface counters before and after.
 
-**Limit:** do not replay label 24004 without checking its current local meaning. In LAB 12's earlier XR1 LFIB it identified an LDP FEC for 3.3.3.3/32; the later SR-TE configuration uses the same number, but its contemporaneous LFIB is missing. I cannot infer label identity across snapshots or infer a platform defect from missing evidence.
+**Limit:** do not replay label 24004 without checking its current local meaning. In LAB 13's earlier XR1 LFIB it identified an LDP FEC for 3.3.3.3/32; the later SR-TE configuration uses the same number, but its contemporaneous LFIB is missing. I cannot infer label identity across snapshots or infer a platform defect from missing evidence.
 
 **Evidence:** [XR1/XR2 snapshot](configs/LABS12-16-2026-11-17/README.md) · [Coverage and missing evidence](evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).
 

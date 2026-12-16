@@ -1,4 +1,4 @@
-# LAB 19 — Collected configurations
+# LAB 20 — Collected configurations
 
 Collected directly from EVE-NG on 2026-11-18, 16:36–16:37 America/Sao_Paulo (19:36–19:37 UTC).
 
@@ -13,4 +13,4 @@ Complete displayed configurations from version header through end; UTF-8/LF norm
 
 [Manifest](manifest.json) records collection time and running hashes. [SHA256SUMS](SHA256SUMS.txt) covers all six configs. [Live CLI](../../evidencias/LAB19-ADD-PATH-RR-2026-11-18/) includes save responses and operational checks.
 
-[LAB 19 guide](../../LAB19-BGP-ADD-PATH-RR-IOSXR.md).
+[LAB 20 guide](../../LAB19-BGP-ADD-PATH-RR-IOSXR.md).

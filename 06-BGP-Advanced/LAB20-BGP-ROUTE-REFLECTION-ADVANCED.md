@@ -1,4 +1,4 @@
-# LAB 20 — Advanced BGP Route Reflection
+# LAB 21 — Advanced BGP Route Reflection
 
 ## How I checked the reflected route
 
@@ -75,9 +75,9 @@ The static route is the reported underlay workaround. It must not become a perma
 | XR1 | Running reviewed; exclusive candidate empty; commit returned No configuration changes to commit. Running unchanged. OL-bit remains an open issue. |
 | XR2 | Running reviewed; exclusive candidate empty; commit returned No configuration changes to commit. Running unchanged. |
 | R2 | Running and startup already matched; write memory returned [OK]; equality checked again. Running unchanged. |
-| R1 | **write memory deliberately not executed.** Current running contains temporary AS65000/static workaround; startup still contains the pre-LAB20 AS65101 configuration. Both real states are retained separately. |
+| R1 | **write memory deliberately not executed.** Current running contains temporary AS65000/static workaround; startup still contains the pre-LAB 21 AS65101 configuration. Both real states are retained separately. |
 
-XR commit confirms there were no new changes to persist; it does not create a new commit ID or certify the configuration as a definitive baseline. R1 would load the older AS65101 state after a reload. Keeping that startup also means the current LAB20 state is not reload-persistent. A later baseline decision must reconcile R1 with XR1's current client configuration.
+XR commit confirms there were no new changes to persist; it does not create a new commit ID or certify the configuration as a definitive baseline. R1 would load the older AS65101 state after a reload. Keeping that startup also means the current LAB 21 state is not reload-persistent. A later baseline decision must reconcile R1 with XR1's current client configuration.
 
 ## Remaining work
 

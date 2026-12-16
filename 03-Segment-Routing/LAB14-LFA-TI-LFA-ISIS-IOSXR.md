@@ -1,4 +1,4 @@
-# LAB 14 — LFA / TI-LFA with IS-IS
+# LAB 15 — LFA / TI-LFA with IS-IS
 
 I reused the two XR links from my SR-TE lab. This time I wanted to know which repair XR1 would use if the primary link failed. The distinction I needed to make was between an ordinary local LFA and a TI-LFA repair.
 
@@ -6,7 +6,7 @@ I could verify the FRR configuration on XR1. My notes describe Local-LFA taking 
 
 ## My topology
 
-The shared snapshot has two XR1–XR2 links: Gi0/0/0/0 with IS-IS metric 10 and Gi0/0/0/2 with metric 100. See the [LAB 13 topology](LAB13-SR-TE-IOSXR.md).
+The shared snapshot has two XR1–XR2 links: Gi0/0/0/0 with IS-IS metric 10 and Gi0/0/0/2 with metric 100. See the [LAB 14 topology](LAB13-SR-TE-IOSXR.md).
 
 ## What I configured
 

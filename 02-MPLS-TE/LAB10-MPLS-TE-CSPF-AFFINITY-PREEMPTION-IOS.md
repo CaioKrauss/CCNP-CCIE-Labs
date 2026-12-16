@@ -1,4 +1,4 @@
-# LAB 10 — Dynamic CSPF, Affinity and RSVP-TE Preemption
+# LAB 11 — Dynamic CSPF, Affinity and RSVP-TE Preemption
 
 I kept the four-router topology and let CSPF choose the path. R2 had the lower cost, so I cut its reservable bandwidth below what Tunnel100 needed. Once I saw the tunnel move to R3, I tested affinity and preemption separately.
 

@@ -16,5 +16,5 @@ When I run this lab, I will link the real configs, CLI outputs and results here.
 
 ## Documented lab
 
-- [LAB 29 — BGP Peering Security](LAB29-BGP-PEERING-SECURITY/): maximum-prefix CEASE/recovery, GTSM and TCP MD5 with transient BADAUTH and final Established. No negative TTL test or attack simulation was performed.
+- [LAB 30 — BGP Peering Security](LAB29-BGP-PEERING-SECURITY/): maximum-prefix CEASE/recovery, GTSM and TCP MD5 with transient BADAUTH and final Established. No negative TTL test or attack simulation was performed.
 

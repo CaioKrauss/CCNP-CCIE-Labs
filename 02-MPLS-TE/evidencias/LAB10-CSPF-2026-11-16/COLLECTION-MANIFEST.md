@@ -1,4 +1,4 @@
-# LAB 10 — Collection and persistence manifest
+# LAB 11 — Collection and persistence manifest
 
 **Source:** EVE-NG lab owner collector ZIP `20261116-024805.zip`, topology file name `CSPF.unl`, captured locally on **2026-11-16 02:48 (UTC−03:00)**. These snapshots are distinct from the interactive CLI outputs observed earlier during the exercise.
 

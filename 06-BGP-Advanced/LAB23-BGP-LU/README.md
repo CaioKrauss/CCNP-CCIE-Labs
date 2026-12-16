@@ -1,4 +1,4 @@
-# LAB 23 — BGP Labeled Unicast
+# LAB 24 — BGP Labeled Unicast
 
 I started with a simple question. If XR1 allocated a label, could I find that same value on R1? I traced label 3 across the session, then checked IP reachability from R2. I didn’t capture the label stack on the wire.
 
@@ -68,8 +68,8 @@ These are selected excerpts; the adjacent evidence file retains complete recover
 - The conversation's later summary describes XR1 → XR2 LU distribution as successful. This documentation does not promote that summary to verified original CLI.
 - No packet capture, correlated forwarding counters, transit swap/pop proof, or complete MPLS label stack was recovered.
 - No SRMS participation or LDP ↔ SR-MPLS data-plane interworking was established by these tests.
-- Complete final XR1/XR2/R2 configurations and LAB 23 persistence checks are missing. Proposed commands must not be treated as final device backups.
-- LAB 22 FlowSpec and earlier SRMS/LDP tests remain separate. Their results and backups are not LAB 23 evidence.
+- Complete final XR1/XR2/R2 configurations and LAB 24 persistence checks are missing. Proposed commands must not be treated as final device backups.
+- LAB 23 FlowSpec and earlier SRMS/LDP tests remain separate. Their results and backups are not LAB 24 evidence.
 - When I revisit this, I’ll correlate the CE route with the label entries and packet counters before drawing any conclusions about transit forwarding.
 
 ## Review commands

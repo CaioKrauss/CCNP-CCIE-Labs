@@ -1,6 +1,6 @@
-# LAB 23 — Configuration coverage
+# LAB 24 — Configuration coverage
 
-No complete final four-router running-config snapshot was recovered. No device was reconfigured or saved during this documentation task. Existing LAB 22 backups are not a final LAB 23 snapshot.
+No complete final four-router running-config snapshot was recovered. No device was reconfigured or saved during this documentation task. Existing LAB 23 backups are not a final LAB 24 snapshot.
 
 ## R1 — observed BGP configuration
 

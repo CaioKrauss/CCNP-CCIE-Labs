@@ -1,4 +1,4 @@
-# LAB 23 — Original CLI recovered from the conversations
+# LAB 24 — Original CLI recovered from the conversations
 
 Session: 2026-11-30 (America/Sao_Paulo). Device UTC timestamps are preserved. These are user-pasted historical outputs, not a new device collection. Earlier and later states must not be merged into one snapshot.
 

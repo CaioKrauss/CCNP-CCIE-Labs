@@ -2,7 +2,7 @@
 
 Live collection: **04:13:58–04:14:08 America/Sao_Paulo (UTC−03:00)**, equivalent to 07:13:58–07:14:08 UTC. Source: existing EVE-NG Telnet consoles. No authentication was required; all four sessions were already at privileged EXEC.
 
-This single snapshot represents the shared environment at collection time, after the documented LAB36 restoration. It is **not proof of the exact end state of LAB34, LAB35 or LAB36**. Historical snapshots remain unchanged. Device configuration-change timestamps are not collection timestamps.
+This single snapshot represents the shared environment at collection time, after the documented LAB 37 restoration. It is **not proof of the exact end state of LAB 35, LAB 36 or LAB 37**. Historical snapshots remain unchanged. Device configuration-change timestamps are not collection timestamps.
 
 | Device | Platform | Configuration lines | Redacted lines | File |
 | --- | --- | ---: | ---: | --- |
@@ -21,8 +21,8 @@ Only read commands and terminal display settings were used. No configuration mod
 
 ## Related labs
 
-- [LAB34 — BGP RTC](../../06-BGP-Advanced/LAB34-BGP-RTC/README.md)
-- [LAB35 — VRF Import/Export](../../02-MPLS-TE/LAB35-VRF-IMPORT-EXPORT/README.md)
-- [LAB36 — OSPF PE–CE](../../02-MPLS-TE/LAB36-OSPF-PE-CE-DN-BIT-DOMAIN-ID/README.md)
+- [LAB 35 — BGP RTC](../../06-BGP-Advanced/LAB34-BGP-RTC/README.md)
+- [LAB 36 — VRF Import/Export](../../02-MPLS-TE/LAB35-VRF-IMPORT-EXPORT/README.md)
+- [LAB 37 — OSPF PE–CE](../../02-MPLS-TE/LAB36-OSPF-PE-CE-DN-BIT-DOMAIN-ID/README.md)
 
-Current configs include RTC on both PEs, XR2 LAB35 selective export and XR1 test import VRF, and LAB36 OSPF with matching Domain-ID 0000001AF236. Configuration presence does not replace the separate historical operational evidence.
+Current configs include RTC on both PEs, XR2 LAB 36 selective export and XR1 test import VRF, and LAB 37 OSPF with matching Domain-ID 0000001AF236. Configuration presence does not replace the separate historical operational evidence.

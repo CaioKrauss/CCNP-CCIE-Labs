@@ -1,6 +1,6 @@
-# LAB 17 — BGP Multipath / ECMP and Failover
+# LAB 18 — BGP Multipath / ECMP and Failover
 
-I kept the same prefix from LAB 16 and looked at both paths on XR1. This time I wanted to see whether both made it into the routing table as multipath and what I could verify about failover. I compared that with the way ADD-PATH advertises routes to a peer.
+I kept the same prefix from LAB 17 and looked at both paths on XR1. This time I wanted to see whether both made it into the routing table as multipath and what I could verify about failover. I compared that with the way ADD-PATH advertises routes to a peer.
 
 At 05:34:22 UTC on 17 November 2026 I recorded two BGP paths and two multipath descriptors on XR1. My notes say I completed the failover test. The CLI I have is from after recovery, so I can’t measure convergence or reconstruct the failure interval.
 
@@ -11,7 +11,7 @@ R1 AS 65101 -- eBGP -- XR1 AS 65000 -- iBGP -- XR2 AS 65000 -- eBGP -- R2 AS 651
   10.0.13.1             1.1.1.1               2.2.2.2
 ```
 
-The session uses IOS XRv 6.3.1 and the existing LAB 16 topology. XR1 knows both alternatives without requiring ADD-PATH from a route reflector.
+The session uses IOS XRv 6.3.1 and the existing LAB 17 topology. XR1 knows both alternatives without requiring ADD-PATH from a route reflector.
 
 ## What I configured
 
@@ -58,6 +58,6 @@ I could count two paths in BGP and see two multipath descriptors in the RIB. To 
 - **ADD-PATH** advertises multiple paths for the same prefix when negotiated and selected by policy. It does not require Multipath; Multipath does not require ADD-PATH when the router already knows the paths. Default best-path advertisement remains subject to BGP export and loop-prevention rules.
 - **Backup/PIC flags are not a timing measurement.** The local `add-path` flag does not prove multiple paths were sent. Here the alternative is explicitly not advertised; no negotiated ADD-PATH exchange or PIC scalability test is established.
 
-**Limit:** failover completion is reported in the conversation, while only recovery state is supported by the recovered user CLI. No lossless, sub-50-ms, equal traffic split, FIB backup programming or LAB 18 PIC result is claimed. ADD-PATH can reduce path hiding, but it cannot supply paths the sender never learned or make unequal paths eligible for ECMP.
+**Limit:** failover completion is reported in the conversation, while only recovery state is supported by the recovered user CLI. No lossless, sub-50-ms, equal traffic split, FIB backup programming or LAB 19 PIC result is claimed. ADD-PATH can reduce path hiding, but it cannot supply paths the sender never learned or make unequal paths eligible for ECMP.
 
-**Evidence:** [Original CLI](evidencias/LAB17-BGP-MULTIPATH-2026-11-17/CLI-OBSERVED.md) · [Config status](configs/LAB17-BGP-MULTIPATH-2026-11-17/README.md) · [LAB 16 and path hiding](LAB16-BGP-POLICY-BESTPATH-IOSXR.md).
+**Evidence:** [Original CLI](evidencias/LAB17-BGP-MULTIPATH-2026-11-17/CLI-OBSERVED.md) · [Config status](configs/LAB17-BGP-MULTIPATH-2026-11-17/README.md) · [LAB 17 and path hiding](LAB16-BGP-POLICY-BESTPATH-IOSXR.md).

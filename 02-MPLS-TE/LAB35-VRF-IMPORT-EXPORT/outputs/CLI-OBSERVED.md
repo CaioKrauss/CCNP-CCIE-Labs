@@ -1,4 +1,4 @@
-# LAB 35 — Direct user-provided CLI evidence
+# LAB 36 — Direct user-provided CLI evidence
 
 Session device timestamps: **Tue Dec 8 2026 UTC**, primarily 06:41–06:51. Blocks here reproduce selected original commands and output lines from user messages in this project, in chronological order. **Ellipses are intentionally omitted output**, and the labels between code fences are editorial. This is not an on-demand live collection or a complete concatenation of every command.
 

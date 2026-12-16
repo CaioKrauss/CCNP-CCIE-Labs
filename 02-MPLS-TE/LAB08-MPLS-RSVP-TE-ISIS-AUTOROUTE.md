@@ -1,4 +1,4 @@
-# LAB 08 — RSVP-TE, Explicit Path and Autoroute
+# LAB 09 — RSVP-TE, Explicit Path and Autoroute
 
 IS-IS preferred R2. I wanted Tunnel100 to go through R3 while leaving the IGP topology alone. I checked the explicit path, then looked at R1’s CEF entry with Autoroute and the bandwidth reservation on R3.
 
@@ -65,4 +65,4 @@ The 5 Mbps reservation was visible in the TED. To test how much traffic actually
 
 **Limit:** I did not test a reverse LSP, QoS, failures or FRR here. All four running/startup configs matched; a pending `0x2142 → 0x2102` config-register correction was not tested after reboot.
 
-**Evidence:** [Complete configs](configs/LAB08-RSVPTE-2026-11-16/) · [CLI and persistence](evidencias/LAB08-RSVPTE-2026-11-16/) · [Next: LAB 09 FRR](LAB09-MPLS-TE-FRR-NNHOP-IOS.md).
+**Evidence:** [Complete configs](configs/LAB08-RSVPTE-2026-11-16/) · [CLI and persistence](evidencias/LAB08-RSVPTE-2026-11-16/) · [Next: LAB 10 FRR](LAB09-MPLS-TE-FRR-NNHOP-IOS.md).

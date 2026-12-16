@@ -1,4 +1,4 @@
-# LAB 12 — SR-MPLS / LDP Interworking with SRMS
+# LAB 13 — SR-MPLS / LDP Interworking with SRMS
 
 I kept R1 and R2 on LDP and used XR1 as the SR Mapping Server. I wanted to follow the mappings for `3.3.3.3/32` and `4.4.4.4/32` across the SR core, then check the label swaps when I sent traffic in both directions.
 
@@ -46,6 +46,6 @@ XR1 also retains `segment-routing prefix-sid-map advertise-local` under IS-IS IP
 
 The mapping told me what XR1 advertised. The 4,160 bytes on the swap entries told me the routers had actually used them. I kept the ping results alongside those counters.
 
-**Limit:** these are LFIB/counter and connectivity observations, not a per-packet capture or a timed failover test. The later backup is a historical combined state, not an exact LAB 12 restore point.
+**Limit:** these are LFIB/counter and connectivity observations, not a per-packet capture or a timed failover test. The later backup is a historical combined state, not an exact LAB 13 restore point.
 
 **Evidence:** [Original CLI](evidencias/LAB12-SRMS-LDP-2026-11-17/CLI-OBSERVED.md) · [Shared XR configs](configs/LABS12-16-2026-11-17/README.md) · [Collection and coverage](evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).

@@ -1,4 +1,4 @@
-# LAB 34 — BGP Route Target Constraint (RTC)
+# LAB 35 — BGP Route Target Constraint (RTC)
 
 ## What I saw as the sessions came up
 
@@ -6,7 +6,7 @@ My first RTC checks showed zero received prefixes on both PEs. I checked again o
 
 Both PEs wanted the same RTs. I still need a route with an unrequested RT to test selective suppression. I didn’t measure update volume or memory use.
 
-The primary source is my CLI in the chat **Análise BGP LU**, including its original `Texto colado.txt` attachment. Historical device timestamps are December 8, 2026, around 06:26–06:28 UTC. The configuration snapshot collected at approximately 03:48 São Paulo time is later and already contains LAB35 changes. It is not a reconstruction of the exact LAB34 end state.
+The primary source is my CLI in the chat **Análise BGP LU**, including its original `Texto colado.txt` attachment. Historical device timestamps are December 8, 2026, around 06:26–06:28 UTC. The configuration snapshot collected at approximately 03:48 São Paulo time is later and already contains LAB 36 changes. It is not a reconstruction of the exact LAB 35 end state.
 
 ## Topology
 
@@ -72,7 +72,7 @@ The global AF enables RTC in the BGP instance; the neighbor AF activates the exc
 | R1 → R2 | 5/5, RTT 40/46/56 ms | IPv6 service reachability preserved in this test |
 | R2 → R1 | 5/5, RTT 28/44/56 ms | Reverse service reachability preserved |
 
-The three observed interests are RTs **65000:100, 65000:124 and 65000:320**. The later detailed outputs resolve the initial uncertainty. No intervening corrective configuration is present in the recovered LAB34 messages; the exact timer or internal cause of the transient state was not established.
+The three observed interests are RTs **65000:100, 65000:124 and 65000:320**. The later detailed outputs resolve the initial uncertainty. No intervening corrective configuration is present in the recovered LAB 35 messages; the exact timer or internal cause of the transient state was not established.
 
 The neighbor counter `0 are bestpaths` applies to the three received RTC paths. Each PE also originates the same interests and prefers its local paths; the detailed RT320 output shows local weight 32768 and the remote valid internal path. It is not evidence of failed RTC exchange.
 
@@ -83,7 +83,7 @@ The neighbor counter `0 are bestpaths` applies to the three received RTC paths. 
 - [XR2 detailed RTC and neighbor output](outputs/03-xr2-converged.txt) — user message `bef7eef3-bb8e-41e2-919d-9e757f91938d`.
 - [Bidirectional IPv6 pings](outputs/04-ipv6-pings.txt) — user message `e526361c-60e4-4461-9899-e30e2839ffb4`.
 
-The LAB34 attachment is text. No screenshot or packet capture was identified as belonging to LAB34; images from older labs are not reused as RTC evidence. Outputs retain their original command syntax and values, with sensitive authentication values redacted if present.
+The LAB 35 attachment is text. No screenshot or packet capture was identified as belonging to LAB 35; images from older labs are not reused as RTC evidence. Outputs retain their original command syntax and values, with sensitive authentication values redacted if present.
 
 ## Verification commands and how to read them
 
@@ -125,6 +125,6 @@ Primary: my messages and attachment in Análise BGP LU, chat ID `6b0cfba6-73f0-8
 
 ## What I backed up on 8 December 2026
 
-I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 34–36. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
+I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 35–37. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
 
 With `terminal length 0`, two reads matched on each router. I checked the hostname, header, final `end` and EXEC prompt and masked credentials before publication. The collection was read-only. I didn’t check startup persistence or repeat the tests.

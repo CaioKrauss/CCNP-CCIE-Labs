@@ -1,4 +1,4 @@
-# LAB 35 — Incremental configuration and provenance
+# LAB 36 — Incremental configuration and provenance
 
 **This is not a full running-config or a restore backup.** Exact lines are reproduced when observed in user CLI; where no `show running-config` was supplied, the intended commands are separated and marked *inferred from subsequent operational output*. Keep baseline 6VPE service, MP-BGP VPNv6, SR-MPLS and all previous lab policies.
 
@@ -78,8 +78,8 @@ router bgp 65000
 !
 ```
 
-The original `LAB32-6VPE` on XR1 continues to receive both XR2 prefixes in BGP, with RD 65000:321, and the isolated LAB35-IMPORT-TEST table receives just the selected route. **No R1/R2 device configuration changes are required** by LAB35.
+The original `LAB32-6VPE` on XR1 continues to receive both XR2 prefixes in BGP, with RD 65000:321, and the isolated LAB35-IMPORT-TEST table receives just the selected route. **No R1/R2 device configuration changes are required** by LAB 36.
 
 ## Why keep these distinctions?
 
-The existing [LAB34 full show runs from ~03:48 local](../../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) show earlier LAB35 preparation but **not** the final `LAB35-EXPORT-SELECTIVE` and `LAB35-IMPORT-TEST` state. They are useful historical snapshots, not final LAB35 device restores. Do not duplicate or relabel them.
+The existing [LAB 35 full show runs from ~03:48 local](../../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) show earlier LAB 36 preparation but **not** the final `LAB35-EXPORT-SELECTIVE` and `LAB35-IMPORT-TEST` state. They are useful historical snapshots, not final LAB 36 device restores. Do not duplicate or relabel them.
