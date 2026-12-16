@@ -1,8 +1,8 @@
 # LAB 15 — BFD + IS-IS
 
-**My goal:** study BFD integration with IS-IS and distinguish fault detection from forwarding recovery.
+After looking at the backup path in LAB 14, I went back one step. How would IS-IS learn that the link had failed? I tried to bring up BFD between the XRs so I could separate detection time from forwarding recovery.
 
-**Result documented here:** evidence pending. The session identifies this as LAB 15, but its original BFD outputs were not returned by chat retrieval. The historical XR1/XR2 backup contains IS-IS configuration and **no BFD directives**.
+My later notes say neither BFD session reached UP. The XR backup I have shows IS-IS with no BFD directives, so I can’t use that snapshot to reconstruct the test.
 
 ## My topology
 
@@ -22,19 +22,19 @@ No BFD configuration has been reconstructed. Its absence from the historical sna
 | IS-IS reaction to BFD failure | Unavailable |
 | Traffic loss / recovery time | Unavailable |
 
-## What I learned
+## What I need before timing BFD
 
-A single running-config is not a history of every test performed that night. I need the BFD session output, associated IS-IS state and failure/recovery evidence before recording the outcome.
+I’d start the next run by saving the BFD state on both routers at the same time. Without a session reaching UP, I have no detection interval to measure.
 
 **Limit:** no success or failure is inferred. A protocol timer is not a measured outage. A later show run alone will not recover a removed historical BFD configuration.
 
 **Evidence:** [Shared XR snapshot](../03-Segment-Routing/configs/LABS12-16-2026-11-17/README.md) · [Coverage and outstanding sources](../03-Segment-Routing/evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).
 
-**Snapshot status (2026-11-17 update):** the linked 05:23 UTC backup is historical, not a verified final/current restore point. Updated running-configs are requested; missing intermediate operational evidence remains pending.
+I kept the 05:23 UTC snapshot from 17 November 2026 for reference. It captures one point in the session and leaves the intermediate states open.
 
-## Retrospective conversation cross-check (2026-12-07)
+## What I found in my notes on 7 December 2026
 
 A recovered **prior assistant summary** from 2026-11-17 describes BFD/IS-IS configuration being attempted on both XRs and the BFD client/process being associated with IS-IS, but **no BFD session reached UP**. It reported `Unknown/Retry: 2`, `UP: 0`, with XR2 BFD adjacency in `Init` in the historical test. Therefore **fast BFD failure detection and convergence were not validated**.
 
-**Evidence classification:** retrospective assistant summary, **not original user CLI** or a contemporaneous running-config. The absence of BFD directives in the separately captured snapshot remains accurately documented above. This experiment should not be scheduled again as a fresh BFD fundamentals lab on the same unsupported/non-working image without a material change in testing conditions.
+I’m keeping the earlier assistant summary separate from my device output.
 

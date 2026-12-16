@@ -1,5 +1,7 @@
 # My High Availability Labs
 
+I split my failure tests into three questions. When did the router detect the failure? Did it already have a backup? What happened to the traffic while it switched paths?
+
 | Lab | Result documented |
 |---|---|
 | [14 — LFA / TI-LFA](../03-Segment-Routing/LAB14-LFA-TI-LFA-ISIS-IOSXR.md) | Partial evidence: XR1 repair configuration preserved; operational repair and timing unavailable |

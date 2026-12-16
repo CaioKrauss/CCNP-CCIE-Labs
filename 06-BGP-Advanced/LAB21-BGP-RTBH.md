@@ -1,12 +1,14 @@
 # LAB 21 — BGP RTBH
 
-## Result and evidence limits
+## What I could verify
 
-Four real running-configs were collected from EVE-NG on **2026-11-29, 22:35 America/Sao_Paulo**; router timestamps show November 30 UTC. All four were reviewed and persistence verified. The trigger remains withdrawn. LAB 22 was not started.
+I wanted to see what happened to one /32 when I triggered RTBH. I followed the blackhole community to XR2, checked the discard adjacency in CEF and then looked at the route again after withdrawal.
+
+By the time I saved the four EVE-NG configurations on **29 November 2026 at 22:35 in São Paulo** (30 November UTC), the trigger had already been withdrawn. I checked persistence on all four devices.
 
 Historical user CLI proves that XR2 received **198.51.100.77/32**, AS path **65101**, from **1.1.1.1**, with community **65000:666**, marked the next hop discarded and installed a **Null0 CEF adjacency**. It also shows **Not advertised to any peer**, with **LAB21-R2-OUT** applied toward established peer 10.0.24.2.
 
-The retrieved history contains only three raw user CLI messages. Original R1 origination output, XR1 receive/advertise output and the active-blackhole **show route** output were not returned. Therefore direct R1/XR1 and active RIB evidence remains incomplete. XR2 reception supports the propagation sequence but does not replace those missing captures. No trigger was reintroduced, no traffic test was performed, and packet loss/delivery is not claimed.
+I kept three CLI messages from the active test. I’m missing R1’s origination output, XR1’s receive and advertise views and XR2’s active `show route` output. I can verify what arrived on XR2 but can’t reconstruct every step in between.
 
 ## Real configuration and topology
 
@@ -67,6 +69,6 @@ R1's complete running-config contains neither the /32 network statement nor its 
 
 ## Evidence provenance
 
-Files named *-running.cfg and *-startup.cfg are extracted from complete real CLI outputs, without invented configuration. JSON transcripts retain commands and responses. historical-user-cli.json includes only raw user messages from conversation 6afbb8c6-3b30-83e8-ab14-6be459107b14, with message IDs; assistant conclusions are excluded. Local hashes are retained in the collection manifest.
+Files named *-running.cfg and *-startup.cfg are extracted from complete real CLI outputs, without invented configuration. JSON transcripts retain commands and responses. historical-user-cli.json includes only my original messages from conversation 6afbb8c6-3b30-83e8-ab14-6be459107b14, with message IDs; assistant conclusions are excluded. Local hashes are retained in the collection manifest.
 
-Preservation and save verification are complete; historical evidence coverage is partial.
+I saved the withdrawal checks because the /24 was supposed to keep working once I removed the /32. Looking up only the host address would have made that distinction easy to miss.

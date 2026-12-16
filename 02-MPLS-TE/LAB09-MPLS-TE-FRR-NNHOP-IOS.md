@@ -1,6 +1,6 @@
 # LAB 09 — RSVP-TE Fast Reroute (NNHOP)
 
-**My goal:** protect R1's primary RSVP-TE LSP through **R3** with a local backup through **R2**, then observe failure and recovery.
+My first long ping gave me 122 replies out of 154, and FRR still showed **Ready**. I needed a better way to tell whether R1 had actually used the NNHOP bypass through R2 when the primary path through R3 failed.
 
 ## My topology
 
@@ -58,9 +58,9 @@ show ip route 4.4.4.4
 traceroute 4.4.4.4
 ```
 
-## What I learned
+## How I knew the bypass carried traffic
 
-**FRR repairs MPLS forwarding locally without necessarily changing the IP route shown in the RIB.** The R1 route could still resolve via Tunnel100 while the protected LSP used a bypass.
+I could keep seeing Tunnel100 in the IP routing table even when the bypass carried traffic. The FRR state and the backup counters were the checks that let me follow the repair.
 
 **Limit:** I demonstrated Ready → Active → Ready and backup traffic, **not** a measured sub-50-ms switchover. I did not prove hitless recovery. Running/startup snapshots matched; the pending config-register change was not reboot-tested.
 

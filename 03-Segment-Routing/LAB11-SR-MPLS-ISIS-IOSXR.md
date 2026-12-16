@@ -1,6 +1,6 @@
 # LAB 11 — SR-MPLS Fundamentals with Two IOS XRv
 
-**My goal:** verify whether **IOS XRv classic 6.3.1** can distribute Segment Routing SIDs and install MPLS forwarding entries, using just two routers.
+I started Segment Routing with just two classic IOS XRv 6.3.1 routers. I followed each loopback’s Prefix-SID from IS-IS into the LFIB. On XR1 the Prefix-SID counter went from 520 to 1,560 bytes, while both Adj-SID counters stayed at zero.
 
 ## My topology
 
@@ -57,9 +57,11 @@ show mpls forwarding
 ping 2.2.2.2 source 1.1.1.1
 ```
 
-## What I learned
+## What I could test with one link
 
-**I confirmed both SID advertisement and LFIB programming on classic XRv.** I did not confuse that with a multi-hop SR-TE test: two routers on one link cannot show alternative path steering. The pings prove IP connectivity, not that those ICMP packets carried a particular SR label.
+With one link I could check the SID advertisement and the LFIB. To see XR1 make a different forwarding choice, I needed a second link.
+
+I verified SID advertisement and LFIB programming on classic XRv. The ping confirmed IP reachability. I didn’t capture the ICMP packets to check their labels.
 
 **Limit:** no tested SR-TE policy, segment stack, TI-LFA, explicit Adj-SID packet forwarding or reboot persistence.
 

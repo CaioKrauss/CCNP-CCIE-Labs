@@ -1,6 +1,6 @@
 # LAB 02 — PIM-SSM and IGMPv3
 
-**My goal:** let each receiver choose **both a source and a group** instead of joining any source for the same group.
+In the first lab, CE2 joined a group. This time I gave CE2 and CE3 the same group, `232.1.1.1`, and asked each one for a different source. I checked PE2 and PE3 side by side to see which source each router installed.
 
 ![My multicast topology](topology/multicast-eve-ng.png)
 
@@ -26,7 +26,9 @@ ip igmp join-group 232.1.1.1 source 10.0.1.1
 - PE2's packet counter increased **26 → 28**, with **0 RPF failures**.
 - CE2 showed a null OIL because it was the local test receiver.
 
-## What I learned
+## What I checked on each receiver
+
+The source address was the detail that mattered here. CE2 and CE3 joined the same group but asked for different channels. I could follow PE2’s counter from 26 to 28.
 
 **SSM joins the source directly; it does not need an RP or a PIM Register.** The source IP must match the receiver's IGMPv3 request. A T flag here does not mean ASM switched from an RP tree.
 

@@ -1,6 +1,6 @@
 # LAB 01 — MPLS L3VPN with IOS and IOS XR
 
-**My goal:** check whether two customer sites could communicate over an MPLS core without putting customer routes in the global provider table.
+I started with an existing CUST-A service. I wanted to follow the two customer loopbacks across the MPLS core and check where those routes appeared. I left the configuration alone and worked from the CE routing tables back through VPNv4 and the forwarding labels.
 
 ![My original MPLS topology](topology/mpls-eve-ng.png)
 
@@ -59,9 +59,9 @@ show route vrf CUST-A
 show mpls forwarding
 ```
 
-## What I learned
+## Where I looked for the customer routes
 
-**A working BGP session does not prove a working VPN.** I checked the CE routes, VPNv4 import, transport labels and traffic in **both directions**. The customer routes were absent from the collected global tables, as expected.
+The check I wanted at the end was simple. I could ping between the CE loopbacks, but I couldn’t find those customer routes in the collected global tables. I needed both results to understand what the VRF was doing.
 
 **Limit:** I tested only CUST-A, not customer B, inter-VRF isolation, MTU or fault recovery. Running/startup matched on the collected IOS devices; XR1 had commit history, but I did not test persistence after a reboot.
 

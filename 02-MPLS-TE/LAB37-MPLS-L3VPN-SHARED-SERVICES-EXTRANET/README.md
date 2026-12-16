@@ -1,6 +1,6 @@
 # LAB 37 — MPLS L3VPN Shared Services / Extranet
 
-Both customers reached the shared service on XR2. Neither customer reached the other customer's loopback. The VRF routing tables show which routes crossed each boundary.
+I wanted R1 and R2 to reach the same service on XR2 without learning each other’s loopbacks. Both got 10/10 to the service and 0/5 to the other customer. I went back to the three VRF tables to see how the service could reply to both sites while the customer routes stayed separate.
 
 ```text
 R1 (10.37.1.1/32) -- VLAN 370 -- XR1 [LAB37-A] == MP-BGP VPNv4 == XR2 [LAB37-SVC] Loopback37
@@ -16,7 +16,7 @@ R2 (10.37.2.2/32) -- VLAN 371 -------------------------------- XR2 [LAB37-B]
 | XR2 / LAB37-B | 65000:372 | 65000:372 | 65000:373 |
 | XR2 / LAB37-SVC | 65000:373 | 65000:373 | 65000:371, 65000:372 |
 
-The RD distinguishes VPNv4 routes. RTs select the routes imported into each VRF. The XR1 and XR2 running configurations confirm all three VRFs’ import and export RTs. The [original PE outputs](outputs/pe-vpnv4-vrf.txt) show RDs and installed paths, without detailed RT attributes.
+I checked the RDs in [the original PE outputs](outputs/pe-vpnv4-vrf.txt) and the import and export RTs in the later XR configs. The RD let me identify each VPNv4 route. The import RTs explained why the service appeared in both customer tables.
 
 - **A → service** — XR1 learns 10.37.100.100/32 under RD 65000:373 and imports it into LAB37-A via 2.2.2.2. There is no 10.37.2.2/32 in A.
 - **B → service** — XR2 imports the same /32 into LAB37-B locally. The RIB names Loopback37 and `nexthop in vrf LAB37-SVC`. There is no 10.37.1.1/32 in B, even though XR2 sees it in VPNv4.
@@ -31,13 +31,13 @@ The RD distinguishes VPNv4 routes. RTs select the routes imported into each VRF.
 | R1 · 10.37.1.1 | 10.37.2.2 | 0/5 | — |
 | R2 · 10.37.2.2 | 10.37.1.1 | 0/5 | — |
 
-[Original R1 and R2 pings](outputs/ce-pings.txt). The CE configs have a static route to the service via 10.37.13.2 and 10.37.24.1 respectively, with no corresponding static route to the opposite loopback. The failed pings establish observed ICMP isolation for these endpoints. They cannot locate the drop by themselves. The VRF tables independently confirm selective import.
+I kept the [original R1 and R2 pings](outputs/ce-pings.txt) alongside the VRF tables. R1 had a static route to the service via 10.37.13.2 and R2 via 10.37.24.1. Neither CE had a matching static route to the other loopback. The failed pings showed isolation for these endpoints, but they couldn’t tell me where the packets stopped. I checked the VRFs separately to verify selective import.
 
 ## Evidence and backup dates
 
-The original test CLI came from the user's *Análise BGP LU* session. PE clocks show 2026-12-16 05:48:34–05:48:47 UTC. The CE ping excerpts have no device timestamps. These tests were not rerun during backup collection.
+The original test CLI came from my *Análise BGP LU* session. PE clocks show 2026-12-16 05:48:34–05:48:47 UTC. The CE ping excerpts have no device timestamps. These tests were not rerun during backup collection.
 
-EVE-NG collection on **2026-12-16** (São Paulo, UTC−03:00). Each complete configuration was read twice after `terminal length 0`. Both copies matched before sanitization. Header, hostname, final `end` and EXEC prompt were checked. No router configuration changes, saves, commits or reloads.
+I collected the four configurations on **16 December 2026** in São Paulo (UTC−03:00). Each complete configuration was read twice after `terminal length 0`. Both copies matched before sanitization. Header, hostname, final `end` and EXEC prompt were checked. No router configuration changes, saves, commits or reloads.
 
 | Device | Collection window (local) | Lines |
 | --- | --- | ---: |

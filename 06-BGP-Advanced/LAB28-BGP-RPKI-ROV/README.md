@@ -1,6 +1,6 @@
 # LAB 28 — BGP RPKI Route Origin Validation
 
-**Result: AS65101 origin Valid on XR1; AS65102 origin Invalid on XR2; LAB28-RPKI-IN removed the invalid path and preserved the path through XR1 while the eBGP session remained Established.** This is LAB28 RPKI/ROV. BGP PIC was removed from the proposed sequence and is not republished as LAB28.
+I used two origins for the same prefix. XR1 marked the path from AS65101 **Valid** and XR2 marked the one from AS65102 **Invalid**. I then applied `LAB28-RPKI-IN` on XR2 and checked what stayed in the table. The invalid path disappeared, the route through XR1 remained and the eBGP session stayed up.
 
 ## Purpose and operation
 
@@ -29,7 +29,7 @@ router bgp 65000
  rpki route 198.51.100.0/24 max 24 origin 65101
 ```
 
-The user pasted this line in XR1's complete BGP section and in XR2's `show running-config router bgp 65000 | include rpki` output. Current snapshots confirm both. Max24 authorizes the /24 for AS65101; it does not authorize the same /24 originated by AS65102.
+I found this line in XR1's complete BGP section and in XR2's `show running-config router bgp 65000 | include rpki` output. Current snapshots confirm both. Max24 authorizes the /24 for AS65101; it does not authorize the same /24 originated by AS65102.
 
 The [complete historical XR1 BGP section](configs/XR1-bgp-historical.txt) is preserved verbatim: router-id, RPKI, multipath-relax, additional-paths/LAB19-ADDPATH, network203.0.113.24/32, LAB23-ALLOC, IPv4/vpnv4/EVPN/FlowSpec AFs, neighbors 2.2.2.2 and 10.0.13.1, and SRTE-LAB/INTER-AS-LAB VRFs. **This is the complete pasted router bgp section, not a complete device show running-config.** External policy definitions are not included in that command; the current snapshot provides additional context.
 
@@ -96,10 +96,10 @@ The last two commands are for R2 IOS. First confirm advertisements and eBGP poli
 
 Primary source: [BGP LU analysis conversation](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). Message IDs in outputs provide traceability; conversation access depends on the account. Documented on 2026-12-06.
 
-- [Complete historical CLI for this lab](outputs/historical-cli.txt): sanitized user-pasted messages only.
+- [Complete historical CLI for this lab](outputs/historical-cli.txt): sanitized CLI excerpts from my session.
 - [Structured message index](outputs/source-index.json).
 - [Configurations and temporal coverage](configs/README.md).
 - [Four complete current running-configs and diagnostics](../../09-Automation/snapshots/LAB27-29-2026-12-06/).
 - [Reconstructed procedure, not show run](RECONSTRUCAO.md).
 
-No previous assistant response was treated as collected output. Previously suggested commands are described as applied only when supported by CLI, current configuration or an explicit report, with provenance identified.
+The check I’ll repeat next time is the prefix detail after applying the policy. Seeing Invalid told me how XR2 classified the origin. Seeing one remaining path via XR1 told me what the policy actually did.

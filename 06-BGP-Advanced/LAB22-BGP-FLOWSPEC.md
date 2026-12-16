@@ -1,12 +1,12 @@
 # LAB 22 — BGP FlowSpec
 
-## Result and evidence limits
+## What I could verify
 
-**Control plane validated. Data-plane drop NOT demonstrated. Local installation is unsupported on the tested XRv 6.3.1 image.**
+After blackholing a whole /32 in LAB 21, I wanted to narrow the match to UDP port 53. XR2 received the FlowSpec rule, but the tested XRv 6.3.1 image rejected local installation. I verified the control plane and couldn’t demonstrate a packet drop.
 
 I validated an IPv4 FlowSpec rule originated by XR1 and received by XR2 in AS65000: destination **198.51.100.77/32**, protocol **UDP (17)**, destination port **53**, action **Traffic-rate: 0 bps**.
 
-The original user CLI is preserved separately from a fresh collection on **2026-11-30, approximately 01:03–01:05 America/Sao_Paulo**. Router CLI timestamps remain in UTC. Four current running-configs were collected, reviewed and persistence verified. No FlowSpec rule was changed and the failed local-install operation was not repeated.
+The original CLI is preserved separately from a fresh collection on **2026-11-30, approximately 01:03–01:05 America/Sao_Paulo**. Router CLI timestamps remain in UTC. Four current running-configs were collected, reviewed and persistence verified. No FlowSpec rule was changed and the failed local-install operation was not repeated.
 
 ## Topology and actual configuration
 
@@ -40,7 +40,7 @@ Both XRs configure IPv4 FlowSpec globally in BGP and under their mutual neighbor
 
 | Check | Real evidence | Conclusion |
 |---|---|---|
-| AF negotiation, both XRs | Address family IPv4 Flowspec: advertised and received | Negotiated; fresh neighbor outputs independently confirm the user's report |
+| AF negotiation, both XRs | Address family IPv4 Flowspec: advertised and received | Negotiated; fresh neighbor outputs independently confirm my notes |
 | XR1 BGP | `*> Dest:198.51.100.77/32,Proto:=17,DPort:=53/96` | Locally originated valid/best rule |
 | XR1 FlowSpec | `Actions      :Traffic-rate: 0 bps  (policy.1.LAB22-FS-DROP.LAB22-UDP53)` | Action generated |
 | XR1 neighbor | FlowSpec Prefix advertised 1 | Advertisement confirmed in fresh collection |
@@ -56,15 +56,15 @@ The XR1 St/PfxRcd value 0 counts received routes; it does not contradict its adv
 
 ### XR1 first policy attempt
 
-The user reports the first policy-map attempt failed with:
+My first attempt to create the policy-map returned this error.
 
 ```text
 policy-lib resource not available Null-object
 ```
 
-After creating the class-map and policy-map separately, the service-policy association worked, as reported by the user. The retrieved history includes the subsequent “foi” confirmation and the successful XR1 CLI; the earlier full failed policy-map transcript was not returned (no older cursor was available). Its error and sequence are preserved as **user-reported history**, not a fabricated complete CLI output. The fresh running-config independently confirms the final objects and association. No root cause beyond the observed/reported behavior is asserted.
+I created the class-map and policy-map separately and then attached the service policy. My saved XR1 output and the later running config confirm the association. I recorded the first error in my notes, but I don’t have the complete failed session or enough evidence to identify the cause.
 
-### XR2 local installation rejection — original user CLI
+### XR2 local installation rejection — original CLI
 
 ```text
 flowspec
@@ -93,6 +93,6 @@ The original session still showed uncommitted changes. If that failed candidate 
 
 ## Sources
 
-- [Original conversation](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): user CLI messages, IDs preserved in historical-user-cli.json.
-- Current user request: earlier XR1 error and separate-object recovery sequence.
+- [Original conversation](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): original CLI messages, IDs preserved in historical-user-cli.json.
+- My notes from the first XR1 error and the retry with separate objects.
 - Fresh device collection: XR1/XR2/R1/R2 snapshots, command transcripts and persistence responses in the linked evidence directory.

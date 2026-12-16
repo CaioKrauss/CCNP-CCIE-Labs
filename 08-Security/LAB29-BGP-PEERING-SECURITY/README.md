@@ -1,6 +1,6 @@
 # LAB 29 — BGP Peering Security
 
-**Result: Maximum-Prefix triggered CEASE; peering recovered with limit10/75; TTL Security and MD5 configured on both peers; final session Established.** The LAB28 RPKI policy remained attached. Cleartext passwords and stored MD5 authentication values were removed from all published files.
+I kept the RPKI policy from LAB 28 on XR2 and worked on the peering with R2. First I triggered a Maximum-Prefix CEASE. I brought the session back with a limit of 10 prefixes and a 75% warning threshold, then checked TTL Security and TCP MD5 on both ends. The final session was Established. I removed the authentication values from the published files.
 
 ## Topology and addressing
 
@@ -45,7 +45,7 @@ Error Code: maximum number of prefixes reached
 
 ## 2. Recovery
 
-R2 announcements for `203.0.113.101/32`, `.102/32` and `.103/32` and their corresponding Null0 static routes were removed; XR2 changed to `maximum-prefix 10 75`. Cleanup was reported by the user in this request and instructed in the history; **literal R2 command execution was not pasted**. The current snapshot confirms those three announcements/static routes are absent. Later XR2 output confirms maximum10 and Established.
+I removed the three R2 announcements for `203.0.113.101/32`, `.102/32` and `.103/32` and their Null0 routes. I didn’t save the actual removal commands. I checked the later snapshot for all three and confirmed they were absent. On XR2 I verified `maximum-prefix 10 75` and the Established state.
 
 The generation/cleanup procedure is in [RECONSTRUCAO.md](RECONSTRUCAO.md), explicitly labeled as a reconstruction. History records later administrative resets; do not confuse the latest reset after `clear bgp` with the first CEASE caused by excessive prefixes.
 
@@ -67,7 +67,7 @@ Historical `show bgp neighbors 10.0.24.2` output shows `TTL security is configur
 
 ## 4. TCP MD5 and transient BADAUTH
 
-The user pasted filtered running-config outputs from both peers. Published lines preserve commands while removing authentication material:
+I compared the filtered running configs on both peers. I’ve masked the authentication values below.
 
 ```text
 ! R2 — historical
@@ -122,10 +122,10 @@ Use XR2 for the first two commands and R2 for the others. Interpret configuratio
 
 Primary source: [BGP LU analysis conversation](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). Message IDs in outputs provide traceability; conversation access depends on the account. Documented on 2026-12-06.
 
-- [Complete historical CLI for this lab](outputs/historical-cli.txt): sanitized user-pasted messages only.
+- [Complete historical CLI for this lab](outputs/historical-cli.txt): sanitized CLI excerpts from my session.
 - [Structured message index](outputs/source-index.json).
 - [Configurations and temporal coverage](configs/README.md).
 - [Four complete current running-configs and diagnostics](../../09-Automation/snapshots/LAB27-29-2026-12-06/).
 - [Reconstructed procedure, not show run](RECONSTRUCAO.md).
 
-No previous assistant response was treated as collected output. Previously suggested commands are described as applied only when supported by CLI, current configuration or an explicit report, with provenance identified.
+I kept the initial CEASE and the later resets separate in my notes. If I’d only looked at the most recent reset, I’d have missed the original prefix-limit event.

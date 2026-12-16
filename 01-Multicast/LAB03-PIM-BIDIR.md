@@ -1,6 +1,6 @@
 # LAB 03 — Bidirectional PIM (BIDIR)
 
-**My goal:** send traffic from multiple sources over a shared multicast tree for **239.2.2.2**, using RP address **10.255.0.2** on RR-P.
+I used CE1 and CE3 as senders for `239.2.2.2`. With BIDIR, I wanted to see how both sources could use the same tree toward RR-P (`10.255.0.2`). The part that made it click for me was checking the DF election on both sides of PE2.
 
 ![My multicast topology](topology/multicast-eve-ng.png)
 
@@ -24,7 +24,9 @@ I kept PIM and unicast reachability on the participating interfaces. I tested so
 - The RP-tree packet counter rose **14 → 15 → 17**.
 - The display showed **source count 0** while shared-tree counters increased.
 
-## What I learned
+## Why I kept the shared-tree counters
+
+The output that stood out to me was `source count 0` while the counter went from 14 to 17. Once I looked at the shared tree and the DF on each link, those two numbers made sense together.
 
 **BIDIR uses one shared `(*,G)` tree for multiple senders.** DF election controls who forwards toward the RP on each link. Unlike ASM's source-specific behavior, BIDIR does not rely on per-source SPT state or PIM Register.
 

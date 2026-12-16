@@ -1,8 +1,8 @@
 # LAB 17 — BGP Multipath / ECMP and Failover
 
-**My goal:** use two BGP paths for 198.51.100.0/24, observe recovery after a peering failure, and distinguish Multipath from ADD-PATH.
+I kept the same prefix from LAB 16 and looked at both paths on XR1. This time I wanted to see whether both made it into the routing table as multipath and what I could verify about failover. I compared that with the way ADD-PATH advertises routes to a peer.
 
-**Result:** XR1's recovered output at **05:34:22 UTC on 2026-11-17** shows two BGP paths and two RIB descriptors marked multipath. The conversation reports the failover test as completed; only the restored-state CLI was retrievable. Traffic distribution, failure-stage behavior and convergence time remain undocumented.
+At 05:34:22 UTC on 17 November 2026 I recorded two BGP paths and two multipath descriptors on XR1. My notes say I completed the failover test. The CLI I have is from after recovery, so I can’t measure convergence or reconstruct the failure interval.
 
 ## My topology
 
@@ -30,7 +30,7 @@ XR2 applies `EBGP-R2-ECMP-IN` inbound from 10.0.24.2 and sets LOCAL_PREF 200 for
 
 ## What I observed
 
-| Check | My real result |
+| Check | What I saw |
 |---|---|
 | Sessions | XR1 peers 2.2.2.2 (AS 65000) and 10.0.13.1 (AS 65101) have numeric received-prefix counts: 2 and 1 |
 | Prefix | 198.51.100.0/24: 2 available paths; best #2 |
@@ -50,7 +50,9 @@ show bgp ipv4 unicast 198.51.100.0/24
 show route 198.51.100.0/24
 ```
 
-## What I learned
+## What I still need to check in CEF
+
+I could count two paths in BGP and see two multipath descriptors in the RIB. To find out how traffic was split, I’d need the CEF entries and counters for more than one flow.
 
 - **Multipath/ECMP** enables multiple eligible forwarding paths. Two BGP paths alone do not prove ECMP; this capture additionally shows both RIB descriptors marked multipath. CEF and traffic evidence are still needed to document actual distribution.
 - **ADD-PATH** advertises multiple paths for the same prefix when negotiated and selected by policy. It does not require Multipath; Multipath does not require ADD-PATH when the router already knows the paths. Default best-path advertisement remains subject to BGP export and loop-prevention rules.

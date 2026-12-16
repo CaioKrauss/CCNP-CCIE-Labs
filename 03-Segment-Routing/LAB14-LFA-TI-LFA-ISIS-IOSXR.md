@@ -1,8 +1,8 @@
 # LAB 14 — LFA / TI-LFA with IS-IS
 
-**My goal:** protect the preferred XR1-to-XR2 path and compare repair behavior with the alternative link.
+I reused the two XR links from my SR-TE lab. This time I wanted to know which repair XR1 would use if the primary link failed. The distinction I needed to make was between an ordinary local LFA and a TI-LFA repair.
 
-**Result documented here:** partial evidence — per-prefix FRR and TI-LFA configuration is present on XR1. Repair installation, activation and measured convergence are not recoverable from the available chat excerpts.
+I could verify the FRR configuration on XR1. My notes describe Local-LFA taking over, but I don’t have the original repair output to identify the mechanism independently.
 
 ## My topology
 
@@ -34,19 +34,19 @@ The collected XR2 configuration has no corresponding FRR directives. This snapsh
 | Failure, repair and recovery | Historical test output unavailable |
 | Loss / convergence time | No measured result available |
 
-## What I learned
+## What I’d capture before a failure
 
-Enabling FRR is one step; a programmed repair and its behavior during a failure require separate evidence. The final configuration alone cannot establish whether an earlier repair used LFA or TI-LFA.
+For the next run I want the repair details before I shut the primary link. Once the link is back up, the running config alone won’t tell me which backup handled the traffic.
 
 **Limit:** “partial evidence” is a documentation status, not a claim that the test failed. I have not assigned a sub-50-ms result, a repair stack, or a success rate without the original outputs.
 
 **Evidence:** [Shared XR configs](configs/LABS12-16-2026-11-17/README.md) · [Collection and coverage](evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).
 
-**Snapshot status (2026-11-17 update):** the linked 05:23 UTC backup is historical, not a verified final/current restore point. Updated running-configs are requested; missing intermediate operational evidence remains pending.
+I kept the 05:23 UTC snapshot from 17 November 2026 for reference. It captures one point in the session and leaves the intermediate states open.
 
-## Retrospective conversation cross-check (2026-12-07)
+## What I found in my notes on 7 December 2026
 
 A recovered **prior assistant summary** from 2026-11-17 reported a Local-LFA fallback after shutting the primary `Gi0/0/0/0`, with forwarding switching to `Gi0/0/0/2`. A long ping was summarized as **91% success, with nine packets lost**. The conversation later explicitly reconfirmed that the IS-IS reroute lab had already been performed.
 
-**Evidence classification:** retrospective summary and user confirmation, **not newly recovered original CLI**. This supports treating the Local-LFA failover exercise as already performed rather than scheduling an identical lab again. It does **not** prove sub-50-ms convergence, exact failover duration, or that the repair was specifically TI-LFA rather than ordinary LFA. The only unresolved technical distinction is proof of TI-LFA-specific repair, should the topology and image support a meaningful test.
+I confirmed later that I had run this exercise. The numbers come from a summary. I can’t use them to claim sub-50-ms recovery or establish that TI-LFA handled the failure.
 

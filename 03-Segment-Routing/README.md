@@ -1,5 +1,7 @@
 # My Segment Routing Labs
 
+I started with two XRs and one link. I added LDP edges to test the mapping server, then used a second core link to look at steering and local repair. The second link gave me a way to check which path traffic actually took.
+
 ## LAB 11 — SR-MPLS with two IOS XRv
 
 I used **two classic IOS XRv 6.3.1** routers to test IS-IS SR-MPLS fundamentals.

@@ -1,8 +1,8 @@
 # LAB 16 — Advanced BGP Policy and Best Path
 
-**My goal:** compare BGP attributes and observe how a policy on XR1 changes the route selected by XR2.
+I followed `198.51.100.0/24` from R1 through XR1 to XR2. The interesting part was the point where I could already see the community, but LOCAL_PREF was still 100. That gave me a way to check what the policy on XR1 actually changed.
 
-**Result:** the retrieved CLI validates community reception, LOCAL_PREF 200, propagation through iBGP and the final RIB choices. A MED test state is also preserved. Earlier AS-PATH prepending and MED before/after steps are reported in the chat summary but their raw outputs were not returned.
+I can verify the community, LOCAL_PREF 200, iBGP propagation and the final RIB choices. I saved one MED state. I only have a summary of the earlier prepending and MED changes, so I can’t compare every step from raw output.
 
 ## My topology
 
@@ -35,7 +35,7 @@ This policy is applied inbound to neighbor 10.0.13.1 in IPv4 unicast. The active
 
 All times below are UTC on 2026-11-17.
 
-| Capture | My real result |
+| Capture | What I saw |
 |---|---|
 | XR1 05:16:32 | Two paths, equal LOCAL_PREF 100; AS 65102 via iBGP has MED 0 and is best; AS 65101 via eBGP has MED 500 |
 | XR1 05:16:33 RIB | Internal BGP route via 2.2.2.2, distance 200, tag 65102 |
@@ -47,9 +47,9 @@ All times below are UTC on 2026-11-17.
 
 XR2 marks its AS 65102 path “Not advertised to any peer”; XR1 shows only one available path. Together these support the recorded best-path/path-hiding observation with ordinary iBGP. This was not a route-reflector test.
 
-## What I learned
+## From community to best path
 
-The community was visible before LOCAL_PREF changed. The later configuration and outputs show the policy translating it into LOCAL_PREF 200 and influencing XR2's selected route.
+I could see the community arrive before it had any effect on the best path. I needed to check the policy on XR1 and the resulting LOCAL_PREF on XR2 to connect the two.
 
 The chat attributes the earlier MED result to cross-AS MED comparison. The output preserves the resulting attributes and RIB choice, but the enabling command and baseline output are absent from the recovered evidence. The historical snapshot no longer includes `bgp bestpath med always`.
 

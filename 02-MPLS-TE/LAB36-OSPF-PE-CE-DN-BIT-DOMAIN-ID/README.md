@@ -1,6 +1,8 @@
 # LAB 36 — OSPF PE–CE, Domain-ID, DN Bit over MPLS L3VPN
 
-**Date:** 2026-12-08 (CLI device times UTC). **Result:** complete for OSPF PE–CE adjacency, VPNv4 OSPF route reconstruction, LSA Type 3/5 comparison, DN-bit marking, CE↔CE traffic and successful restoration. Tested with Cisco IOS 7200 on R1/R2 and IOS XRv 6.3.1 on XR1/XR2.
+I changed the OSPF Domain-ID on XR2 and watched the same prefix on R2 go from **O IA to O E2**. When I restored the original value, it came back as **O IA**. I followed the route through VPNv4 and the OSPF database to see what changed in the LSAs.
+
+I ran this on 8 December 2026 with Cisco 7200s at the edges and IOS XRv 6.3.1 on the PEs. Device times are UTC.
 
 ## Fixed topology
 
@@ -19,7 +21,7 @@ OSPF area 0; PE VRF LAB36-OSPF; BGP AS65000; VPNv4 RT65000:360
 XR1 VPNv4 RD65000:361; XR2 VPNv4 RD65000:362
 ```
 
-No routers were added. The existing 6VPE LAB32, selective import LAB35 and BGP RTC LAB34 were left out of this VRF.
+I reused the four routers and kept LAB36-OSPF separate from the 6VPE and selective import setup. I left the existing RTC configuration in place.
 
 ## Test sequence and evidence
 
@@ -43,19 +45,19 @@ No routers were added. The existing 6VPE LAB32, selective import LAB35 and BGP R
 - When the Domain-IDs differed, XR2 originated external Type-5 `10.36.1.1` and `10.36.13.0`, tagged `3489725928`. In the R2 output the old Type-3 was `MAXAGE(3605)` and marked for deletion. The test directly shows withdrawal/reorigination and restoration.
 - The route metric changed from interarea 3 to external type-2 metric 2. Compare OSPF *route types* rather than the numeric metric alone.
 
-## Source evidence and configuration provenance
+## My CLI and configuration notes
 
-- [Original user-provided CLI excerpts](outputs/CLI-USER-EXCERPTS.md) — original command text, date/time, and selected supporting output lines (omitted lines explicitly indicated), covering both failures and successes.
+- [My original CLI excerpts](outputs/CLI-USER-EXCERPTS.md) — original command text, date/time, and selected supporting output lines (omitted lines explicitly indicated), covering both failures and successes.
 - [Incremental configuration and fixes](configs/INCREMENTAL-CONFIG.md) — proposed commands and changes that were verified through operational state, clearly separated from full collected running-configs.
-- No `show running-config` full snapshot was pasted for R1, XR1, XR2, R2 **after LAB36**. Earlier [LAB34 backups](../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) precede LAB36 and **must not** be represented as LAB36 backups.
-- No full OSPF LSDB for both states on every router, no packet capture and no deliberate loop topology; do not claim those validations.
+- I kept the [LAB34 backups](../../06-BGP-Advanced/LAB34-BGP-RTC/configs/current-2026-12-08/) separate because they predate this experiment.
+- I didn’t capture every router’s full LSDB in both states, take a packet capture or deliberately create a loop.
 
-## Conclusion
+## What I checked after restoring the Domain-ID
 
-**LAB36 operational objectives met and rollback confirmed by R2 route/LSDB and post-rollback 10/10 ping.** Startup persistence and exact historical end-state backups remain unverified. A later full running snapshot is now available below.
+I checked the rollback on R2. The route was back to O IA, the database showed a Type 3 again and the ping returned 10/10. I didn’t check startup persistence. I collected the full running configs later.
 
-## Current shared-environment snapshot — 2026-12-08
+## What I backed up on 8 December 2026
 
-[Complete sanitized running-configs for R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) were collected live via EVE-NG Telnet on **2026-12-08, 04:13:58–04:14:08 America/Sao_Paulo (07:13:58–07:14:08 UTC)**. This is one shared snapshot referenced by LABs 34, 35 and 36, not the exact historical end state of any individual lab. Earlier snapshots and original CLI evidence are preserved.
+I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 34–36. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
 
-Each device was collected with `terminal length 0`; hostname, configuration header, final `end`, expected EXEC prompt and two identical consecutive captures were checked. Secrets were sanitized before publication. No configuration, commit, save or reload was performed on the routers. This records running state only; startup persistence and operational tests were not revalidated.
+With `terminal length 0`, two reads matched on each router. I checked the hostname, header, final `end` and EXEC prompt and masked credentials before publication. The collection was read-only. I didn’t check startup persistence or repeat the tests.

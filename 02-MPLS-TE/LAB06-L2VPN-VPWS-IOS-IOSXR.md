@@ -1,6 +1,6 @@
 # LAB 06 — VPWS over MPLS (Ethernet Pseudowire)
 
-**My goal:** connect two CEs on the same Ethernet subnet using an LDP-signaled pseudowire (VC **100**).
+I used VC 100 to put two CEs on the same Ethernet subnet. While checking the path, I found R2’s core interface running at 10 Mb/s half-duplex. I corrected that before the final test, then checked ARP, pings in both directions and the pseudowire counters.
 
 ## My topology
 
@@ -61,9 +61,9 @@ show mpls forwarding-table
 show ip arp
 ```
 
-## What I learned
+## How I checked Ethernet delivery
 
-**PW UP means signaling is up, not necessarily that Ethernet frames pass.** I only considered the service validated after ARP resolution, bidirectional ping and VC counter changes.
+I stopped treating `UP` as the last step of a pseudowire test. I wanted to see ARP resolve at the edges and the VC counters move when I sent traffic.
 
 **Limit:** R1/R2/R3 startup snapshots were verified; CE running configs were collected without startup persistence checks. XRv's cause remains unproven.
 

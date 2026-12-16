@@ -1,6 +1,6 @@
 # LAB 10 — Dynamic CSPF, Affinity and RSVP-TE Preemption
 
-**My goal:** see how RSVP-TE chooses a path using cost, available bandwidth, administrative groups and LSP priority.
+I kept the four-router topology and let CSPF choose the path. R2 had the lower cost, so I cut its reservable bandwidth below what Tunnel100 needed. Once I saw the tunnel move to R3, I tested affinity and preemption separately.
 
 ## My topology
 
@@ -45,7 +45,9 @@ preempted on Fa1/0 Reason: insufficient resources
 
 **Priority 0 is highest; 7 is lowest.** I initially had an affinity mismatch on Tunnel200, corrected it and then repeated the preemption to capture the syslog.
 
-## What I learned
+## Why R3 won twice
+
+I could make the same tunnel pick R3 for two different reasons. In one run R2 lacked reservable bandwidth. In the other, the affinity excluded it. I had to look at the constraint I’d changed to explain the path.
 
 - **CSPF:** picks a feasible path, not simply the shortest IGP path.
 - **Bandwidth:** RSVP admission uses reservable capacity, not physical link speed.

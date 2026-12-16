@@ -1,6 +1,8 @@
 # LAB 24 — Inter-AS MPLS L3VPN: Options A, B and adapted C
 
-I used the existing R1–XR1–XR2–R2 lab to compare a VRF interconnect, VPNv4 exchange at the AS border, and direct VPNv4 peering between the edge PEs. Historical CLI confirms successful Option A traffic and bidirectional Option B and adapted Option C traffic. The final working C transport uses shared IS-IS, LDP and SR-MPLS/SRMS; **classic inter-AS Option C with an independently validated BGP-LU transport was not achieved**.
+I kept R1, XR1, XR2 and R2 in place and changed what crossed the AS boundary. With Option A I handed off traffic between VRFs. With Option B I exchanged VPNv4 routes at the border. For my last test I moved VPNv4 peering to the edge PEs.
+
+I got traffic through with Option A and verified both directions with B and my adapted C setup. I’m calling it **adapted C** because I used shared IS-IS, LDP and SR-MPLS/SRMS for transport. I didn’t validate classic Option C with inter-AS BGP-LU.
 
 Documented on 2026-12-01 (America/Sao_Paulo). Router timestamps below are the original UTC timestamps; clock accuracy was not audited. The original conversation is [BGP LU analysis](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). The [Portuguese revision notebook](https://app.notion.com/p/42901f76d928812b931fd8ba3a9fa6c9) contains the same conclusions.
 
@@ -8,7 +10,7 @@ Documented on 2026-12-01 (America/Sao_Paulo). Router timestamps below are the or
 
 - [Four full running-configs and two IOS startup-configs](configs/), collected live after the historical tests.
 - [Live CLI, persistence checks, startup differences and collection manifest](evidence/).
-- [Historical test excerpts](HISTORICAL-EVIDENCE.md), transcribed from user-supplied CLI, rather than an assistant's success summary.
+- [Historical test excerpts](HISTORICAL-EVIDENCE.md), transcribed from my saved CLI, rather than an assistant's success summary.
 - [Detailed documentation](DOCUMENTACAO-PT.md).
 
 The snapshots retain settings from earlier labs. They represent the **combined final state**, not clean per-phase templates. No routing configuration, write memory, commit, failure injection or new ping test was executed during this collection. Terminal length/width were adjusted for capture. Configuration present in a snapshot is confirmed active configuration; it does not prove that every line was introduced in LAB 24. Historical configuration suggestions are only promoted to confirmed state when matching CLI or the collected configuration supports them.
@@ -94,7 +96,7 @@ router bgp 65101
 
 XR1 neighbor10.0.13.1 remote-as65101 has `address-family vpnv4 unicast` with PASS-ALL in/out. The existing R1–XR1 LDP session was Oper. A failed input concatenated two neighbor commands on one line; that parser error did not prove the IOS image lacked VPNv4 support. The active R1 interface snapshot contains both `mpls ip` and `mpls bgp forwarding`.
 
-### Failure 1: wrong next-hop toward XR2
+### My first failure — the wrong next hop toward XR2
 
 At 02:11:23 XR2's VRF CEF for 192.0.2.1/32 recursed through 10.0.13.1/32, unresolved, with label23 and drop forwarding. Pings failed in both directions; traceroute returned stars. XR1's advertisement still carried next-hop10.0.13.1 at 02:13:56. `next-hop-self` under IPv4 unicast did not affect the VPNv4 AF. The corrected hierarchy, confirmed in the live snapshot, is:
 
@@ -107,7 +109,7 @@ router bgp 65000
 
 XR2 then resolved the service through 1.1.1.1 with `{ImplNull 24018}`. That fixed one recursion, but traffic still failed (0/10 at 02:19); a working VPNv4 next-hop at XR2 was insufficient.
 
-### Failure 2: unresolved border peer on XR1
+### Why I checked the border peer on XR1 next
 
 At 02:21:42 XR1's service CEF still recursed through unresolved 10.0.13.1/32 with label23. XR2→XR1 global ping was already 5/5 and inter-router interfaces showed no errors. The case-specific correction was an explicit host route, confirmed in the final running-config:
 
@@ -192,7 +194,7 @@ This is a reconstruction from programmed forwarding entries, **not a packet capt
 
 All abbreviated service addresses are192.0.2.x. Passing ICMP establishes reachability at the recorded time, not throughput, convergence, maximum MTU, inter-VRF isolation or reboot persistence. No failover or maximum-size DF test was captured for LAB24.
 
-## Fresh collection and persistence findings
+## What I found when I compared the saved configs
 
 Four complete running-configs were captured on2026-12-01 around00:05–00:06 America/Sao_Paulo (XR output03:06UTC). Collection completeness was checked using hostname and terminal `end`. Original file hashes are in the manifest; published hashes are in SHA256SUMS. The initial full VPNv4 table responses were cut short by the console prompt detector on some devices. They are preserved as partial evidence; all four tables were recollected with strict hostname prompt matching in the separately timestamped `*-vpnv4-supplement.txt` files. Configuration snapshots were complete and were not affected.
 
@@ -218,7 +220,7 @@ The full running-config defines PASS-ALL only, but references these missing poli
 
 These are historical descriptions for review, not freshly restored configuration or proof that older labs remain operational. Earlier repository snapshots and Notion pages were preserved. Repairing this device drift is separate from collecting/documenting LAB24; no automatic policy recreation was attempted.
 
-## Validation commands for a future repetition
+## Checks I’ll run next time
 
 The captured commands and responses are in each device's live CLI file. The following checks are a reusable review sequence, **not a claim that all were rerun during collection**:
 
@@ -259,4 +261,4 @@ show configuration history alarm
 - Inspect route selection when an experimental BGP announcement competes with the established IGP/SR path.
 - Preserve historical failed tests and old snapshots; do not relabel a working adapted C experiment as classic C.
 
-The initial Notion draft only had the final five conversation turns. This revision replaces that retrieval limitation with recovered browser history and live configuration evidence, while retaining the explicit limits above.
+The part I’ll check first next time is next-hop reachability. I could exchange VPNv4 routes and still have a broken service if the receiving PE couldn’t resolve the transport path. That’s why I kept the failed attempts next to the working configurations.

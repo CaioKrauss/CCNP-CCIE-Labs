@@ -1,6 +1,6 @@
 # Network Security — Lab Results
 
-**Status:** A dedicated lab is documented below; the additional scenarios remain planned.
+I started with the eBGP session between XR2 and R2. I wanted to see the reset reason when I crossed the prefix limit and check how the session recovered after I added TTL security and MD5.
 
 ## What I want to test
 

@@ -1,10 +1,12 @@
 # LAB 26 — EVPN VPWS | IOS XR 6.3.1 in EVE-NG
 
-**Control plane validated; data plane not validated.** Historical evidence records BGP EVPN Established, received Route Type 1 and EVPN xconnect UP, but CE–CE pings had 0% success. Switching to LDP VPWS produced the same reported failure. The current collection confirms **LDP** xconnect UP on both PEs and zero L2VPN counters; it is not a fresh validation of the EVPN xconnect.
+I had an established EVPN session, a Type 1 route and an xconnect showing **UP**. The CEs still got **0%** on the ping test. I switched to LDP VPWS and got the same result.
+
+I could validate EVPN signaling. I couldn’t validate end-to-end forwarding. By the time I collected the later snapshots, both PEs were running LDP VPWS and the L2VPN counters were still at zero.
 
 Published on 2026-12-02, America/Sao_Paulo. Console collection took place between 22:56 and 22:57; devices recorded 2026-12-03, 01:56–01:57 UTC. Clocks were not audited.
 
-## Evidence scope and integrity
+## How I separated the EVPN and LDP tests
 
 Four complete `show running-config` outputs were collected directly from EVE-NG consoles, together with operational state and historical IOS XR commit changes. The active state was already the LDP test. No configuration changes, rollback, commit, startup-config save or reboot occurred during collection. Only terminal pagination/width adjustments and read-only commands.
 
@@ -147,7 +149,7 @@ l2vpn
     pw-class LAB26-LDP
 ```
 
-Operational state confirms a targeted LDP session between PE loopbacks. Changing signaling is not the same as changing the backbone's SR-MPLS transport. The user reported the same traffic failure after the switch; no new ping was performed during collection.
+Operational state confirms a targeted LDP session between PE loopbacks. Changing signaling is not the same as changing the backbone's SR-MPLS transport. I saw the same traffic failure after the switch; no new ping was performed during collection.
 
 ## Results and logs
 
@@ -157,7 +159,7 @@ Operational state confirms a targeted LDP session between PE loopbacks. Changing
 | Ping R1 → R2, 172.26.0.1 → 172.26.0.2 | 0% in historical test | [Original output: 0/5](evidence/chat-ping-r1.txt) |
 | ARP with 802.1Q VLAN 260 leaving R1 | Observed during historical troubleshooting | [Three original screenshots](#original-wireshark-screenshots) |
 | L2VPN counters in EVPN stage | AC and EVPN packets/bytes = 0 | [XR1 EVPN counters](evidence/chat-evpn-counters.txt) |
-| LDP test | Same failure reported | User response, translated: same thing |
+| LDP test | Same failure reported | My report after changing signaling |
 | Current LDP xconnect | UP; AC and PW UP on both | Newly collected CLI |
 | Current LDP labels | XR1 local 24017/remote 24011; inverse on XR2 | Newly collected CLI |
 | LDP AC/PW MTU | 1500; local and remote match | Newly collected CLI |
@@ -183,12 +185,12 @@ Selected excerpt: intervening lines were omitted; the CLI file preserves the ful
 
 Two initially attempted queries were not accepted: `show l2vpn forwarding xconnect detail location 0/0/CPU0` and `show interfaces Ethernet0/0.260` on the CEs. Error responses were preserved. The latter was corrected to `FastEthernet0/0.260` in the supplement. Syntax rejection is not proof that the feature is absent.
 
-## Troubleshooting 0% ping success
+## Where I looked when every ping failed
 
 1. **Source and destination:** R1 and R2 use 172.26.0.1/30 and 172.26.0.2/30 on VLAN260 subinterfaces. The historical command was `ping 172.26.0.2 source 172.26.0.1`.
-2. **Link and tag:** historical evidence records R1 transmitting ARP frames with 802.1Q VLAN260. This demonstrates transmission at the capture point, not delivery to R2. Images are published below. The user corrected the third screenshot's attribution; no image proves reception on XR2–R2.
+2. **Link and tag:** historical evidence records R1 transmitting ARP frames with 802.1Q VLAN260. This demonstrates transmission at the capture point, not delivery to R2. Images are published below. I corrected my attribution of the third screenshot; no image proves reception on XR2–R2.
 3. **EVPN control:** BGP session, RT1 and xconnect UP were recorded historically. Signaling UP does not guarantee frames traverse the service.
-4. **Forwarding:** missing ARP replies can prevent the CE from sending ICMP to the destination. The user reported no traffic on XR1–XR2 and later confirmed none on XR2–R2. A backbone capture filtered only for ARP/VLAN260 may hide MPLS-encapsulated frames; absence under that filter does not prove absence of MPLS on the wire. No PCAP is available to recheck filters. Zero L2VPN counters reinforce the need to check passage through the AC/PW, but a single snapshot does not demonstrate causality.
+4. **Forwarding:** missing ARP replies can prevent the CE from sending ICMP to the destination. I reported no traffic on XR1–XR2 and later confirmed none on XR2–R2. A backbone capture filtered only for ARP/VLAN260 may hide MPLS-encapsulated frames; absence under that filter does not prove absence of MPLS on the wire. No PCAP is available to recheck filters. Zero L2VPN counters reinforce the need to check passage through the AC/PW, but a single snapshot does not demonstrate causality.
 5. **LDP isolation test:** keeping VLAN, CEs and backbone unchanged, switching EVPN → LDP did not resolve the reported issue. Collection confirms LDP/AC/PW UP, matching MTUs and zero counters. This weakens an EVPN-signaling-only hypothesis without excluding shared platform, interface or transport problems.
 6. **Platform:** version 6.3.1 alone did not identify the family. Collection now provides `cisco IOS XRv Series`, `IOS XRv Chassis`, `PID: IOSXRV` and image `xrvr-os-mbi-6.3.1/mbixrvr-rp.vm` on both. The EVE-NG host template name and disk file have not been inspected.
 
@@ -198,7 +200,7 @@ Two initially attempted queries were not accepted: `show l2vpn forwarding xconne
 
 **Inference:** the observed behavior is consistent with the documented limitation. The reference describes the image in CML and does not independently certify the exact file used in EVE-NG. This remains the leading hypothesis, not exclusive proof of the cause in this environment. No comparison was performed on a platform with confirmed L2VPN support.
 
-## Completion criterion
+## What I still need to see before calling this complete
 
 **Control plane: validated in historical EVPN evidence and directly in the LDP collection. Data plane: not validated; connectivity failure reported.** This lab must not be presented as end-to-end working EVPN VPWS.
 
@@ -224,7 +226,7 @@ EtherType 0x8100, VLAN ID 260, priority 0, DEI 0 and ARP payload (0x0806), sourc
 
 ![Repeated ARP with arp and vlan.id 260 filter](images/03-arp-filtrado-vlan260.png)
 
-Visible filter: `arp && vlan.id == 260`. Repeated requests go from 172.26.0.1 to 172.26.0.2. After sending this image, the user clarified that the wrong capture had been sent and that no packets appeared in the 0/0/0/0 capture after pinging (translated summary). Thus this screenshot **does not prove arrival at XR2 or R2**. Subsequent statements about missing packets remain reports, not published raw captures.
+I used `arp && vlan.id == 260` and saw repeated requests from 172.26.0.1 for 172.26.0.2. I later realized I’d shared the wrong capture. I reported seeing no packets on 0/0/0/0 after the ping, but I don’t have that raw capture here. This screenshot can’t establish whether traffic reached XR2 or R2.
 
 ### Recovered troubleshooting sequence
 

@@ -1,6 +1,6 @@
 # LAB 07 — VPLS Bridge with a VPWS Spoke
 
-**My goal:** bridge **four CEs** in `192.168.100.0/24` using a CSR1000v and a remote Cisco 7200 pseudowire.
+After connecting two CEs with VPWS, I added a bridge domain on the CSR1000v. Three CEs were local and CE1 was behind the Cisco 7200 pseudowire. I wanted to see exactly where R1 learned each MAC before testing all 12 directions in `192.168.100.0/24`.
 
 ## My topology
 
@@ -41,9 +41,9 @@ interface FastEthernet0/0
 - R2 PW counters increased: receive **49 → 112**, send **122 → 191**; no observed drops.
 - Running/startup service configurations matched on all six nodes; CSR1000v certificates used different storage representations.
 
-## What I learned
+## Why I tested 12 directions
 
-**VPLS bridges MAC addresses across local Ethernet ports and pseudowires.** The remote CE1 is reached through the VPWS spoke, while the other CEs are directly attached to R1's bridge-domain.
+The MAC table told me which way each frame should leave R1. I then tested every CE as both sender and receiver. That’s why I recorded 12 directions for four CEs.
 
 ```cisco
 ! R1:

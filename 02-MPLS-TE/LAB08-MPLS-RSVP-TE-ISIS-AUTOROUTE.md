@@ -1,6 +1,6 @@
 # LAB 08 — RSVP-TE, Explicit Path and Autoroute
 
-**My goal:** build an RSVP-TE tunnel over a path different from the normal IS-IS shortest path, then verify local Autoroute and RSVP bandwidth reservation.
+IS-IS preferred R2. I wanted Tunnel100 to go through R3 while leaving the IGP topology alone. I checked the explicit path, then looked at R1’s CEF entry with Autoroute and the bandwidth reservation on R3.
 
 ## My topology
 
@@ -57,7 +57,9 @@ show ip route 4.4.4.4
 show ip cef 4.4.4.4 detail
 ```
 
-## What I learned
+## What the reservation told me
+
+The 5 Mbps reservation was visible in the TED. To test how much traffic actually got through, I’d need a separate throughput test.
 
 **RSVP-TE can choose a longer explicit path while IS-IS still prefers the shorter one.** Autoroute determines the head-end's local forwarding resolution. RSVP reserves signaling resources; it does **not** rate-limit packets or guarantee throughput by itself.
 

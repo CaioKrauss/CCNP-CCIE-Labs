@@ -1,6 +1,6 @@
 # My Network Automation Notes
 
-I use automation to collect configurations **consistently**, not to assume a successful connection means a complete capture.
+I started automating backups because I needed to compare the same routers across several labs. The tricky part was knowing whether I’d captured the entire response before moving on to the next command.
 
 ## Utility I already have
 

@@ -1,6 +1,6 @@
 # LAB 01 — PIM-SM / ASM
 
-**My goal:** understand how a receiver joins group **239.1.1.1** through a static RP (**RR-P, 10.255.0.1**).
+I started with one receiver and one group. When CE2 joined `239.1.1.1`, I followed the join back through PE2 to the static RP on RR-P (`10.255.0.1`). I wanted to see where the source first appeared in the multicast table.
 
 ![My multicast topology](topology/multicast-eve-ng.png)
 
@@ -26,7 +26,9 @@ ip igmp join-group 239.1.1.1
 - **Source state:** I also saw `(10.255.0.11,239.1.1.1)` with the IOS **T** flag (SPT indication).
 - **RPF:** I checked the path back toward CE1; CE1 used different source addresses in different captures.
 
-## What I learned
+## How I followed the join
+
+I could see the join on PE2 and the T flag on the source entry. What I was missing was a receiver counter I could compare before and after sending traffic. I started paying more attention to that in the next lab.
 
 **ASM starts from receiver interest in a group.** The last-hop router can build `(*,G)` toward the RP; source-specific state can appear afterward. The T flag is useful evidence, but a `(S,G)` entry alone does not prove packet delivery. A local receiver can have a null OIL.
 

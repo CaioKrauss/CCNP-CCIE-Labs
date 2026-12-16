@@ -1,12 +1,14 @@
 # LAB 25 — MPLS / SR-MPLS OAM
 
-Collected on 2026-12-02 at 22:31 (America/Sao_Paulo); consoles recorded 2026-12-03 at 01:31 UTC. Real R1, XR1, XR2 and R2 configurations were obtained using `show running-config` on EVE-NG consoles. IOS XR 6.3.1 on the XRs; IOS 15.2 on R1/R2.
+I wanted to know which link my MPLS probes actually used. I started with a one-hop trace over the primary link, followed the route through Gi0/0/0/2 during the test, then checked that both XRs went back to the metric-10 path.
+
+I collected the running configs from all four EVE-NG consoles on 2 December 2026 at 22:31 in São Paulo (3 December, 01:31 UTC). XR1 and XR2 ran IOS XR 6.3.1. R1 and R2 ran IOS 15.2.
 
 ## Files
 
 - `configs/<router>-running.cfg`: complete active configuration per router.
 - `evidence/<router>-live-cli.txt`: collection commands and outputs.
-- `evidence/historical-oam.txt`: user-supplied outputs from the BGP LU analysis conversation, before/during failover and during restoration.
+- `evidence/historical-oam.txt`: my saved outputs from the BGP LU analysis conversation, before/during failover and during restoration.
 - `SHA256SUMS`: integrity checks for the four published configurations.
 
 Configurations include features from earlier labs; they are not a minimal template. No routing configuration was changed during collection. No `write memory`, new commit, reboot or startup-config comparison was performed.
@@ -44,7 +46,7 @@ XR2: the same commands, using `1.1.1.1/32` as the destination. R1/R2: `show runn
 
 ## Restoring the primary link
 
-Commands already executed by the user in the historical test, reproduced here for reference:
+These are the commands I used during the original path test.
 
 ```text
 configure
@@ -62,5 +64,5 @@ The current collection completes the previously missing post-restoration check: 
 - This lab uses `ping sr-mpls` and `traceroute sr-mpls` to the SR loopbacks. `implicit-null` appears in a one-hop result; it does not represent a label stack across a multihop backbone.
 - Traceroute reported MRU 1500; no maximum-MTU test was performed.
 - Historical evidence demonstrates a path change and working OAM on the alternate path. It does not measure convergence time or switchover loss, or prove TI-LFA repair in action.
-- R1/R2 configurations and interfaces were collected; OAM tests in this delivery are restricted to XR1↔XR2. Persistence after reboot was not checked.
+- I collected the CE configurations and interfaces, but I ran the OAM tests between XR1 and XR2. I didn’t reboot the routers to check persistence.
 

@@ -2,7 +2,9 @@
 
 ## What I learned
 
-I separated two recovery layers: selecting a different BGP exit (Edge) and protecting transport to the same BGP next-hop (Core). The historical Core test shows a CEF path change while the BGP best path remains unchanged. The fresh collection confirms installed backups and restored links; it does not measure convergence speed or packet loss.
+I started by following the BGP next hop. If the exit changed, I was looking at PIC Edge. If the exit stayed the same and the transport path changed underneath it, I was looking at PIC Core.
+
+In the Core test I saw CEF change paths while BGP kept the same best path. I later verified the installed backups and restored links. I didn’t measure convergence time or packet loss.
 
 ## Topology and scope
 
@@ -42,7 +44,7 @@ XR1 has `fast-reroute per-prefix` and `fast-reroute per-prefix ti-lfa` under the
 
 ## Tests and evidence
 
-Historical timestamps below are UTC on 2026-11-18. [Original user CLI](evidencias/LAB18-BGP-PIC-2026-11-18/HISTORICAL-CLI.md) is preserved separately from the new live collection.
+Historical timestamps below are UTC on 2026-11-18. [Original CLI](evidencias/LAB18-BGP-PIC-2026-11-18/HISTORICAL-CLI.md) is preserved separately from the new live collection.
 
 | Stage | Evidence | Interpretation |
 |---|---|---|
@@ -88,7 +90,7 @@ write memory
 show startup-config
 ```
 
-Read the recursive next-hop and its resolved adjacency together. A top-level CEF “0 backups” counter does not negate the explicitly displayed recursive backup or the Local-LFA at the underlying next-hop. Likewise, `backup, add-path` is not evidence of negotiated ADD-PATH advertisement to a peer.
+I had to read the recursive next hop and its resolved adjacency together. A top-level CEF “0 backups” counter does not negate the explicitly displayed recursive backup or the Local-LFA at the underlying next-hop. Likewise, `backup, add-path` is not evidence of negotiated ADD-PATH advertisement to a peer.
 
 ## Live collection and persistence
 
@@ -104,6 +106,6 @@ Collected directly through EVE-NG Telnet consoles on **2026-11-18, 16:13–16:14
 
 The evidence establishes backup state, functional Core forwarding-table recovery and current persistence. It does not establish subsecond convergence, prefix-count independence, uninterrupted packet delivery, hardware forwarding performance or recovery after reboot. The prefix is originated toward Null0 on both edges; successful control-plane selection is not an end-to-end service test.
 
-Before making a stronger PIC performance claim, capture continuous traffic, loss and recovery timing across multiple prefix counts. Recover the original Edge before/failure/restored CLI if available. LAB 19 can use these actual saved configurations as its starting point.
+To measure PIC performance, I’d capture continuous traffic, loss and recovery timing across multiple prefix counts. Recover the original Edge before/failure/restored CLI if available. LAB 19 can use these actual saved configurations as its starting point.
 
 Concept reference: [Cisco — BGP Prefix Independent Convergence](https://www.cisco.com/c/en/us/td/docs/iosxr/cisco8000/bgp/bgp-config-cisco8000/r-wrapper-bgp-routing-optimisation-and-convergence-techniques/c-bgp-prefix-independent-convergence.html). PIC preinstalls alternate paths to accelerate recovery. This newer platform guide is conceptual context, not proof of feature or performance parity with XRv 6.3.1.

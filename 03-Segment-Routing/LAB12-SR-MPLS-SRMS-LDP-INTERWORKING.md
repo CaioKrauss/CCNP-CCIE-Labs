@@ -1,6 +1,6 @@
 # LAB 12 — SR-MPLS / LDP Interworking with SRMS
 
-**My goal:** connect LDP-only edge routers through an SR-MPLS core, using XR1 as the SR Mapping Server.
+I kept R1 and R2 on LDP and used XR1 as the SR Mapping Server. I wanted to follow the mappings for `3.3.3.3/32` and `4.4.4.4/32` across the SR core, then check the label swaps when I sent traffic in both directions.
 
 **Result:** validated SID distribution, LFIB interworking and **20/20 loopback pings in each direction**. Captures are from 2026-11-17 02:02–02:05 UTC (2026-11-16 23:02–23:05 in São Paulo).
 
@@ -30,7 +30,7 @@ XR1 also retains `segment-routing prefix-sid-map advertise-local` under IS-IS IP
 
 ## What I observed
 
-| Check | My real result |
+| Check | What I saw |
 |---|---|
 | Mapping server | Two entries: 3.3.3.3/32 → index 3; 4.4.4.4/32 → index 4 |
 | IS-IS database | XR1 advertises both SID Bindings; four Level-2 LSPs visible |
@@ -42,9 +42,9 @@ XR1 also retains `segment-routing prefix-sid-map advertise-local` under IS-IS IP
 | R1 → R2 | Source 3.3.3.3, destination 4.4.4.4: **20/20**, RTT 48/53/64 ms |
 | R2 → R1 | Source 4.4.4.4, destination 3.3.3.3: **20/20**, RTT 32/53/68 ms |
 
-## What I learned
+## From SID bindings to traffic
 
-The mappings reached the remote XR and produced usable forwarding entries. The swap counters and bidirectional pings provide evidence beyond configuration acceptance.
+The mapping told me what XR1 advertised. The 4,160 bytes on the swap entries told me the routers had actually used them. I kept the ping results alongside those counters.
 
 **Limit:** these are LFIB/counter and connectivity observations, not a per-packet capture or a timed failover test. The later backup is a historical combined state, not an exact LAB 12 restore point.
 

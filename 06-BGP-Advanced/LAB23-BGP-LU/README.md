@@ -1,8 +1,10 @@
 # LAB 23 — BGP Labeled Unicast
 
-Session documented: 2026-11-30, America/Sao_Paulo. Original router UTC timestamps are retained.
+I started with a simple question. If XR1 allocated a label, could I find that same value on R1? I traced label 3 across the session, then checked IP reachability from R2. I didn’t capture the label stack on the wire.
 
-**Completed in the agreed scope: BGP-LU label distribution and IP connectivity. No data-plane MPLS label proof is claimed.** Direct historical CLI verifies XR1 local label 3, its reception at R1, and R2 IP connectivity. The later XR2 LU result is preserved as a prior assistant report because its original CLI was not returned.
+I documented the session on 30 November 2026 in São Paulo and kept the original UTC timestamps from the routers.
+
+I can verify XR1’s local label and R1’s received label directly. The later XR2 result comes from an earlier assistant summary. I don’t have the corresponding XR2 CLI.
 
 ## Topology and addressing
 
@@ -19,7 +21,7 @@ Logical lab topology from the conversation; this is not a packet trace. XR1/XR2 
 
 ## Evidence and configuration files
 
-- [Original CLI with message IDs](CLI-OBSERVED.md): all recovered user-pasted CLI from the two relevant conversation excerpts.
+- [Original CLI with message IDs](CLI-OBSERVED.md): all recovered CLI from my tests from the two relevant conversation excerpts.
 - [Configuration coverage](CONFIGURATION-COVERAGE.md): observed R1 BGP section and exact historical XR proposals, clearly separated.
 - No fresh router collection, traffic test, commit, write memory or reload was performed for this documentation.
 
@@ -68,7 +70,7 @@ These are selected excerpts; the adjacent evidence file retains complete recover
 - No SRMS participation or LDP ↔ SR-MPLS data-plane interworking was established by these tests.
 - Complete final XR1/XR2/R2 configurations and LAB 23 persistence checks are missing. Proposed commands must not be treated as final device backups.
 - LAB 22 FlowSpec and earlier SRMS/LDP tests remain separate. Their results and backups are not LAB 23 evidence.
-- Completion records the scope agreed in the conversation; missing historical evidence does not require replaying previous tests or changing the lab.
+- When I revisit this, I’ll correlate the CE route with the label entries and packet counters before drawing any conclusions about transit forwarding.
 
 ## Review commands
 
@@ -78,5 +80,5 @@ Historical commands: see CLI-OBSERVED.md. For a future evidence-only follow-up, 
 
 - [Next SR-TE lab](https://chatgpt.com/c/6afbb8c6-3b30-83e8-ab14-6be459107b14): recovered messages from 04:23–04:27 UTC; XR1 origination, R1 reception, initial XR capability state, proposed configs.
 - [BGP LU analysis](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b): R2 CLI and ping, R1 BGP config/route/labels, later assistant summary and closure request.
-- Both history reads requested 10 turns and returned 5 turns with no older cursor. This is a retrieval boundary, not a claim that the original conversations contain only five turns.
-- Later XR2 claims above come from assistant message b504a07b-57cf-45de-8a3b-6a13e850ee34. Original user CLI for those claims was not exposed.
+- My archive covers five turns from each conversation. It leaves gaps in the sequence.
+- I trace the later XR2 report to assistant message `b504a07b-57cf-45de-8a3b-6a13e850ee34`. I’m missing the original CLI for that step.

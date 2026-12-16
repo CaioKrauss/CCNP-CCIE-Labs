@@ -1,6 +1,8 @@
 # LAB 27 — MPLS QoS: DSCP EF and MPLS TC
 
-**Result: packet markings observed; policy remarking and DSCP→TC causality not proven.** The XR1 policy was created, but applying it failed with NetIO Invalid argument. On IOS7200, the output policy was attached; the voice class remained at zero packets for locally originated pings.
+I could see the markings in Wireshark, but I couldn’t show that my policy put them there. XR1 accepted the policy definition and returned `NetIO Invalid argument` when I tried to attach it. On the Cisco 7200 I got the output policy attached, but my locally generated pings left the voice class at zero packets.
+
+That left two questions open. Did the policy remark the packets, and did DSCP EF cause the MPLS TC value I saw?
 
 ## Purpose and tested scope
 
@@ -120,10 +122,10 @@ Use show configuration failed within the XR configuration session after a reject
 
 Primary source: [BGP LU analysis conversation](https://chatgpt.com/c/6b0cfba6-73f0-83e8-8e61-fbdb3779000b). Message IDs in outputs provide traceability; conversation access depends on the account. Documented on 2026-12-06.
 
-- [Complete historical CLI for this lab](outputs/historical-cli.txt): sanitized user-pasted messages only.
+- [Complete historical CLI for this lab](outputs/historical-cli.txt): sanitized CLI excerpts from my session.
 - [Structured message index](outputs/source-index.json).
 - [Configurations and temporal coverage](configs/README.md).
 - [Four complete current running-configs and diagnostics](../../09-Automation/snapshots/LAB27-29-2026-12-06/).
 - [Reconstructed procedure, not show run](RECONSTRUCAO.md).
 
-No previous assistant response was treated as collected output. Previously suggested commands are described as applied only when supported by CLI, current configuration or an explicit report, with provenance identified.
+The most useful screenshot for me is the one where I can expand both headers on the same packet. To show that my policy caused the marking, I’d repeat the test with transit traffic and compare the counters and packet headers on both sides of the policy.

@@ -1,6 +1,6 @@
 # Quality of Service — Lab Results
 
-**Status:** A dedicated lab is documented below; the additional scenarios remain planned.
+My first QoS test left me with a packet marked EF and a voice class showing zero matches. I kept the packet captures next to the policy counters so I could see exactly what each one told me.
 
 ## What I want to test
 

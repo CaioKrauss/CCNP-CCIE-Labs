@@ -1,8 +1,8 @@
 # LAB 13 — SR Traffic Engineering
 
-**My goal:** steer traffic from XR1 to XR2 over the alternative link with an explicit SR policy.
+With a second link between XR1 and XR2, I could finally test steering. I wanted traffic matching Color 100 to take the higher-cost link. The question was whether the bytes switched on that link would back up the policy state.
 
-**Result documented here:** partial evidence — the committed policy and steering configuration are preserved. The operational results from the earlier chat turns were not returned during this documentation update, so policy UP, actual steering and packet delivery are not marked as validated.
+I can confirm the committed policy from the backup. My later notes describe the policy as UP, but I don't have the original counters to verify steering.
 
 ## My topology
 
@@ -41,19 +41,19 @@ The snapshot also retains color 100 policies for global prefix 172.20.2.1/32 and
 | Policy state / BSID / forwarding | Earlier operational outputs unavailable |
 | Traffic steering / delivery | No recoverable test output in this collection |
 
-## What I learned
+## How I’d verify steering
 
-I need both policy state and forwarding evidence to establish that the alternative link carried the traffic. A configured explicit label alone is not that proof.
+When I revisit Color 100, I’ll check the current meaning of the adjacency label first. Then I’ll send one matching flow and compare both interface counters before and after.
 
 **Limit:** do not replay label 24004 without checking its current local meaning. In LAB 12's earlier XR1 LFIB it identified an LDP FEC for 3.3.3.3/32; the later SR-TE configuration uses the same number, but its contemporaneous LFIB is missing. I cannot infer label identity across snapshots or infer a platform defect from missing evidence.
 
 **Evidence:** [XR1/XR2 snapshot](configs/LABS12-16-2026-11-17/README.md) · [Coverage and missing evidence](evidencias/LABS12-16-2026-11-17/COLLECTION-AND-COVERAGE.md).
 
-**Snapshot status (2026-11-17 update):** the linked 05:23 UTC backup is historical, not a verified final/current restore point. Updated running-configs are requested; missing intermediate operational evidence remains pending.
+I kept the 05:23 UTC snapshot from 17 November 2026 for reference. It captures one point in the session and leaves the intermediate states open.
 
-## Retrospective conversation cross-check (2026-12-07)
+## What I found in my notes on 7 December 2026
 
 A recovered **prior assistant summary** of the 2026-11-17 lab described the SR policy as **UP**, the segment list as accepted, and a Binding-SID **24010** as programmed. The same summary reported that forwarding continued through primary `Gi0/0/0/0`, with `Bytes Switched 0` on the expected steered path, so **Color 100 steering was not demonstrated**. L3VPN reachability was reported successful, but that alone does not establish SR-TE steering.
 
-**Evidence classification:** retrospective assistant summary, **not original user CLI**; no original policy-state/CEF output has been added to this repository. Accordingly, the historical report of a policy being UP must not be interpreted as independently verified from this file. Do not repeat this lab merely to repeat SR-TE basics; remaining gap is an optional targeted proof of actual steering, if supported by XRv 6.3.1. The platform limitation remains a hypothesis, not an established root cause.
+I only have the earlier assistant summary for this part. To close the gap I’d match a specific flow to the policy and watch the alternate interface counters. A limitation in XRv 6.3.1 is still only a hypothesis.
 

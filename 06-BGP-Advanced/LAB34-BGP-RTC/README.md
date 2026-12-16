@@ -1,10 +1,12 @@
 # LAB 34 — BGP Route Target Constraint (RTC)
 
-## Result and evidence boundary
+## What I saw as the sessions came up
 
-RTC signaling between XR1 and XR2 was validated, and the existing 6VPE service passed bidirectional IPv6 tests. **Selective suppression of a VPN route carrying an unrequested RT was not tested.** No reduction in update volume or memory consumption was measured.
+My first RTC checks showed zero received prefixes on both PEs. I checked again once the sessions had been up longer and found three RT interests going in each direction. I also got 5/5 on both IPv6 pings over the existing 6VPE service.
 
-The primary source is the user's CLI in the chat **Análise BGP LU**, including its original `Texto colado.txt` attachment. Historical device timestamps are December 8, 2026, around 06:26–06:28 UTC. The configuration snapshot collected at approximately 03:48 São Paulo time is later and already contains LAB35 changes. It is not a reconstruction of the exact LAB34 end state.
+Both PEs wanted the same RTs. I still need a route with an unrequested RT to test selective suppression. I didn’t measure update volume or memory use.
+
+The primary source is my CLI in the chat **Análise BGP LU**, including its original `Texto colado.txt` attachment. Historical device timestamps are December 8, 2026, around 06:26–06:28 UTC. The configuration snapshot collected at approximately 03:48 São Paulo time is later and already contains LAB35 changes. It is not a reconstruction of the exact LAB34 end state.
 
 ## Topology
 
@@ -111,7 +113,7 @@ ping ipv6 2001:DB8:320:1::1 source 2001:DB8:320:2::2
 
 An unmatched-RT negative test, before/after VPN advertisement comparison and packet-level RTC capture remain unexecuted in the recovered evidence. A future controlled test could vary one import interest while preserving the service RT and compare advertisements. No such changes or failure tests were performed during documentation collection.
 
-Complete historical LAB34 running-configs were not pasted in its recovered messages. Four later complete sanitized configs were collected. The R1 follow-up succeeded at privileged EXEC after the initial incomplete reads. These are later shared-lab snapshots, not exact historical LAB34 end-state backups.
+My original notes didn’t include all four running configs. I collected them afterward, including a second attempt on R1 from privileged EXEC. They show the shared lab after more changes had already been made.
 
 ## Suggested rollback (not executed)
 
@@ -119,10 +121,10 @@ On each PE, remove `address-family ipv4 rt-filter` under the corresponding neigh
 
 ## Sources
 
-Primary: user messages and attachment in Análise BGP LU, chat ID `6b0cfba6-73f0-83e8-8e61-fbdb3779000b`. The source chat also references chapter 12, Route Target Constraint, of `CCIP_CCIE.epub`; that book reference is inherited context, not a newly verified excerpt. Protocol reference: [RFC 4684](https://www.rfc-editor.org/rfc/rfc4684).
+Primary: my messages and attachment in Análise BGP LU, chat ID `6b0cfba6-73f0-83e8-8e61-fbdb3779000b`. The source chat also references chapter 12, Route Target Constraint, of `CCIP_CCIE.epub`; that book reference is inherited context, not a newly verified excerpt. Protocol reference: [RFC 4684](https://www.rfc-editor.org/rfc/rfc4684).
 
-## Current shared-environment snapshot — 2026-12-08
+## What I backed up on 8 December 2026
 
-[Complete sanitized running-configs for R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) were collected live via EVE-NG Telnet on **2026-12-08, 04:13:58–04:14:08 America/Sao_Paulo (07:13:58–07:14:08 UTC)**. This is one shared snapshot referenced by LABs 34, 35 and 36, not the exact historical end state of any individual lab. Earlier snapshots and original CLI evidence are preserved.
+I collected [R1, XR1, XR2 and R2](../../snapshots/2026-12-08_041358-0300/README.md) through the EVE-NG consoles at **04:13:58–04:14:08 in São Paulo (07:13:58–07:14:08 UTC)**. I use this same snapshot for LABs 34–36. It shows the shared environment after the tests, so I use the original CLI to check what happened during each lab.
 
-Each device was collected with `terminal length 0`; hostname, configuration header, final `end`, expected EXEC prompt and two identical consecutive captures were checked. Secrets were sanitized before publication. No configuration, commit, save or reload was performed on the routers. This records running state only; startup persistence and operational tests were not revalidated.
+With `terminal length 0`, two reads matched on each router. I checked the hostname, header, final `end` and EXEC prompt and masked credentials before publication. The collection was read-only. I didn’t check startup persistence or repeat the tests.

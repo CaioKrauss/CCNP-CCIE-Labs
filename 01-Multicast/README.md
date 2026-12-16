@@ -1,5 +1,7 @@
 # My Multicast Labs — 01–05
 
+I started with a single IGMP join on CE2 and kept the same seven routers while I changed how sources and receivers found each other. By the IPv6 test I was using two source addresses to check which one the receivers would accept.
+
 I used seven Cisco IOS routers in an EVE-NG tree: **CE1 → PE1 → RR-P**, branching to **PE2/CE2** and **PE3/CE3**. I ran IPv4 tests with OSPFv2 and extended the lab to IPv6 with OSPFv3.
 
 ![My multicast topology](topology/multicast-eve-ng.png)

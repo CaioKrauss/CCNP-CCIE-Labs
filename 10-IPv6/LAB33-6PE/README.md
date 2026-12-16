@@ -1,10 +1,15 @@
 # LAB 33 — 6PE IPv6 labeled-unicast over IPv4/SR-MPLS
 
-**2026-12-07. Control and data plane validated.** Global table, no VRF. Topology R1 — XR1 — XR2 — R2. R1 Loopback33 `2001:DB8:3300:1::1/128`, R2 Loopback33 `2001:DB8:3300:2::2/128`. Reuse CE–PE IPv6 `2001:DB8:13::/64` and `2001:DB8:24::/64`.
+After 6VPE, I wanted to carry IPv6 across the same IPv4 core in the global table. My first `show bgp ipv6 labeled-unicast` on XR1 looked empty and the summary showed zero received. I followed the local /128 in the IPv6 unicast detail output instead.
+
+## My setup on 7 December 2026
+
+Global table, no VRF. Topology R1 — XR1 — XR2 — R2. R1 Loopback33 `2001:DB8:3300:1::1/128`, R2 Loopback33 `2001:DB8:3300:2::2/128`. I reused the CE–PE IPv6 links `2001:DB8:13::/64` and `2001:DB8:24::/64`.
 
 XR1/XR2 BGP AS65000: `address-family ipv6 unicast` with `network` for local /128 and `allocate-label all`, neighbor loopback `address-family ipv6 labeled-unicast`, PASS-ALL both directions. Each PE installs a static route toward its attached CE. CEs use static /128 routes via local PE.
 
-**Original user-pasted evidence:**
+## What I saw on the routers
+
 ```text
 XR1 show bgp ipv6 unicast 2001:DB8:3300:1::1/128 detail:
 Local Label: 24018 (no rewrite)
@@ -26,8 +31,7 @@ Success rate is 100 percent (5/5), RTT 44/48/56 ms
 R2 ping ipv6 2001:DB8:3300:1::1 source 2001:DB8:3300:2::2:
 Success rate is 100 percent (5/5), RTT 44/47/52 ms
 ```
-Initial `show bgp ipv6 labeled-unicast` on XR1 appeared empty and summary reported 0 received, but a detailed IPv6 unicast BGP lookup proved local label allocation and export. 6PE uses global IPv6 routes with IPv4 PE next hops, unlike VPNv6 6VPE. **No full contemporaneous running-config files were available**; no invented full backups or data-plane packet capture.
 
-## Arquivo de evidências CLI
+I found label **24018** on XR1 and the same received label on XR2. XR2’s own local label was 24014. Both CEs got 5/5, and the IPv4-mapped next hop showed how the remote IPv6 route resolved. I didn’t capture the packets on the wire.
 
-[Saídas do chat com cabeçalhos de comando e resultados selecionados](CLI-USER-EXCERPTS.txt). Trata-se de excertos de CLI original fornecida pelo usuário, com omissões e trechos assinalados, não de transcrição integral ou backup `show running-config`.
+[Original CLI excerpts](CLI-USER-EXCERPTS.txt) include the commands and selected responses, with omissions marked. I reconstructed the setup from my notes and CLI. I don’t have full running configs from that session.

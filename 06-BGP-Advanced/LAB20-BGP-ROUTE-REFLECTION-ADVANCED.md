@@ -1,10 +1,10 @@
 # LAB 20 — Advanced BGP Route Reflection
 
-## Result and scope
+## How I checked the reflected route
 
-I confirmed reflection from XR2 through XR1 to R1, with Originator-ID **2.2.2.2** and Cluster-List **1.1.1.1**. The recovered user CLI shows route disappearance with a matching local Cluster-ID and recovery after removing the temporary RR configuration on R1.
+I followed a route from XR2 through the reflector on XR1 to R1. On R1 I could still identify the originator, **2.2.2.2**, and the cluster it crossed, **1.1.1.1**. When the local Cluster-ID matched the one in the list, the route disappeared. I saw it return after removing the temporary RR configuration on R1.
 
-**This is a temporary lab snapshot, not a definitive baseline.** R1 currently uses AS65000 and a static route to 2.2.2.2/32 through 10.0.13.2. XR1 still advertises IS-IS OL=1 without an explicit `set-overload-bit` line in its collected running-config. The cause remains unresolved.
+**This is a temporary lab snapshot, not a definitive baseline.** At the time of this test, R1 used AS65000 and a static route to 2.2.2.2/32 through 10.0.13.2. XR1 still advertises IS-IS OL=1 without an explicit `set-overload-bit` line in its collected running-config. The cause remains unresolved.
 
 All four running-configs were collected live on **2026-11-25, 22:52–22:53 America/Sao_Paulo** (2026-11-26, 01:52–01:53 UTC). Device timestamps are preserved as displayed. Persistence checks followed after review; their raw UTC timestamps are preserved. No rejection test was replayed.
 
@@ -36,7 +36,7 @@ Conceptual reference: [RFC 4456, sections 6–8](https://www.rfc-editor.org/rfc/
 
 ## Evidence sequence
 
-Historical evidence comes only from user messages recovered from conversation `6afbb8c6-3b30-83e8-ab14-6be459107b14`. Assistant conclusions are not test evidence.
+Historical evidence comes only from my original messages in conversation `6afbb8c6-3b30-83e8-ab14-6be459107b14`. Assistant conclusions are not test evidence.
 
 | Stage | What the raw CLI establishes | Evidence |
 |---|---|---|
@@ -48,7 +48,7 @@ Historical evidence comes only from user messages recovered from conversation `6
 
 The cluster test is consistent with Cluster-List loop prevention. The captures show before/test/recovery states, not a packet capture or explicit internal rejection reason. An established session with zero prefixes is not a session failure.
 
-**Originator-ID rejection remains unverified in this evidence package.** The previous assistant reported success, but the available thread read returned only five recent turns and no older cursor. No user output showing R1 with duplicate ID 2.2.2.2 and the corresponding rejection was retrieved. The attribute itself and accepted/recovered state are confirmed. Obtain the original rejection output before marking that test complete.
+**Originator-ID rejection remains unverified in this evidence package.** An earlier assistant summary reported success, but the available thread read returned only five recent turns and no older cursor. No user output showing R1 with duplicate ID 2.2.2.2 and the corresponding rejection was retrieved. The attribute itself and accepted/recovered state are confirmed. Obtain the original rejection output before marking that test complete.
 
 ## Temporary state and OL-bit
 
@@ -81,7 +81,7 @@ XR commit confirms there were no new changes to persist; it does not create a ne
 
 ## Remaining work
 
-1. Retrieve the original user CLI for the Originator-ID rejection stage, including duplicate BGP ID, established session, missing route and recovery.
+1. Retrieve the original CLI for the Originator-ID rejection stage, including duplicate BGP ID, established session, missing route and recovery.
 2. Investigate XR1 OL-bit without assuming a cause. Compare running configuration, local/remote LSP state, startup/overload conditions and platform health.
 3. Decide whether the next baseline keeps R1 in AS65000 or restores AS65101. Coordinate both ends; verify reachability without the workaround before removing the static route.
 4. Only after that review, save R1 and capture startup/running equality. Do not overwrite this temporary snapshot with reconstructed configs.
@@ -89,7 +89,7 @@ XR commit confirms there were no new changes to persist; it does not create a ne
 
 ## Collection and provenance
 
-The evidence directory contains full command responses, four unmodified user CLI messages, save responses and a manifest. Configuration files retain content from the version header through `end`, with UTF-8/LF normalization. No credential lines were found in the published captures; login credentials were not recorded.
+The evidence directory contains full command responses, four original CLI messages, save responses and a manifest. Configuration files retain content from the version header through `end`, with UTF-8/LF normalization. No credential lines were found in the published captures; login credentials were not recorded.
 
 The local read-only collector is `collect_lab20.py` in the CCIE workspace; it depends on `collect_lab19.py` and `lab18_console_base.py`. It has no save option and accepts `--host` and `--only`. Collection errors must not be interpreted as successful backups.
 

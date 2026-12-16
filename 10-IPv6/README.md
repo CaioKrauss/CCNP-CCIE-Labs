@@ -1,6 +1,8 @@
 # My IPv6 Studies
 
-I started IPv6 with [LAB 05 — IPv6 Multicast](../01-Multicast/LAB05-IPv6-Multicast.md).
+I first tested IPv6 multicast with seven routers. Later I came back to it on my four-router backbone, then used that same setup to compare how 6VPE and 6PE carry IPv6.
+
+I kept the first set of tests in [LAB 05 — IPv6 Multicast](../01-Multicast/LAB05-IPv6-Multicast.md).
 
 ## What I tested
 
