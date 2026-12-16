@@ -41,4 +41,4 @@ My original MPLS screenshot illustrates the **L3VPN** path; it does not show all
 
 ## LAB 38 — Carrier Supporting Carrier (CsC)
 
-[LAB38 configurations, CLI evidence and troubleshooting](LAB38-CARRIER-SUPPORTING-CARRIER/README.md) — **Partially validated.** BGP-LU and VPNv4 exchanged routes and labels. The labeled R1 → R2 test returned 0/10. XR2 showed unresolved CEF recursion for 10.38.2.2/32. The root cause remains open.
+[LAB38 configurations, CLI evidence and troubleshooting](LAB38-CARRIER-SUPPORTING-CARRIER/README.md) — **Partially validated.** I got 10/10 over the existing global path and 0/10 when R1 selected the CsC label. I verified BGP-LU and VPNv4 route exchange, then traced the forwarding issue to unresolved CEF recursion on XR2. The cause is still open.

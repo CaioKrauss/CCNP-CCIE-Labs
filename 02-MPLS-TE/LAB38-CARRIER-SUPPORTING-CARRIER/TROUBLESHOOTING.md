@@ -1,18 +1,20 @@
-# LAB 38 — Why the labeled path failed
+# LAB 38 — How I traced the forwarding failure to XR2
 
 [Lab overview](README.md) · [R1](outputs/R1.txt) · [XR1](outputs/XR1.txt) · [XR2](outputs/XR2.txt) · [R2](outputs/R2.txt)
 
-**Open issue.** The strongest evidence is on XR2. The router resolved the directly connected CE neighbor and installed the BGP route, yet CEF selected a drop adjacency for the destination behind that neighbor. The following timeline uses 16 December 2026 UTC device times where available. Command blocks describing changes are historical proposals. The original device responses are in the linked text files.
+I wanted to understand why the ping failed as soon as R1 started using the labeled path. I followed 10.38.2.2/32 from R1 to XR2, then checked the next hop and the destination separately. That last comparison gave me the clearest evidence of the problem.
+
+All XR times below are UTC on 16 December 2026. I’ve included the proposed commands alongside the results I saved, including the attempts where I don’t have a commit transcript.
 
 ## 1. Check the CLI hierarchy · 06:06:48
 
-The [XR1 help output](outputs/XR1.txt) was taken under the existing LAB37-A BGP VRF. The IPv4 family list included unicast but omitted labeled-unicast. This was a context check. It did not establish a platform restriction. No change to LAB37-A is shown.
+I first checked [the IPv4 options on XR1](outputs/XR1.txt) under the existing LAB37-A BGP VRF. I could see `unicast`, but `labeled-unicast` was missing from that list. I was looking one level too high for the neighbor setting. This was a CLI help check in LAB37-A.
 
-The follow-up proposal was to inspect `allocate-label ?` under IPv4 unicast and `address-family ipv4 ?` under a disposable neighbor (192.0.2.38). No result for that probe was supplied. The actual [XR1](configs/XR1.cfg) and [XR2](configs/XR2.cfg) configurations confirm the working hierarchy in LAB38-CSC. Label allocation belongs under the VRF unicast family and LU activation under the CE neighbor.
+The next idea was to check `allocate-label ?` under IPv4 unicast and `address-family ipv4 ?` under a test neighbor (192.0.2.38). I don’t have output for that probe. What I could verify in the [XR1](configs/XR1.cfg) and [XR2](configs/XR2.cfg) backups was where the commands ended up. Both PEs have `allocate-label all` under the VRF unicast family and labeled-unicast under the CE neighbor.
 
 ## 2. Confirm route and label exchange · 06:09 UTC
 
-Run the recorded PE checks in this order to correlate the same /32 across tables.
+I used these commands on both PEs to follow the same /32 through BGP, the RIB and the LFIB.
 
 ```cisco
 show bgp vrf LAB38-CSC summary
@@ -25,13 +27,13 @@ Both PEs learned a local CE route and imported the remote site through the oppos
 
 On R1 and R2 the initial checks were `show ip bgp labels`, `show mpls forwarding-table` and `show ip cef <remote-loopback> detail`. A generic CE BGP summary was requested but is absent from the supplied CLI.
 
-## 3. Reject the initial false positive
+## 3. Why I went back to CEF after two successful pings
 
 [R1](outputs/R1.txt) learned label 24027 via 10.38.13.2. [R2](outputs/R2.txt) learned 24020 via 10.38.24.1. Both also had an unlabeled path. The local label 26 on each router is independent. Its initial forwarding entry said `No Label` and pointed to the physical interface. CEF used 10.0.13.2 and 10.0.24.1 respectively. Both 10/10 pings therefore exercised the existing global path.
 
 ### Path preference change · retained
 
-The proposal used CE-local BGP weight to preserve existing sessions. Both [R1](configs/R1.cfg) and [R2](configs/R2.cfg) retain weight 500. The soft refresh commands were proposed, with no execution transcript. Filtering LAB38 prefixes on older sessions was discussed as an alternative. No such filter was demonstrated.
+I chose weight 500 because I wanted to keep the existing peers up. I verified the setting on [R1](configs/R1.cfg) and [R2](configs/R2.cfg). The proposed sequence included a soft inbound refresh, but I didn’t capture its execution. I also considered filtering the LAB38 prefixes on the global sessions. I have no evidence that filter was applied.
 
 ```cisco
 conf t
@@ -69,7 +71,7 @@ The expected reverse mapping is 24020 → 24029 → Pop. Detailed counter checks
 
 ## 5. Temporary next-hop host routes · 06:14 UTC
 
-The proposed experiment pinned each CE next hop to its tagged link. The commands below show the proposed addition and removal for each PE. No historical commit transcript confirms either installation.
+My next question was whether a host route for the directly connected CE would help XR resolve the /32 behind it. Here are the proposed additions and removals. I don’t have the commit output for either PE, so I can’t tie the temporary loss of the prefix to these commands.
 
 ### XR2
 
@@ -127,7 +129,7 @@ At 06:14:36–37, [XR2](outputs/XR2.txt) showed the route back in the RIB at dis
 
 ## 7. Temporary connected redistribution · 06:15 UTC
 
-The next proposal introduced connected routes into the VRF BGP family on both PEs. This changes the advertised route set and was intended only as a diagnostic experiment.
+I then looked at what would happen if both PEs advertised their connected networks into the VRF. I treated this as a temporary test because it would also advertise the access subnets.
 
 ```cisco
 configure
@@ -145,7 +147,7 @@ show mpls forwarding vrf LAB38-CSC
 
 At 06:15:48–49 the XR2 LFIB included aggregate label 24022 and a new 10.38.13.0/30 entry with 24023 → 24033. This is consistent with a change in route distribution. It does not prove that both proposed commits ran. Destination CEF remained at version 24 with `unresolved` and `drop`. The suggested five-probe ping has no recorded result.
 
-The proposed cleanup on both PEs was:
+This was the proposed cleanup for both PEs.
 
 ```cisco
 configure
@@ -156,10 +158,14 @@ router bgp 65000
 commit
 ```
 
-The later snapshots show no connected redistribution under either LAB38-CSC BGP family. Other VRFs retain their own settings. No operational retest after cleanup was supplied.
+When I checked the later configs, neither PE had `redistribute connected` under LAB38-CSC. Other VRFs still had their own redistribution settings. I don’t have a forwarding test after cleanup.
 
 ## 8. Remaining uncertainty
 
-An IOS XRv 6.3.1 forwarding limitation is one hypothesis. The record contains no confirmed defect identifier, comparative image test or packet trace. The observed CEF failure is reproducible across the recorded XR2 samples. The exact packet loss location and any independent return-path failure remain unproven.
+I’m leaving this lab partially validated. I saw the same unresolved CEF entry on XR2 more than once, even with a valid ARP entry for R2. I still don’t know exactly where the packets stopped or whether the return path had a separate issue.
 
-For a future controlled retest, first record both CE CEF choices and the PE label bindings again. Labels can change. Compare counters before and after a single source-specific probe series in each direction. Capture the core and CE-facing links to distinguish an ingress loss from an egress recursion failure. Repeat on a second image with equivalent policies before attributing the behavior to the platform.
+I suspect IOS XRv 6.3.1 may have a limitation here. I haven’t reproduced this on a different image or confirmed a matching Cisco defect.
+
+When I revisit this lab, I’ll start by checking the active CEF path on **both** CEs. I’ll record the current labels, compare the counters before and after each set of pings, and capture traffic on the core and CE-facing links. Then I can repeat the test on another image with the same policies.
+
+The check I’ll carry into the next lab is simple. When two paths exist, I need to verify which one carried the ping before I count it as a successful test.

@@ -1,11 +1,15 @@
 # LAB 38 — Carrier Supporting Carrier (CsC)
 
 **Partially validated · 16 December 2026**  
-The control plane exchanged labeled routes. End-to-end forwarding failed. R1 selected label 24027 on VLAN 380 and received **0/10** replies. XR2 installed the destination in its VRF routing table but could not resolve the recursive CEF entry. The root cause remains open.
+I got 10/10 in both directions on my first test. Then I checked CEF. Both routers were still using the global BGP sessions I’d set up in earlier labs.
+
+Once R1 started sending traffic over VLAN 380 with label 24027, the same ping went from **10/10 to 0/10**. That’s where I started troubleshooting the data plane.
+
+I validated the control plane, but I couldn’t get end-to-end forwarding working over CsC. On XR2, CEF had an adjacency for the next hop, yet the route behind it still showed `unresolved` and `drop`.
 
 [Incident timeline and correction attempts](TROUBLESHOOTING.md) · [Router snapshots](configs/) · [Original CLI](outputs/)
 
-## What the tests establish
+## What changed between the pings
 
 | Source → destination | Selected next hop | Egress | Replies | Interpretation |
 | --- | --- | --- | ---: | --- |
@@ -13,7 +17,7 @@ The control plane exchanged labeled routes. End-to-end forwarding failed. R1 sel
 | [R2](outputs/R2.txt) → 10.38.1.1 | 10.0.24.1 | Fa0/0, unlabeled | 10/10 | Existing global path, RTT 4/9/12 ms |
 | [R1](outputs/R1.txt) → 10.38.2.2 | 10.38.13.2 | Fa0/0.380, label 24027 | 0/10 | CsC path selected, connectivity failed |
 
-The source was Loopback38 in each test. The record contains no reverse ping after the path change. The two successful baseline tests cannot establish CsC connectivity.
+I sourced each ping from Loopback38. I only have the R1 result after the path change, so I’m leaving the reverse direction open.
 
 ## Topology and addressing
 
@@ -25,7 +29,9 @@ The source was Loopback38 in each test. The record contains no reverse ping afte
  10.38.1.1/32                                                            10.38.2.2/32
 ```
 
-The four-node EVE-NG lab uses the existing IS-IS and SR-MPLS core. Each customer edge represents one site. The experiment covers carrier loopback transport, with no downstream customer VPN or isolation test. Existing global peers remain active and provide competing routes.
+I kept the same four routers from [LAB 37](../LAB37-MPLS-L3VPN-SHARED-SERVICES-EXTRANET/README.md) and reused the IS-IS and SR-MPLS backbone. This time I wanted to see how the backbone carrier would transport the customer carrier’s loopbacks using BGP labeled-unicast on the CE–PE links.
+
+I used VLAN 380 on both sides so I could keep the earlier labs running. That also left a second path to each loopback, which turned out to be the first thing I needed to check. I kept the scope to carrier loopback transport. I didn’t build a downstream customer VPN or test customer isolation.
 
 | Device | Platform | VLAN 380 interface | Address | BGP peer on VLAN 380 |
 | --- | --- | --- | --- | --- |
@@ -34,13 +40,13 @@ The four-node EVE-NG lab uses the existing IS-IS and SR-MPLS core. Each customer
 | XR2 | IOS XRv 6.3.1 | Gi0/0/0/1.380 | 10.38.24.1/30 | 10.38.24.2 |
 | R2 | Cisco 7200, IOS 15.2 | Fa0/0.380 | 10.38.24.2/30 | 10.38.24.1 |
 
-## Implementation and verification
+## How I built the lab
 
-1. Create Loopback38 and the tagged CE links. Enable MPLS BGP forwarding, advertise the local /32 and activate label exchange with the PE.
-2. Create LAB38-CSC on each PE. Import and export RT 65000:380. Use RD 65000:381 on XR1 and 65000:382 on XR2. Bind each tagged interface to the VRF.
-3. Allocate labels under the VRF IPv4 unicast family. Configure IPv4 labeled-unicast under each CE neighbor with the existing PASS-ALL policy in both directions.
-4. Compare the VRF BGP table and RIB with the LFIB. On each CE, compare BGP label candidates with the route actually selected in CEF before interpreting pings.
-5. Prefer the CsC peer using local weight 500. Both CE snapshots confirm the setting. Only R1 has a recorded post-change CEF and ping. See the [diagnostic sequence](TROUBLESHOOTING.md) for the exact commands and temporary experiments.
+1. On R1 and R2, I configured Loopback38 and the VLAN 380 subinterfaces. I enabled MPLS BGP forwarding, advertised each local /32 and configured `send-label` toward the PE.
+2. On both PEs, I created `LAB38-CSC`, assigned the tagged interfaces to it and used RT 65000:380 for import and export. I used RD 65000:381 on XR1 and 65000:382 on XR2.
+3. I configured `allocate-label all` under IPv4 unicast in the VRF. Under each CE neighbor, I enabled IPv4 labeled-unicast and applied `PASS-ALL` in both directions.
+4. I followed each /32 through BGP, the VRF routing table and the MPLS forwarding table. On the CEs, I checked which next hop CEF actually selected.
+5. I set weight 500 on both CsC neighbors to prefer those paths without taking down the global sessions. I documented the [changes and retests](TROUBLESHOOTING.md) in the order I worked through them.
 
 ### Control-plane evidence
 
@@ -60,13 +66,13 @@ The four-node EVE-NG lab uses the existing IS-IS and SR-MPLS core. Each customer
 | XR1 | [XR1.cfg](configs/XR1.cfg) | 530 | 03:18:51–03:18:53 | [XR1.txt](outputs/XR1.txt) |
 | XR2 | [XR2.cfg](configs/XR2.cfg) | 385 | 03:18:53–03:18:54 | [XR2.txt](outputs/XR2.txt) |
 
-The operational evidence comes from the CCNP/CCIE project conversation “Histórico de chats”. Section headers identify source messages. XR timestamps span 06:06:48–06:15:49 UTC on 16 December 2026. IOS excerpts have no device timestamps. Prompt fragments and empty command results are retained. Credentials, operator names, management addressing and ARP MACs are masked where applicable.
+I saved the CLI from my original tests in “Histórico de chats” in the CCNP/CCIE project. Each section includes the source message ID. The XR timestamps run from 06:06:48 to 06:15:49 UTC on 16 December 2026. The IOS excerpts have no timestamps. I kept the incomplete prompts and commands that returned no entries. I masked credentials, operator names, management addresses and ARP MACs.
 
-The later snapshots were collected on **16 December 2026** using EVE-NG consoles with pagination disabled (`terminal length 0`). Two consecutive configuration bodies matched per router. Header, hostname, final `end` and prompt were checked. The files include prior lab features and show running state at collection only. No startup comparison, configuration change or new ping was performed during collection.
+I’m keeping the test outputs separate from the running configs. The backups came from EVE-NG on **16 December 2026**, a few minutes after the last test. With `terminal length 0`, two consecutive reads matched on each router. The checks covered the header, hostname, final `end` and EXEC prompt. These files include the earlier labs too. The collection didn’t change any configuration, compare startup-config or rerun the pings.
 
 ## Original proposed configuration
 
-These incremental blocks reproduce the design from the conversation. The four linked snapshots independently verify the resulting interface, VRF and BGP settings. Configuration mode commands below document the proposal. They are not a commit transcript or a procedure for replacing the shared environment.
+Below is the configuration I started with, before the weight change. I’ve kept the original proposals here so I can compare them with the actual running configs linked above. The snapshots confirm the resulting settings. I don’t have a transcript of every commit.
 
 <details>
 <summary>R1 · initial proposal</summary>
