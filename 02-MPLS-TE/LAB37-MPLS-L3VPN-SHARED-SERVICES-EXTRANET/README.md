@@ -10,13 +10,13 @@ R2 (10.37.2.2/32) -- VLAN 371 -------------------------------- XR2 [LAB37-B]
 
 ## VPNv4 and selective route leaking
 
-| PE / VRF | Observed RD | Planned export RT | Planned import RTs |
+| PE / VRF | Observed RD | Configured export RT | Configured import RTs |
 | --- | --- | --- | --- |
 | XR1 / LAB37-A | 65000:371 | 65000:371 | 65000:373 |
 | XR2 / LAB37-B | 65000:372 | 65000:372 | 65000:373 |
 | XR2 / LAB37-SVC | 65000:373 | 65000:373 | 65000:371, 65000:372 |
 
-The RD distinguishes VPNv4 routes. RTs select the routes imported into each VRF. The RT columns come from the lab design. The [original PE outputs](outputs/pe-vpnv4-vrf.txt) show RDs and installed paths, without detailed RT attributes.
+The RD distinguishes VPNv4 routes. RTs select the routes imported into each VRF. The XR1 and XR2 running configurations confirm all three VRFs’ import and export RTs. The [original PE outputs](outputs/pe-vpnv4-vrf.txt) show RDs and installed paths, without detailed RT attributes.
 
 - **A → service** — XR1 learns 10.37.100.100/32 under RD 65000:373 and imports it into LAB37-A via 2.2.2.2. There is no 10.37.2.2/32 in A.
 - **B → service** — XR2 imports the same /32 into LAB37-B locally. The RIB names Loopback37 and `nexthop in vrf LAB37-SVC`. There is no 10.37.1.1/32 in B, even though XR2 sees it in VPNv4.
@@ -43,5 +43,7 @@ EVE-NG collection on **2026-12-16** (São Paulo, UTC−03:00). Each complete con
 | --- | --- | ---: |
 | [R1](configs/2026-12-16/R1-running.cfg) | 02:59:21–02:59:24 | 183 |
 | [R2](configs/2026-12-16/R2-running.cfg) | 02:59:24–02:59:27 | 159 |
+| [XR1](configs/2026-12-16/XR1-running.cfg) | 03:03:56–03:03:57 | 500 |
+| [XR2](configs/2026-12-16/XR2-running.cfg) | 03:03:57–03:03:59 | 355 |
 
-[SHA-256 checksums](configs/2026-12-16/SHA256SUMS) cover the sanitized files. XR1 and XR2 requested login. Their operational outputs are available above, but full PE backups are pending authentication. No earlier backup was substituted.
+[SHA-256 checksums](configs/2026-12-16/SHA256SUMS) cover the sanitized files. All four files contain the full configuration body through `end`. Authentication values, change-author names and the management IP were masked. The two collection windows record running state after the tests.
