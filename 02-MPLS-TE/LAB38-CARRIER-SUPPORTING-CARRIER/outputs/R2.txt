@@ -1,0 +1,38 @@
+=== Baseline via the global peer | source a2473844-70f1-4d60-9323-37a2f8253130 ===
+R2#show ip bgp labels
+   Network          Next Hop      In label/Out label
+   10.38.1.1/32     10.38.24.1      26/24020
+                    10.0.24.1       26/nolabel
+   10.38.2.2/32     0.0.0.0         imp-null/nolabel
+   198.51.100.0     10.0.24.1       28/nolabel
+                    0.0.0.0         28/nolabel
+   203.0.113.24/32  10.0.24.1       27/nolabel
+
+R2#show mpls forwarding-table
+Local      Outgoing   Prefix           Bytes Label   Outgoing   Next Hop
+Label      Label      or Tunnel Id     Switched      interface
+16         Pop Label  2.2.2.2/32       0             Fa0/0      10.0.24.1
+17         Pop Label  10.0.12.0/30     0             Fa0/0      10.0.24.1
+18         Pop Label  10.0.12.4/30     0             Fa0/0      10.0.24.1
+19         24006      1.1.1.1/32       0             Fa0/0      10.0.24.1
+20         24008      3.3.3.3/32       0             Fa0/0      10.0.24.1
+21         24007      10.0.13.0/30     0             Fa0/0      10.0.24.1
+22         No Label   10.36.1.1/32     0             Fa0/0.360  10.36.24.1
+23         No Label   10.36.13.0/30    0             Fa0/0.360  10.36.24.1
+24         No Label   10.37.100.100/32 0             Fa0/0.371  10.37.24.1
+25         Pop Label  10.38.24.1/32    0             Fa0/0.380  10.38.24.1
+26         No Label   10.38.1.1/32     0             Fa0/0      10.0.24.1
+27         No Label   203.0.113.24/32  0             Fa0/0      10.0.24.1
+28         No Label   198.51.100.0/24  0             aggregate
+R2#show ip cef 10.38.1.1 detail
+10.38.1.1/32, epoch 0, flags rib only nolabel, rib defined all labels
+  local label info: global/26
+  recursive via 10.0.24.1
+    attached to FastEthernet0/0
+R2#ping 10.38.1.1 source 10.38.2.2 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 10.38.1.1, timeout is 2 seconds:
+Packet sent with a source address of 10.38.2.2
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 4/9/12 ms
+R2#

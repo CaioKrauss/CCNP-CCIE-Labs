@@ -38,3 +38,7 @@ My original MPLS screenshot illustrates the **L3VPN** path; it does not show all
 ## LAB 37 — MPLS L3VPN Shared Services / Extranet
 
 [LAB37 evidence and dated backups](LAB37-MPLS-L3VPN-SHARED-SERVICES-EXTRANET/README.md) — Both customers reached the shared service (10/10 each). Cross-customer ICMP tests returned 0/5 in each direction. VPNv4 and VRF tables document selective route imports.
+
+## LAB 38 — Carrier Supporting Carrier (CsC)
+
+[LAB38 configurations, CLI evidence and troubleshooting](LAB38-CARRIER-SUPPORTING-CARRIER/README.md) — **Partially validated.** BGP-LU and VPNv4 exchanged routes and labels. The labeled R1 → R2 test returned 0/10. XR2 showed unresolved CEF recursion for 10.38.2.2/32. The root cause remains open.

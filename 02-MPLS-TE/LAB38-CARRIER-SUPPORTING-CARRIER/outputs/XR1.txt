@@ -1,0 +1,182 @@
+=== CLI discovery in the existing LAB37-A context | source 00755d5b-1ad2-4491-abe8-75a88adf9ed7 ===
+RP/0/0/CPU0:XR1#configure
+Wed Dec 16 06:06:48.111 UTC
+RP/0/0/CPU0:XR1(config)#router bgp 65000
+RP/0/0/CPU0:XR1(config-bgp)# vrf LAB37-A
+RP/0/0/CPU0:XR1(config-bgp-vrf)#  address-family ipv4 ?
+  flowspec   Address Family modifier
+  multicast  Address Family modifier
+  mvpn       Address Family modifier
+  sr-policy  Address Family modifier
+  unicast    Address Family modifier
+RP/0/0/CPU0:XR1(config-bgp-vrf)#  address-family ipv4
+
+=== VRF and LFIB baseline | source 472b83a3-99ff-42d3-805b-43910b446f17 ===
+RP/0/0/CPU0:XR1#show bgp vrf LAB38-CSC summary
+Wed Dec 16 06:09:21.671 UTC
+BGP VRF LAB38-CSC, state: Active
+BGP Route Distinguisher: 65000:381
+VRF ID: 0x60000007
+BGP router identifier 1.1.1.1, local AS number 65000
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000016   RD version: 50
+BGP main routing table version 50
+BGP NSR Initial initsync version 22 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker              50         50         50         50          50           0
+
+RP/0/0/CPU0:XR1#show bgp vrf LAB38-CSC ipv4 unicast
+Wed Dec 16 06:09:21.741 UTC
+BGP VRF LAB38-CSC, state: Active
+BGP Route Distinguisher: 65000:381
+VRF ID: 0x60000007
+BGP router identifier 1.1.1.1, local AS number 65000
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000016   RD version: 50
+BGP main routing table version 50
+BGP NSR Initial initsync version 22 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:381 (default for vrf LAB38-CSC)
+*> 10.38.1.1/32       10.38.13.1               0             0 65101 i
+*>i10.38.2.2/32       2.2.2.2                  0    100      0 65102 i
+* i198.51.100.0/24    2.2.2.2                  0    100      0 65102 i
+*>                    10.38.13.1               0             0 65101 i
+
+Processed 3 prefixes, 4 paths
+RP/0/0/CPU0:XR1#show route vrf LAB38-CSC
+Wed Dec 16 06:09:21.791 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+
+Gateway of last resort is not set
+
+B    10.38.1.1/32 [20/0] via 10.38.13.1, 00:00:39
+B    10.38.2.2/32 [200/0] via 2.2.2.2 (nexthop in vrf default), 00:00:44
+C    10.38.13.0/30 is directly connected, 00:01:11, GigabitEthernet0/0/0/1.380
+L    10.38.13.2/32 is directly connected, 00:01:11, GigabitEthernet0/0/0/1.380
+B    198.51.100.0/24 [20/0] via 10.38.13.1, 00:00:39
+RP/0/0/CPU0:XR1#show mpls forwarding
+Wed Dec 16 06:09:22.891 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes
+Label  Label       or ID              Interface                    Switched
+------ ----------- ------------------ ------------ --------------- ------------
+16002  Pop         SR Pfx (idx 2)     Gi0/0/0/0    10.0.12.2       0
+       Pop         SR Pfx (idx 2)     Gi0/0/0/2    10.0.12.6       0            (!)
+16003  Pop         SR Pfx (idx 3)     Gi0/0/0/1    10.0.13.1       3595
+16004  16004       SR Pfx (idx 4)     Gi0/0/0/0    10.0.12.2       0
+       16004       SR Pfx (idx 4)     Gi0/0/0/2    10.0.12.6       0            (!)
+24000  Pop         SR Adj (idx 1)     Gi0/0/0/1    10.0.13.1       0
+24001  Pop         SR Adj (idx 3)     Gi0/0/0/1    10.0.13.1       0
+24002  Pop         SR Adj (idx 1)     Gi0/0/0/0    10.0.12.2       0
+       Pop         SR Adj (idx 1)     Gi0/0/0/2    10.0.12.6       0            (!)
+24003  Pop         SR Adj (idx 3)     Gi0/0/0/0    10.0.12.2       0
+24004  Pop         SR Adj (idx 1)     Gi0/0/0/2    10.0.12.6       0
+24005  Pop         SR Adj (idx 3)     Gi0/0/0/2    10.0.12.6       0
+24006  Pop         3.3.3.3/32         Gi0/0/0/1    10.0.13.1       0
+24007  Unlabelled  10.0.24.0/30       Gi0/0/0/0    10.0.12.2       0
+       Unlabelled  10.0.24.0/30       Gi0/0/0/2    10.0.12.6       0            (!)
+24008  Pop         2.2.2.2/32         Gi0/0/0/0    10.0.12.2       22861
+       Pop         2.2.2.2/32         Gi0/0/0/2    10.0.12.6       0            (!)
+24009  16004       4.4.4.4/32         Gi0/0/0/0    10.0.12.2       0
+       16004       4.4.4.4/32         Gi0/0/0/2    10.0.12.6       0            (!)
+24010  Pop         10.0.13.1/32       Gi0/0/0/1    10.0.13.1       3172
+24012  Pop         No ID              SRTE-XR2     point2point     0
+24013  Pop         PW(2.2.2.2:260)    Gi0/0/0/1.260 point2point     0
+24014  Aggregate   SRTE-LAB: Per-VRF Aggr[V]   \
+                                      SRTE-LAB                     0
+24015  Aggregate   INTER-AS-LAB: Per-VRF Aggr[V]   \
+                                      INTER-AS-LAB                 0
+24016  Aggregate   LAB36-OSPF: Per-VRF Aggr[V]   \
+                                      LAB36-OSPF                   0
+24017  Aggregate   LAB32-6VPE: Per-VRF Aggr[V]   \
+                                      LAB32-6VPE                   0
+24018  Unlabelled  2001:db8:3300:1::1/128   \
+                                      Gi0/0/0/1    2001:db8:13::1  0
+24019  24011       65000:362:10.36.2.2/32   \
+                                                   2.2.2.2         0
+24020  24011       65000:362:10.36.24.0/30   \
+                                                   2.2.2.2         0
+24021  24014       2001:db8:3300:2::2/128   \
+                                                   point2point     0
+24022  Aggregate   LAB37-A: Per-VRF Aggr[V]   \
+                                      LAB37-A                      1040
+24023  24016       65000:373:10.37.100.100/32   \
+                                                   2.2.2.2         0
+24024  Aggregate   10.38.13.0/30[V]   LAB38-CSC                    0
+24025  24018       65000:382:10.38.2.2/32   \
+                                                   2.2.2.2         0
+24026  24019       65000:382:198.51.100.0/24   \
+                                                   2.2.2.2         0
+24027  24018       10.38.2.2/32[V]                 2.2.2.2         0
+24028  28          198.51.100.0/24[V]              10.38.13.1      0
+24029  Pop         10.38.1.1/32[V]                 10.38.13.1      0
+RP/0/0/CPU0:XR1#
+
+=== Ingress label and recursion | source 6b1cf34c-eafc-4a74-8acb-aeb58e3265d6 ===
+RP/0/0/CPU0:XR1#show mpls interfaces
+Wed Dec 16 06:12:41.217 UTC
+Interface                  LDP      Tunnel   Static   Enabled
+-------------------------- -------- -------- -------- --------
+GigabitEthernet0/0/0/0     No       Yes      No       Yes
+GigabitEthernet0/0/0/1     Yes      Yes      No       Yes
+GigabitEthernet0/0/0/2     No       Yes      No       Yes
+GigabitEthernet0/0/0/1.380 No       No       No       Yes
+RP/0/0/CPU0:XR1#show mpls forwarding labels 24027 detail
+Wed Dec 16 06:12:41.267 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes
+Label  Label       or ID              Interface                    Switched
+------ ----------- ------------------ ------------ --------------- ------------
+24027  24018       10.38.2.2/32[V]                 2.2.2.2         2080
+     Updated: Dec 16 06:08:37.423
+     Path Flags: 0x6000 [  ]
+     Version: 5, Priority: 3
+     Label Stack (Top -> Bottom): { 24018 }
+     NHID: 0x0, Encap-ID: N/A, Path idx: 0, Backup path idx: 0, Weight: 0
+     MAC/Encaps: 0/4, MTU: 0
+     Packets Switched: 20
+
+RP/0/0/CPU0:XR1#show cef vrf LAB38-CSC 10.38.2.2/32 detail
+Wed Dec 16 06:12:41.727 UTC
+10.38.2.2/32, version 5, internal 0x1000001 0x0 (ptr 0xa12d62ec) [1], 0x0 (0x0), 0x208 (0xa155b5a0)
+ Updated Dec 16 06:08:37.423
+ Prefix Len 32, traffic index 0, precedence n/a, priority 3
+ Extensions: context-label:24027
+  gateway array (0xa1220a94) reference count 3, flags 0x2078, source rib (7), 0 backups
+                [1 type 5 flags 0x48441 (0xa1575cbc) ext 0x0 (0x0)]
+  LW-LDI[type=0, refc=0, ptr=0x0, sh-ldi=0x0]
+  gateway array update type-time 1 Dec 16 06:08:37.423
+ LDI Update time Dec 16 06:08:37.423
+   via 2.2.2.2/32, 14 dependencies, recursive [flags 0x6000]
+    path-idx 0 NHID 0x0 [0xa15c40ec 0x0]
+    recursion-via-/32
+    next hop VRF - 'default', table - 0xe0000000
+    next hop 2.2.2.2/32 via 24008/0/21
+     local label 24027
+     next hop 10.0.12.2/32 Gi0/0/0/0    labels imposed {ImplNull 24018}
+
+
+    Load distribution: 0 (refcount 1)
+
+    Hash  OK  Interface                 Address
+    0     Y   Unknown                   24008/0
+RP/0/0/CPU0:XR1#
