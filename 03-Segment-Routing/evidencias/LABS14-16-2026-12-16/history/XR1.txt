@@ -1,0 +1,306 @@
+show configuration commit changes 1000000020
+
+Wed Dec 16 06:43:26.051 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+!
+route-policy IBGP-XR2-BASE
+  if destination in (172.20.2.1/32) then
+    set extcommunity color COLOR100
+  endif
+  pass
+end-policy
+!
+router bgp 65000
+ neighbor 2.2.2.2
+  address-family ipv4 unicast
+   route-policy IBGP-XR2-BASE in
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000019
+
+Wed Dec 16 06:43:26.371 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+!
+route-policy IBGP-XR2-IN
+  if destination in (198.51.100.0/24) then
+    set local-preference 200
+  endif
+  if destination in (172.20.2.1/32) then
+    set extcommunity color COLOR100
+  endif
+  pass
+end-policy
+!
+router bgp 65000
+ neighbor 2.2.2.2
+  address-family ipv4 unicast
+   route-policy IBGP-XR2-IN in
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000017
+
+Wed Dec 16 06:43:27.020 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+router isis CORE
+ interface GigabitEthernet0/0/0/0
+  no bfd minimum-interval 300
+  no bfd multiplier 3
+  no bfd fast-detect ipv4
+ !
+ interface GigabitEthernet0/0/0/2
+  no bfd minimum-interval 300
+  no bfd multiplier 3
+  no bfd fast-detect ipv4
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000016
+
+Wed Dec 16 06:43:27.360 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+router isis CORE
+ interface GigabitEthernet0/0/0/0
+  bfd minimum-interval 300
+  bfd multiplier 3
+  bfd fast-detect ipv4
+ !
+ interface GigabitEthernet0/0/0/2
+  bfd minimum-interval 300
+  bfd multiplier 3
+  bfd fast-detect ipv4
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000013
+
+Wed Dec 16 06:43:28.340 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+router isis CORE
+ interface GigabitEthernet0/0/0/0
+  address-family ipv4 unicast
+   fast-reroute per-prefix
+   fast-reroute per-prefix ti-lfa
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000012
+
+Wed Dec 16 06:43:28.660 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+!
+route-policy SRTE-COLOR-VPN
+  if destination in (172.20.200.2/32) then
+    set extcommunity color COLOR100
+  endif
+  pass
+end-policy
+!
+router bgp 65000
+ neighbor 2.2.2.2
+  address-family vpnv4 unicast
+   route-policy SRTE-COLOR-VPN in
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000011
+
+Wed Dec 16 06:43:28.990 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+vrf SRTE-LAB
+ address-family ipv4 unicast
+  import route-target
+   65000:100
+  !
+  export route-target
+   65000:100
+  !
+ !
+!
+interface Loopback200
+ vrf SRTE-LAB
+ ipv4 address 172.20.200.1 255.255.255.255
+!
+router bgp 65000
+ address-family vpnv4 unicast
+ !
+ neighbor 2.2.2.2
+  address-family vpnv4 unicast
+   route-policy PASS-ALL in
+   route-policy PASS-ALL out
+  !
+ !
+ vrf SRTE-LAB
+  rd 65000:1
+  address-family ipv4 unicast
+   label mode per-vrf
+   redistribute connected
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000010
+
+Wed Dec 16 06:43:29.310 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+!
+extcommunity-set opaque COLOR100
+  100
+end-set
+!
+route-policy PASS-ALL
+  pass
+end-policy
+!
+route-policy SET-SRTE-COLOR
+  if destination in (172.20.2.1/32) then
+    set extcommunity color COLOR100
+  endif
+  pass
+end-policy
+!
+router bgp 65000
+ bgp router-id 1.1.1.1
+ address-family ipv4 unicast
+ !
+ neighbor 2.2.2.2
+  remote-as 65000
+  update-source Loopback0
+  address-family ipv4 unicast
+   route-policy SET-SRTE-COLOR in
+   route-policy PASS-ALL out
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000008
+
+Wed Dec 16 06:43:29.960 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+segment-routing
+ traffic-eng
+  segment-list name LINK-ALTERNATIVO
+   index 10 mpls label 24004
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000007
+
+Wed Dec 16 06:43:30.290 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+segment-routing
+ traffic-eng
+  segment-list name LINK-ALTERNATIVO
+  !
+  policy SRTE-XR2
+   color 100 end-point ipv4 2.2.2.2
+   candidate-paths
+    preference 100
+     explicit segment-list LINK-ALTERNATIVO
+     !
+    !
+   !
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000006
+
+Wed Dec 16 06:43:30.620 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+interface GigabitEthernet0/0/0/2
+ description LINK-XR2-SRTE
+ ipv4 address 10.0.12.5 255.255.255.252
+ no shutdown
+!
+router isis CORE
+ interface GigabitEthernet0/0/0/2
+  point-to-point
+  address-family ipv4 unicast
+   metric 100
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR1#
+show configuration commit changes 1000000001
+
+Wed Dec 16 06:43:32.260 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+hostname XR1
+interface Loopback0
+ description SR-MPLS-NODE-XR1
+ ipv4 address 1.1.1.1 255.255.255.255
+!
+interface GigabitEthernet0/0/0/0
+ description LINK-TO-XR2
+ ipv4 address 10.0.12.1 255.255.255.252
+ no shutdown
+!
+router isis CORE
+ is-type level-2-only
+ net 49.0001.0000.0001.0001.00
+ address-family ipv4 unicast
+  metric-style wide
+  mpls traffic-eng level-2-only
+  mpls traffic-eng router-id Loopback0
+  router-id Loopback0
+  segment-routing mpls
+ !
+ interface Loopback0
+  passive
+  address-family ipv4 unicast
+   prefix-sid index 1
+  !
+ !
+ interface GigabitEthernet0/0/0/0
+  point-to-point
+  address-family ipv4 unicast
+   metric 10
+  !
+ !
+!
+mpls traffic-eng
+!
+end
+
+RP/0/0/CPU0:XR1#

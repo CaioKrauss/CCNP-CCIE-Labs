@@ -38,3 +38,8 @@ A recovered **prior assistant summary** from 2026-11-17 describes BFD/IS-IS conf
 
 I’m keeping the earlier assistant summary separate from my device output.
 
+## What I verified on 16 December 2026
+
+I found the original changes in both XR commit histories. On 17 November I enabled IPv4 BFD under IS-IS on both links with a 300 ms minimum interval and a multiplier of 3. About six minutes later I removed those settings. That explains why both links now show BFD disabled. The commits recover the configuration sequence, but I still don't have the November session output to verify the reported states.
+
+[XR1 commit history](../03-Segment-Routing/evidencias/LABS14-16-2026-12-16/history/XR1.txt) · [XR2 commit history](../03-Segment-Routing/evidencias/LABS14-16-2026-12-16/history/XR2.txt) · [XR1 sessions](../03-Segment-Routing/evidencias/LABS14-16-2026-12-16/outputs/XR1.txt) · [XR2 sessions](../03-Segment-Routing/evidencias/LABS14-16-2026-12-16/outputs/XR2.txt) · [Full report and snapshots](../03-Segment-Routing/evidencias/LABS14-16-2026-12-16/README.md)

@@ -1,0 +1,519 @@
+
+=== 2026-12-16T03:41:40-03:00 ===
+show isis adjacency
+
+Wed Dec 16 06:41:39.608 UTC
+
+IS-IS CORE Level-2 adjacencies:
+System Id      Interface        SNPA           State Hold Changed  NSF IPv4 IPv6
+                                                                       BFD  BFD 
+R2             Gi0/0/0/1        *PtoP*         Up    27   01:03:22 Yes None None
+XR1            Gi0/0/0/0        *PtoP*         Up    28   01:03:22 Yes None None
+XR1            Gi0/0/0/2        *PtoP*         Up    22   01:03:22 Yes None None
+
+Total adjacency count: 3
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:40-03:00 ===
+show bfd session
+
+Wed Dec 16 06:41:39.898 UTC
+
+
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:40-03:00 ===
+show bfd summary
+
+Wed Dec 16 06:41:40.138 UTC
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:41-03:00 ===
+show isis fast-reroute 1.1.1.1/32 detail
+
+Wed Dec 16 06:41:40.388 UTC
+
+L2 1.1.1.1/32 [10/115] medium priority
+     via 10.0.12.1, GigabitEthernet0/0/0/0, XR1, SRGB Base: 16000, Weight: 0
+       No FRR backup
+     src XR1.00-00, 1.1.1.1, prefix-SID index 1, R:0 N:1 P:0 E:0 V:0 L:0
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:41-03:00 ===
+show route 1.1.1.1/32 detail
+
+Wed Dec 16 06:41:40.668 UTC
+
+Routing entry for 1.1.1.1/32
+  Known via "isis CORE", distance 115, metric 10, labeled SR, type level-2
+  Installed Dec 16 05:38:20.028 for 01:03:20
+  Routing Descriptor Blocks
+    10.0.12.1, from 1.1.1.1, via GigabitEthernet0/0/0/0
+      Route metric is 10
+      Label: 0x3 (3)
+      Tunnel ID: None
+      Binding Label: None
+      Extended communities count: 0
+      Path id:1	      Path ref count:0
+      NHID:0x2(Ref:5)
+  Route version is 0x2 (2)
+  Local Label: 0x3e81 (16001)
+  IP Precedence: Not Set
+  QoS Group ID: Not Set
+  Flow-tag: Not Set
+  Fwd-class: Not Set
+  Route Priority: RIB_PRIORITY_NON_RECURSIVE_MEDIUM (7) SVD Type RIB_SVD_TYPE_LOCAL
+  Download Priority 1, Download Version 16
+  No advertising protos. 
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:41-03:00 ===
+show cef 1.1.1.1/32 detail
+
+Wed Dec 16 06:41:40.958 UTC
+1.1.1.1/32, version 11, labeled SR, internal 0x1000001 0x85 (ptr 0xa12d4c14) [4], 0x0 (0xa12b9a4c), 0xa20 (0xa155b280)
+ Updated Oct 19 01:29:13.051 
+ local adjacency 10.0.12.1
+ Prefix Len 32, traffic index 0, precedence n/a, priority 15
+  gateway array (0xa121f150) reference count 3, flags 0x68, source lsd (5), 2 backups
+                [3 type 4 flags 0x8401 (0xa1575500) ext 0x0 (0x0)]
+  LW-LDI[type=1, refc=1, ptr=0xa12b9a4c, sh-ldi=0xa1575500]
+  gateway array update type-time 1 Oct 19 01:29:13.051
+ LDI Update time Dec 16 05:41:46.804
+ LW-LDI-TS Dec 16 05:41:46.804
+   via 10.0.12.1/32, GigabitEthernet0/0/0/0, 12 dependencies, weight 0, class 0 [flags 0x0]
+    path-idx 0 NHID 0x0 [0xa1706280 0xa170644c]
+    next hop 10.0.12.1/32
+    local adjacency
+     local label 24006      labels imposed {ImplNull}
+
+
+    Load distribution: 0 (refcount 3)
+
+    Hash  OK  Interface                 Address
+    0     Y   GigabitEthernet0/0/0/0    10.0.12.1      
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:41-03:00 ===
+show isis interface GigabitEthernet0/0/0/0 detail
+
+                                                           ^
+% Invalid input detected at '^' marker.
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:42-03:00 ===
+show logging | include BFD
+
+Wed Dec 16 06:41:41.478 UTC
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:42-03:00 ===
+show mpls forwarding
+
+Wed Dec 16 06:41:41.728 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes       
+Label  Label       or ID              Interface                    Switched    
+------ ----------- ------------------ ------------ --------------- ------------
+16001  Pop         SR Pfx (idx 1)     Gi0/0/0/0    10.0.12.1       8032        
+16003  16003       SR Pfx (idx 3)     Gi0/0/0/0    10.0.12.1       0           
+16004  Pop         SR Pfx (idx 4)     Gi0/0/0/1    10.0.24.2       0           
+24000  Pop         SR Adj (idx 1)     Gi0/0/0/1    10.0.24.2       0           
+24001  Pop         SR Adj (idx 3)     Gi0/0/0/1    10.0.24.2       0           
+24002  Pop         SR Adj (idx 1)     Gi0/0/0/0    10.0.12.1       0           
+24003  Pop         SR Adj (idx 3)     Gi0/0/0/0    10.0.12.1       0           
+24004  Pop         SR Adj (idx 1)     Gi0/0/0/2    10.0.12.5       0           
+24005  Pop         SR Adj (idx 3)     Gi0/0/0/2    10.0.12.5       0           
+24006  Pop         1.1.1.1/32         Gi0/0/0/0    10.0.12.1       38105       
+24007  Unlabelled  10.0.13.0/30       Gi0/0/0/0    10.0.12.1       0           
+24008  16003       3.3.3.3/32         Gi0/0/0/0    10.0.12.1       0           
+24009  Pop         4.4.4.4/32         Gi0/0/0/1    10.0.24.2       7336        
+24010  Pop         PW(1.1.1.1:260)    Gi0/0/0/1.260 point2point     0           
+24011  Aggregate   LAB36-OSPF: Per-VRF Aggr[V]   \
+                                      LAB36-OSPF                   0           
+24012  Aggregate   LAB32-6VPE: Per-VRF Aggr[V]   \
+                                      LAB32-6VPE                   0           
+24013  24018       2001:db8:3300:1::1/128   \
+                                                   point2point     0           
+24014  Unlabelled  2001:db8:3300:2::2/128   \
+                                      Gi0/0/0/1    2001:db8:24::2  0           
+24015  Aggregate   LAB37-B: Per-VRF Aggr[V]   \
+                                      LAB37-B                      0           
+24016  Aggregate   LAB37-SVC: Per-VRF Aggr[V]   \
+                                      LAB37-SVC                    102960      
+24018  Pop         10.38.2.2/32[V]                 10.38.24.2      0           
+24019  28          198.51.100.0/24[V]              10.38.24.2      0           
+24020  24029       10.38.1.1/32[V]                 1.1.1.1         0           
+24022  Aggregate   LAB38-CSC: Per-VRF Aggr[V]   \
+                                      LAB38-CSC                    0           
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:41:42-03:00 ===
+show configuration commit list 30
+
+Wed Dec 16 06:41:42.048 UTC
+SNo. Label/ID              User      Line                Client      Time Stamp
+~~~~ ~~~~~~~~              ~~~~      ~~~~                ~~~~~~      ~~~~~~~~~~
+1    1000000065            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:16:05 2026
+2    1000000064            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:15:30 2026
+3    1000000063            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:14:21 2026
+4    1000000062            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:13:23 2026
+5    1000000061            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:08:21 2026
+6    1000000060            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:48:03 2026
+7    1000000059            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:44 2026
+8    1000000058            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:38 2026
+9    1000000057            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:33 2026
+10   1000000056            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:27 2026
+11   1000000055            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:20 2026
+12   1000000054            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 07:06:44 2026
+13   1000000053            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 07:06:02 2026
+14   1000000052            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:58:06 2026
+15   1000000051            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:57:37 2026
+16   1000000050            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:57:31 2026
+17   1000000049            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:49:41 2026
+18   1000000048            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:48:32 2026
+19   1000000047            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:46:29 2026
+20   1000000046            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:46:24 2026
+21   1000000045            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:26:31 2026
+22   1000000044            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:45:56 2026
+23   1000000043            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:39:16 2026
+24   1000000042            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:37:45 2026
+25   1000000041            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:29:39 2026
+26   1000000040            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:23:33 2026
+27   1000000039            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:23:11 2026
+28   1000000038            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:22:05 2026
+29   1000000037            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:24:19 2026
+30   1000000036            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:23:12 2026
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:34-03:00 ===
+show isis interface GigabitEthernet0/0/0/0
+
+Wed Dec 16 06:43:34.030 UTC
+
+GigabitEthernet0/0/0/0      Enabled
+  Adjacency Formation:      Enabled
+  Prefix Advertisement:     Enabled
+  IPv4 BFD:                 Disabled
+  IPv6 BFD:                 Disabled
+  BFD Min Interval:         150
+  BFD Multiplier:           3
+  Bandwidth:                1000000
+  
+  Circuit Type:             level-2-only (Interface circuit type is level-1-2)
+  Media Type:               P2P
+  Circuit Number:           0
+  Extended Circuit Number:  4
+  Next P2P IIH in:          3 s
+  LSP Rexmit Queue Size:    0
+  
+  Level-2                   
+    Adjacency Count:        1
+    LSP Pacing Interval:    33 ms
+    PSNP Entry Queue Size:  0
+    Hello Interval:         10 s
+    Hello Multiplier:       3
+  
+  CLNS I/O
+    Protocol State:         Up
+    MTU:                    1497
+    SNPA:                   5000.000a.0001
+    Layer-2 MCast Groups Membership:
+      All ISs:              Yes
+  
+  IPv4 Unicast Topology:    Enabled
+    Adjacency Formation:    Running
+    Prefix Advertisement:   Running
+    Metric (L1/L2):         10/10
+    Weight (L1/L2):         0/0
+    MPLS Max Label Stack(PRI/BKP/SRTE):1/3/10
+    MPLS LDP Sync (L1/L2):  Disabled/Disabled
+    FRR (L1/L2):            L1 Not Enabled     L2 Not Enabled 
+      FRR Type:             None               None           
+    
+    IPv4 Address Family:    Enabled
+      Protocol State:       Up
+      Forwarding Address(es):10.0.12.2
+      Global Prefix(es):    10.0.12.0/30
+    
+    LSP transmit timer expires in 0 ms
+    LSP transmission is idle
+    Can send up to 9 back-to-back LSPs in the next 0 ms
+    
+  RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:35-03:00 ===
+show isis interface GigabitEthernet0/0/0/2
+
+Wed Dec 16 06:43:34.310 UTC
+
+GigabitEthernet0/0/0/2      Enabled
+  Adjacency Formation:      Enabled
+  Prefix Advertisement:     Enabled
+  IPv4 BFD:                 Disabled
+  IPv6 BFD:                 Disabled
+  BFD Min Interval:         150
+  BFD Multiplier:           3
+  Bandwidth:                1000000
+  
+  Circuit Type:             level-2-only (Interface circuit type is level-1-2)
+  Media Type:               P2P
+  Circuit Number:           0
+  Extended Circuit Number:  6
+  Next P2P IIH in:          444 ms
+  LSP Rexmit Queue Size:    0
+  
+  Level-2                   
+    Adjacency Count:        1
+    LSP Pacing Interval:    33 ms
+    PSNP Entry Queue Size:  0
+    Hello Interval:         10 s
+    Hello Multiplier:       3
+  
+  CLNS I/O
+    Protocol State:         Up
+    MTU:                    1497
+    SNPA:                   5000.000a.0003
+    Layer-2 MCast Groups Membership:
+      All ISs:              Yes
+  
+  IPv4 Unicast Topology:    Enabled
+    Adjacency Formation:    Running
+    Prefix Advertisement:   Running
+    Metric (L1/L2):         100/100
+    Weight (L1/L2):         0/0
+    MPLS Max Label Stack(PRI/BKP/SRTE):1/3/10
+    MPLS LDP Sync (L1/L2):  Disabled/Disabled
+    FRR (L1/L2):            L1 Not Enabled     L2 Not Enabled 
+      FRR Type:             None               None           
+    
+    IPv4 Address Family:    Enabled
+      Protocol State:       Up
+      Forwarding Address(es):10.0.12.6
+      Global Prefix(es):    10.0.12.4/30
+    
+    LSP transmit timer expires in 0 ms
+    LSP transmission is idle
+    Can send up to 10 back-to-back LSPs in the next 0 ms
+    
+  RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:35-03:00 ===
+show bfd session detail
+
+Wed Dec 16 06:43:34.630 UTC
+
+
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:35-03:00 ===
+show route 172.20.2.1/32
+
+Wed Dec 16 06:43:34.870 UTC
+
+Routing entry for 172.20.2.1/32
+  Known via "local", distance 0, metric 0 (connected)
+  Installed Dec 16 05:38:15.628 for 01:05:19
+  Routing Descriptor Blocks
+    directly connected, via Loopback100
+      Route metric is 0
+  No advertising protos. 
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:35-03:00 ===
+show route vrf SRTE-LAB 172.20.200.2/32
+
+Wed Dec 16 06:43:35.160 UTC
+
+Routing entry for 172.20.200.2/32
+  Known via "local", distance 0, metric 0 (connected)
+  Installed Dec 16 05:38:15.628 for 01:05:19
+  Routing Descriptor Blocks
+    directly connected, via Loopback200
+      Route metric is 0
+  No advertising protos. 
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:36-03:00 ===
+show bgp ipv4 unicast summary
+
+Wed Dec 16 06:43:35.440 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 14
+BGP main routing table version 14
+BGP NSR Initial initsync version 4 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker              14         14         14         14          14           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65000      92      91       14    0    0 01:05:13          3
+10.0.24.2         0 65102      72      71       14    0    0 01:05:16          1
+
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:36-03:00 ===
+show bgp vpnv4 unicast summary
+
+Wed Dec 16 06:43:35.730 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0   RD version: 0
+BGP main routing table version 70
+BGP NSR Initial initsync version 13 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker              70         70         70         70          70           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+1.1.1.1           0 65000      92      91       70    0    0 01:05:13          8
+
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:36-03:00 ===
+ping 1.1.1.1 source 2.2.2.2 repeat 5
+
+Wed Dec 16 06:43:36.020 UTC
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 1.1.1.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:37-03:00 ===
+ping 10.0.12.5 source 10.0.12.6 repeat 5
+
+Wed Dec 16 06:43:36.440 UTC
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.12.5, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:37-03:00 ===
+show bgp ipv4 unicast 172.20.2.1/32 detail
+
+Wed Dec 16 06:43:36.860 UTC
+% Network not in table
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:37-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32 detail
+
+Wed Dec 16 06:43:37.110 UTC
+% Network not in table
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:38-03:00 ===
+show bgp ipv4 unicast neighbors 1.1.1.1 advertised-routes
+
+Wed Dec 16 06:43:37.360 UTC
+Network            Next Hop        From            AS Path
+10.38.2.2/32       2.2.2.2         10.0.24.2       65102i
+
+Processed 1 prefixes, 1 paths
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:38-03:00 ===
+show bgp vpnv4 unicast neighbors 1.1.1.1 advertised-routes
+
+Wed Dec 16 06:43:37.640 UTC
+Network            Next Hop        From            AS Path
+Route Distinguisher: 65000:362
+10.36.2.2/32       2.2.2.2         Local           ?
+10.36.24.0/30      2.2.2.2         Local           ?
+Route Distinguisher: 65000:373
+10.37.100.100/32   2.2.2.2         Local           ?
+Route Distinguisher: 65000:382
+10.38.2.2/32       2.2.2.2         10.38.24.2      65102i
+198.51.100.0/24    2.2.2.2         10.38.24.2      65102i
+
+Processed 5 prefixes, 5 paths
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:43:38-03:00 ===
+show configuration commit list
+
+Wed Dec 16 06:43:37.920 UTC
+SNo. Label/ID              User      Line                Client      Time Stamp
+~~~~ ~~~~~~~~              ~~~~      ~~~~                ~~~~~~      ~~~~~~~~~~
+1    1000000065            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:16:05 2026
+2    1000000064            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:15:30 2026
+3    1000000063            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:14:21 2026
+4    1000000062            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:13:23 2026
+5    1000000061            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:08:21 2026
+6    1000000060            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:48:03 2026
+7    1000000059            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:44 2026
+8    1000000058            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:38 2026
+9    1000000057            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:33 2026
+10   1000000056            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:27 2026
+11   1000000055            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 05:47:20 2026
+12   1000000054            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 07:06:44 2026
+13   1000000053            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 07:06:02 2026
+14   1000000052            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:58:06 2026
+15   1000000051            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:57:37 2026
+16   1000000050            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:57:31 2026
+17   1000000049            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:49:41 2026
+18   1000000048            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:48:32 2026
+19   1000000047            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:46:29 2026
+20   1000000046            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:46:24 2026
+21   1000000045            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  8 06:26:31 2026
+22   1000000044            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:45:56 2026
+23   1000000043            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:39:16 2026
+24   1000000042            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:37:45 2026
+25   1000000041            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:29:39 2026
+26   1000000040            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:23:33 2026
+27   1000000039            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:23:11 2026
+28   1000000038            <REDACTED>     con0_0_CPU0         CLI         Mon Dec  7 04:22:05 2026
+29   1000000037            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:24:19 2026
+30   1000000036            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:23:12 2026
+31   1000000035            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:22:14 2026
+32   1000000034            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:21:24 2026
+33   1000000033            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:20:07 2026
+34   1000000032            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:19:39 2026
+35   1000000031            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:19:27 2026
+36   1000000030            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:17:15 2026
+37   1000000029            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:16:23 2026
+38   1000000028            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:15:55 2026
+39   1000000027            <REDACTED>     con0_0_CPU0         CLI         Fri Dec  4 04:15:00 2026
+40   1000000026            <REDACTED>     con0_0_CPU0         CLI         Thu Dec  3 01:52:21 2026
+41   1000000025            <REDACTED>     con0_0_CPU0         CLI         Thu Dec  3 01:41:37 2026
+42   1000000024            <REDACTED>     con0_0_CPU0         CLI         Thu Dec  3 01:36:57 2026
+43   1000000023            <REDACTED>     con0_0_CPU0         CLI         Thu Dec  3 01:35:22 2026
+44   1000000022            <REDACTED>     con0_0_CPU0         CLI         Thu Dec  3 01:34:34 2026
+45   1000000021            <REDACTED>     con0_0_CPU0         CLI         Thu Dec  3 01:26:02 2026
+46   1000000020            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  1 01:59:44 2026
+47   1000000019            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  1 01:56:54 2026
+48   1000000018            <REDACTED>     con0_0_CPU0         CLI         Tue Dec  1 01:53:06 2026
+49   1000000017            <REDACTED>     con0_0_CPU0         CLI         Mon Nov 30 04:28:24 2026
+50   1000000016            <REDACTED>     con0_0_CPU0         CLI         Mon Nov 30 03:53:10 2026
+51   1000000015            <REDACTED>     con0_0_CPU0         CLI         Mon Nov 30 01:29:40 2026
+52   1000000014            <REDACTED>     con0_0_CPU0         CLI         Mon Nov 30 01:28:04 2026
+53   1000000013            <REDACTED>     con0_0_CPU0         CLI         Wed Nov 18 19:33:05 2026
+54   1000000012            <REDACTED>     con0_0_CPU0         CLI         Wed Nov 18 19:32:44 2026
+55   1000000011            <REDACTED>     con0_0_CPU0         CLI         Wed Nov 18 19:27:01 2026
+56   1000000010            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 05:26:55 2026
+57   1000000009            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 05:04:54 2026
+58   1000000008            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 05:02:29 2026
+59   1000000007            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 04:56:24 2026
+60   1000000006            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 02:41:23 2026
+61   1000000005            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 02:34:00 2026
+62   1000000004            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 02:22:38 2026
+63   1000000003            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 01:56:44 2026
+64   1000000002            <REDACTED>     con0_0_CPU0         CLI         Tue Nov 17 01:48:34 2026
+65   1000000001            <REDACTED>     con0_0_CPU0         CLI         Mon Nov 16 20:41:04 2026
+RP/0/0/CPU0:XR2#

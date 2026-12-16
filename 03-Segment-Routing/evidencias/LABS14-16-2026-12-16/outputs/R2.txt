@@ -1,0 +1,37 @@
+
+=== 2026-12-16T03:44:04-03:00 ===
+show privilege
+Current privilege level is 15
+R2#
+
+=== 2026-12-16T03:44:04-03:00 ===
+show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        10.0.24.2       YES NVRAM  up                    up      
+FastEthernet0/0.260    172.26.0.2      YES NVRAM  up                    up      
+FastEthernet0/0.320    unassigned      YES unset  up                    up      
+FastEthernet0/0.360    10.36.24.2      YES NVRAM  up                    up      
+FastEthernet0/0.371    10.37.24.2      YES manual up                    up      
+FastEthernet0/0.380    10.38.24.2      YES manual up                    up      
+Loopback0              4.4.4.4         YES NVRAM  up                    up      
+Loopback31             unassigned      YES unset  up                    up      
+Loopback32             unassigned      YES unset  up                    up      
+Loopback33             unassigned      YES unset  up                    up      
+Loopback36             10.36.2.2       YES NVRAM  up                    up      
+Loopback37             10.37.2.2       YES manual up                    up      
+Loopback38             10.38.2.2       YES manual up                    up      
+Tunnel0                unassigned      YES unset  up                    up      
+Tunnel1                unassigned      YES unset  up                    up      
+R2#
+
+=== 2026-12-16T03:44:04-03:00 ===
+show isis neighbors
+
+Tag CORE:
+System Id      Type Interface   IP Address      State Holdtime Circuit Id
+XR2            L2   Fa0/0       10.0.24.1       UP    18       00
+R2#
+
+=== 2026-12-16T03:44:04-03:00 ===
+show bfd neighbors
+R2#

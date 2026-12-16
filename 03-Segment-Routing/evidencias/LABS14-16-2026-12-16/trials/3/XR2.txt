@@ -1,0 +1,211 @@
+
+=== 2026-12-16T03:50:10-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32 detail
+
+Wed Dec 16 06:50:10.193 UTC
+BGP routing table entry for 172.20.200.2/32, Route Distinguisher: 65000:2
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 74          74
+    Flags: 0x00000001+0x00000200; 
+Last Modified: Dec 16 06:49:37.275 for 00:00:32
+Paths: (0 available, no best path)
+  Not advertised to any peer
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:50:11-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.1/32 detail
+
+Wed Dec 16 06:50:10.473 UTC
+BGP routing table entry for 172.20.200.1/32, Route Distinguisher: 65000:2
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 22          22
+    Flags: 0x00001001+0x00000000; 
+Last Modified: Dec 16 05:42:10.275 for 01:08:00
+Paths: (1 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Flags: 0x4000000005060005, import: 0x80
+  Not advertised to any peer
+  Local
+    1.1.1.1 (metric 10) from 1.1.1.1 (1.1.1.1)
+      Received Label 24014 
+      Origin incomplete, metric 0, localpref 100, valid, internal, best, group-best, import-candidate, imported
+      Received Path ID 0, Local Path ID 0, version 22
+      Extended community: RT:65000:100 
+      Source AFI: VPNv4 Unicast, Source VRF: default, Source Route Distinguisher: 65000:1
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:50:12-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32
+
+Wed Dec 16 06:50:11.863 UTC
+BGP routing table entry for 172.20.200.2/32, Route Distinguisher: 65000:2
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 74          74
+Last Modified: Dec 16 06:49:37.275 for 00:00:34
+Paths: (0 available, no best path)
+  Not advertised to any peer
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:50:12-03:00 ===
+show route vrf SRTE-LAB 172.20.200.2/32
+
+Wed Dec 16 06:50:12.103 UTC
+
+Routing entry for 172.20.200.2/32
+  Known via "local", distance 0, metric 0 (connected)
+  Installed Dec 16 05:38:15.628 for 01:11:56
+  Routing Descriptor Blocks
+    directly connected, via Loopback200
+      Route metric is 0
+  No advertising protos. 
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:50:13-03:00 ===
+configure exclusive
+
+Wed Dec 16 06:50:12.383 UTC
+RP/0/0/CPU0:XR2(config)#
+
+=== 2026-12-16T03:50:13-03:00 ===
+router bgp 65000
+
+RP/0/0/CPU0:XR2(config-bgp)#
+
+=== 2026-12-16T03:50:13-03:00 ===
+vrf SRTE-LAB
+
+RP/0/0/CPU0:XR2(config-bgp-vrf)#
+
+=== 2026-12-16T03:50:13-03:00 ===
+address-family ipv4 unicast
+
+RP/0/0/CPU0:XR2(config-bgp-vrf-af)#
+
+=== 2026-12-16T03:50:14-03:00 ===
+label mode per-vrf
+
+RP/0/0/CPU0:XR2(config-bgp-vrf-af)#
+
+=== 2026-12-16T03:50:14-03:00 ===
+network 172.20.200.2/32
+
+RP/0/0/CPU0:XR2(config-bgp-vrf-af)#
+
+=== 2026-12-16T03:50:14-03:00 ===
+root
+
+RP/0/0/CPU0:XR2(config)#
+
+=== 2026-12-16T03:50:14-03:00 ===
+show configuration
+
+Wed Dec 16 06:50:14.143 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+router bgp 65000
+ vrf SRTE-LAB
+  address-family ipv4 unicast
+   label mode per-vrf
+   network 172.20.200.2/32
+  !
+ !
+!
+end
+
+RP/0/0/CPU0:XR2(config)#
+
+=== 2026-12-16T03:50:18-03:00 ===
+commit confirmed 60
+
+Wed Dec 16 06:50:14.433 UTC
+RP/0/0/CPU0:XR2(config)#
+
+=== 2026-12-16T03:50:30-03:00 ===
+do show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32 detail
+
+Wed Dec 16 06:50:29.762 UTC
+BGP routing table entry for 172.20.200.2/32, Route Distinguisher: 65000:2
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 75          75
+    Flags: 0x00040001+0x00000200; 
+Last Modified: Dec 16 06:50:16.275 for 00:00:13
+Paths: (1 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Flags: 0x40000000050401a3, import: 0x20
+  Not advertised to any peer
+  Local
+    0.0.0.0 from 0.0.0.0 (2.2.2.2)
+      Origin IGP, metric 0, localpref 100, weight 32768, valid, local, best, group-best, import-candidate
+      Received Path ID 0, Local Path ID 0, version 75
+      Extended community: RT:65000:100 
+RP/0/0/CPU0:XR2(config)#
+
+=== 2026-12-16T03:50:30-03:00 ===
+do show bgp vpnv4 unicast neighbors 1.1.1.1 advertised-routes
+
+Wed Dec 16 06:50:30.051 UTC
+Network            Next Hop        From            AS Path
+Route Distinguisher: 65000:362
+10.36.2.2/32       2.2.2.2         Local           ?
+10.36.24.0/30      2.2.2.2         Local           ?
+Route Distinguisher: 65000:373
+10.37.100.100/32   2.2.2.2         Local           ?
+Route Distinguisher: 65000:382
+10.38.2.2/32       2.2.2.2         10.38.24.2      65102i
+198.51.100.0/24    2.2.2.2         10.38.24.2      65102i
+
+Processed 5 prefixes, 5 paths
+RP/0/0/CPU0:XR2(config)#
+
+=== 2026-12-16T03:50:52-03:00 ===
+abort
+
+
+% Rolling back unconfirmed trial commit immediately.
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:51:07-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32 detail
+
+Wed Dec 16 06:51:06.929 UTC
+BGP routing table entry for 172.20.200.2/32, Route Distinguisher: 65000:2
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 76          76
+    Local Label: 24017 (with rewrite); 
+    Flags: 0x00080001+0x00000200; 
+Last Modified: Dec 16 06:50:53.275 for 00:00:13
+Paths: (0 available, no best path)
+  Advertised to PE peers (in unique update groups):
+    1.1.1.1         
+RP/0/0/CPU0:XR2#
+
+=== 2026-12-16T03:51:07-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.1/32 detail
+
+Wed Dec 16 06:51:07.209 UTC
+BGP routing table entry for 172.20.200.1/32, Route Distinguisher: 65000:2
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 22          22
+    Flags: 0x00001001+0x00000000; 
+Last Modified: Dec 16 05:42:10.275 for 01:08:56
+Paths: (1 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Flags: 0x4000000005060005, import: 0x80
+  Not advertised to any peer
+  Local
+    1.1.1.1 (metric 10) from 1.1.1.1 (1.1.1.1)
+      Received Label 24014 
+      Origin incomplete, metric 0, localpref 100, valid, internal, best, group-best, import-candidate, imported
+      Received Path ID 0, Local Path ID 0, version 22
+      Extended community: RT:65000:100 
+      Source AFI: VPNv4 Unicast, Source VRF: default, Source Route Distinguisher: 65000:1
+RP/0/0/CPU0:XR2#

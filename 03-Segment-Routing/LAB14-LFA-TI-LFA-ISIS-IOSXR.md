@@ -50,3 +50,8 @@ A recovered **prior assistant summary** from 2026-11-17 reported a Local-LFA fal
 
 I confirmed later that I had run this exercise. The numbers come from a summary. I can’t use them to claim sub-50-ms recovery or establish that TI-LFA handled the failure.
 
+## What I verified on 16 December 2026
+
+I traced `2.2.2.2/32` through IS-IS, the routing table and CEF on XR1. The primary path used `10.0.12.2` on `Gi0/0/0/0`. The repair used `10.0.12.6` on `Gi0/0/0/2`. I had enabled per-prefix TI-LFA, but XR1 identified the installed backup as **Local-LFA**. I left both links up, so this check tells me which repair was ready without giving me a new convergence time.
+
+[XR1 routing and CEF output](evidencias/LABS14-16-2026-12-16/outputs/XR1.txt) · [Configuration history](evidencias/LABS14-16-2026-12-16/history/XR1.txt) · [Full report and snapshots](evidencias/LABS14-16-2026-12-16/README.md)

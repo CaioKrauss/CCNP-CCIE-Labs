@@ -57,3 +57,10 @@ A recovered **prior assistant summary** of the 2026-11-17 lab described the SR p
 
 I only have the earlier assistant summary for this part. To close the gap I’d match a specific flow to the policy and watch the alternate interface counters. A limitation in XRv 6.3.1 is still only a hypothesis.
 
+## What I verified on 16 December 2026
+
+I got **20/20 replies** from `172.20.200.2` in `SRTE-LAB` once XR1 had a CEF entry. The useful part was seeing where those packets went. XR1 received Color 100 and VPN label 24017, yet CEF still pointed to `10.0.12.2` on `Gi0/0/0/0`. The counters for binding SID 24012 and adjacency SID 24004 stayed at zero. I could reach the remote loopback, but I still couldn't demonstrate steering over the second link.
+
+I temporarily originated just the VPN /32 on XR2 and tested per-VRF labels. I rolled back each trial and checked both XR configurations against my starting point. I left the shared global table alone.
+
+[XR1 forwarding and ping](evidencias/LABS14-16-2026-12-16/trials/4/XR1.txt) · [XR2 advertisement and rollback](evidencias/LABS14-16-2026-12-16/trials/4/XR2.txt) · [Full report and snapshots](evidencias/LABS14-16-2026-12-16/README.md)

@@ -1,0 +1,224 @@
+
+=== 2026-12-16T03:47:00-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32 detail
+
+Wed Dec 16 06:46:59.526 UTC
+% Network not in table
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:00-03:00 ===
+show cef vrf SRTE-LAB 172.20.200.2/32 detail
+
+Wed Dec 16 06:46:59.806 UTC
+%Prefix not found or IP is not running. VRF SRTE-LAB.
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:00-03:00 ===
+show mpls forwarding labels 24004 detail
+
+Wed Dec 16 06:47:00.096 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes       
+Label  Label       or ID              Interface                    Switched    
+------ ----------- ------------------ ------------ --------------- ------------
+24004  Pop         SR Adj (idx 1)     Gi0/0/0/2    10.0.12.6       0           
+     Updated: Dec 16 05:38:17.258
+     Version: 9, Priority: 1
+     Label Stack (Top -> Bottom): { Imp-Null }
+     NHID: 0x0, Encap-ID: N/A, Path idx: 0, Backup path idx: 0, Weight: 0
+     MAC/Encaps: 14/14, MTU: 1500
+     Outgoing Interface: GigabitEthernet0/0/0/2 (ifhandle 0x00000080)
+     Packets Switched: 0
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:01-03:00 ===
+show segment-routing traffic-eng policy detail
+
+Wed Dec 16 06:47:00.376 UTC
+
+SR-TE policy database
+---------------------
+
+Name: SRTE-XR2 (Color: 100, End-point: 2.2.2.2)
+  Status:
+    Admin: up  Operational: up for 01:05:08 (since Dec 16 05:41:51.554)
+  Candidate-paths:
+    Preference 100:
+      Explicit: segment-list LINK-ALTERNATIVO (active)
+        Weight: 0
+          24004
+  Attributes:
+    Binding SID: 24012
+      Allocation mode: dynamic
+      State: programmed
+      Policy selected: yes
+    Forward Class: 0
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:17-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32 detail
+
+Wed Dec 16 06:47:17.285 UTC
+% Network not in table
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:18-03:00 ===
+show cef vrf SRTE-LAB 172.20.200.2/32 detail
+
+Wed Dec 16 06:47:17.565 UTC
+%Prefix not found or IP is not running. VRF SRTE-LAB.
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:18-03:00 ===
+show mpls forwarding labels 24004 detail
+
+Wed Dec 16 06:47:17.855 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes       
+Label  Label       or ID              Interface                    Switched    
+------ ----------- ------------------ ------------ --------------- ------------
+24004  Pop         SR Adj (idx 1)     Gi0/0/0/2    10.0.12.6       0           
+     Updated: Dec 16 05:38:17.259
+     Version: 9, Priority: 1
+     Label Stack (Top -> Bottom): { Imp-Null }
+     NHID: 0x0, Encap-ID: N/A, Path idx: 0, Backup path idx: 0, Weight: 0
+     MAC/Encaps: 14/14, MTU: 1500
+     Outgoing Interface: GigabitEthernet0/0/0/2 (ifhandle 0x00000080)
+     Packets Switched: 0
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:18-03:00 ===
+show segment-routing traffic-eng policy detail
+
+Wed Dec 16 06:47:18.135 UTC
+
+SR-TE policy database
+---------------------
+
+Name: SRTE-XR2 (Color: 100, End-point: 2.2.2.2)
+  Status:
+    Admin: up  Operational: up for 01:05:26 (since Dec 16 05:41:51.554)
+  Candidate-paths:
+    Preference 100:
+      Explicit: segment-list LINK-ALTERNATIVO (active)
+        Weight: 0
+          24004
+  Attributes:
+    Binding SID: 24012
+      Allocation mode: dynamic
+      State: programmed
+      Policy selected: yes
+    Forward Class: 0
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:39-03:00 ===
+ping vrf SRTE-LAB 172.20.200.2 source 172.20.200.1 repeat 20 timeout 1
+
+Wed Dec 16 06:47:18.435 UTC
+Type escape sequence to abort.
+Sending 20, 100-byte ICMP Echos to 172.20.200.2, timeout is 1 seconds:
+....................
+Success rate is 0 percent (0/20)
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:40-03:00 ===
+show mpls forwarding labels 24004 detail
+
+Wed Dec 16 06:47:39.273 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes       
+Label  Label       or ID              Interface                    Switched    
+------ ----------- ------------------ ------------ --------------- ------------
+24004  Pop         SR Adj (idx 1)     Gi0/0/0/2    10.0.12.6       0           
+     Updated: Dec 16 05:38:17.258
+     Version: 9, Priority: 1
+     Label Stack (Top -> Bottom): { Imp-Null }
+     NHID: 0x0, Encap-ID: N/A, Path idx: 0, Backup path idx: 0, Weight: 0
+     MAC/Encaps: 14/14, MTU: 1500
+     Outgoing Interface: GigabitEthernet0/0/0/2 (ifhandle 0x00000080)
+     Packets Switched: 0
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:40-03:00 ===
+show mpls forwarding labels 24012 detail
+
+Wed Dec 16 06:47:39.563 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes       
+Label  Label       or ID              Interface                    Switched    
+------ ----------- ------------------ ------------ --------------- ------------
+24012  Pop         No ID              SRTE-XR2     point2point     0           
+     Updated: Dec 16 05:41:51.573
+     Version: 19, Priority: 2
+     Label Stack (Top -> Bottom): { Unlabelled Imp-Null }
+     NHID: 0x0, Encap-ID: N/A, Path idx: 0, Backup path idx: 0, Weight: 0
+     MAC/Encaps: 0/0, MTU: 0
+     Outgoing Interface: SRTE-XR2 (ifhandle 0x00000050)
+     Packets Switched: 0
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:47:40-03:00 ===
+show cef vrf SRTE-LAB 172.20.200.2/32 detail
+
+Wed Dec 16 06:47:39.843 UTC
+%Prefix not found or IP is not running. VRF SRTE-LAB.
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:48:39-03:00 ===
+show bgp vrf SRTE-LAB ipv4 unicast 172.20.200.2/32 detail
+
+Wed Dec 16 06:48:38.719 UTC
+% Network not in table
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:48:39-03:00 ===
+show cef vrf SRTE-LAB 172.20.200.2/32 detail
+
+Wed Dec 16 06:48:38.999 UTC
+%Prefix not found or IP is not running. VRF SRTE-LAB.
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:48:40-03:00 ===
+show mpls forwarding labels 24004 detail
+
+Wed Dec 16 06:48:39.289 UTC
+Local  Outgoing    Prefix             Outgoing     Next Hop        Bytes       
+Label  Label       or ID              Interface                    Switched    
+------ ----------- ------------------ ------------ --------------- ------------
+24004  Pop         SR Adj (idx 1)     Gi0/0/0/2    10.0.12.6       0           
+     Updated: Dec 16 05:38:17.258
+     Version: 9, Priority: 1
+     Label Stack (Top -> Bottom): { Imp-Null }
+     NHID: 0x0, Encap-ID: N/A, Path idx: 0, Backup path idx: 0, Weight: 0
+     MAC/Encaps: 14/14, MTU: 1500
+     Outgoing Interface: GigabitEthernet0/0/0/2 (ifhandle 0x00000080)
+     Packets Switched: 0
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-16T03:48:40-03:00 ===
+show segment-routing traffic-eng policy detail
+
+Wed Dec 16 06:48:39.569 UTC
+
+SR-TE policy database
+---------------------
+
+Name: SRTE-XR2 (Color: 100, End-point: 2.2.2.2)
+  Status:
+    Admin: up  Operational: up for 01:06:48 (since Dec 16 05:41:51.554)
+  Candidate-paths:
+    Preference 100:
+      Explicit: segment-list LINK-ALTERNATIVO (active)
+        Weight: 0
+          24004
+  Attributes:
+    Binding SID: 24012
+      Allocation mode: dynamic
+      State: programmed
+      Policy selected: yes
+    Forward Class: 0
+
+RP/0/0/CPU0:XR1#
