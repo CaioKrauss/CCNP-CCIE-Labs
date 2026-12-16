@@ -1,0 +1,211 @@
+RP/0/0/CPU0:XR2#
+RP/0/0/CPU0:XR2#show bgp vpnv4 unicast
+Wed Dec 16 05:48:46.875 UTC
+BGP router identifier 2.2.2.2, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0   RD version: 0
+BGP main routing table version 40
+BGP NSR Initial initsync version 13 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:1
+*>i172.20.200.1/32    1.1.1.1                  0    100      0 ?
+Route Distinguisher: 65000:2 (default for vrf SRTE-LAB)
+*>i172.20.200.1/32    1.1.1.1                  0    100      0 ?
+Route Distinguisher: 65000:124
+*>i10.124.0.0/30      1.1.1.1                  0    100      0 ?
+*>i192.0.2.2/32       1.1.1.1                  0    100      0 ?
+Route Distinguisher: 65000:125 (default for vrf INTER-AS-LAB)
+*>i10.124.0.0/30      1.1.1.1                  0    100      0 ?
+*>i192.0.2.2/32       1.1.1.1                  0    100      0 ?
+Route Distinguisher: 65000:361
+*>i10.36.1.1/32       1.1.1.1                  2    100      0 ?
+*>i10.36.13.0/30      1.1.1.1                  0    100      0 ?
+Route Distinguisher: 65000:362 (default for vrf LAB36-OSPF)
+*>i10.36.1.1/32       1.1.1.1                  2    100      0 ?
+*> 10.36.2.2/32       10.36.24.2               2         32768 ?
+*>i10.36.13.0/30      1.1.1.1                  0    100      0 ?
+*> 10.36.24.0/30      0.0.0.0                  0         32768 ?
+Route Distinguisher: 65000:371
+*>i10.37.1.1/32       1.1.1.1                  0    100      0 ?
+Route Distinguisher: 65000:372 (default for vrf LAB37-B)
+*> 10.37.2.2/32       10.37.24.2               0         32768 ?
+*> 10.37.100.100/32   0.0.0.0                  0         32768 ?
+Route Distinguisher: 65000:373 (default for vrf LAB37-SVC)
+*>i10.37.1.1/32       1.1.1.1                  0    100      0 ?
+*> 10.37.2.2/32       10.37.24.2               0         32768 ?
+*> 10.37.100.100/32   0.0.0.0                  0         32768 ?
+
+Processed 18 prefixes, 18 paths
+RP/0/0/CPU0:XR2#show bgp vrf LAB37-B ipv4 unicast
+Wed Dec 16 05:48:46.975 UTC
+BGP VRF LAB37-B, state: Active
+BGP Route Distinguisher: 65000:372
+VRF ID: 0x60000005
+BGP router identifier 2.2.2.2, local AS number 65000
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000014   RD version: 40
+BGP main routing table version 40
+BGP NSR Initial initsync version 13 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:372 (default for vrf LAB37-B)
+*> 10.37.2.2/32       10.37.24.2               0         32768 ?
+*> 10.37.100.100/32   0.0.0.0                  0         32768 ?
+
+Processed 2 prefixes, 2 paths
+RP/0/0/CPU0:XR2#show bgp vrf LAB37-SVC ipv4 unicast
+Wed Dec 16 05:48:47.035 UTC
+BGP VRF LAB37-SVC, state: Active
+BGP Route Distinguisher: 65000:373
+VRF ID: 0x60000006
+BGP router identifier 2.2.2.2, local AS number 65000
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000015   RD version: 40
+BGP main routing table version 40
+BGP NSR Initial initsync version 13 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:373 (default for vrf LAB37-SVC)
+*>i10.37.1.1/32       1.1.1.1                  0    100      0 ?
+*> 10.37.2.2/32       10.37.24.2               0         32768 ?
+*> 10.37.100.100/32   0.0.0.0                  0         32768 ?
+
+Processed 3 prefixes, 3 paths
+RP/0/0/CPU0:XR2#show route vrf LAB37-B
+Wed Dec 16 05:48:47.085 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+
+Gateway of last resort is not set
+
+S    10.37.2.2/32 [1/0] via 10.37.24.2, 00:01:04
+C    10.37.24.0/30 is directly connected, 00:01:19, GigabitEthernet0/0/0/1.371
+L    10.37.24.1/32 is directly connected, 00:01:19, GigabitEthernet0/0/0/1.371
+B    10.37.100.100/32 is directly connected, 00:00:36, Loopback37 (nexthop in vrf LAB37-SVC)
+RP/0/0/CPU0:XR2#show route vrf LAB37-SVC
+Wed Dec 16 05:48:47.625 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+
+Gateway of last resort is not set
+
+B    10.37.1.1/32 [200/0] via 1.1.1.1 (nexthop in vrf default), 00:00:40
+B    10.37.2.2/32 [200/0] via 10.37.24.2 (nexthop in vrf LAB37-B), 00:00:37
+L    10.37.100.100/32 is directly connected, 00:01:14, Loopback37
+RP/0/0/CPU0:XR2#
+
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show bgp vpnv4 unicast
+Wed Dec 16 05:48:34.786 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0x0   RD version: 0
+BGP main routing table version 38
+BGP NSR Initial initsync version 22 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:1 (default for vrf SRTE-LAB)
+*> 172.20.200.1/32    0.0.0.0                  0         32768 ?
+Route Distinguisher: 65000:124 (default for vrf INTER-AS-LAB)
+*> 10.124.0.0/30      0.0.0.0                  0         32768 ?
+*> 192.0.2.2/32       0.0.0.0                  0         32768 ?
+Route Distinguisher: 65000:361 (default for vrf LAB36-OSPF)
+*> 10.36.1.1/32       10.36.13.1               2         32768 ?
+*>i10.36.2.2/32       2.2.2.2                  2    100      0 ?
+*> 10.36.13.0/30      0.0.0.0                  0         32768 ?
+*>i10.36.24.0/30      2.2.2.2                  0    100      0 ?
+Route Distinguisher: 65000:362
+*>i10.36.2.2/32       2.2.2.2                  2    100      0 ?
+*>i10.36.24.0/30      2.2.2.2                  0    100      0 ?
+Route Distinguisher: 65000:371 (default for vrf LAB37-A)
+*> 10.37.1.1/32       10.37.13.1               0         32768 ?
+*>i10.37.100.100/32   2.2.2.2                  0    100      0 ?
+Route Distinguisher: 65000:373
+*>i10.37.100.100/32   2.2.2.2                  0    100      0 ?
+
+Processed 12 prefixes, 12 paths
+RP/0/0/CPU0:XR1#show bgp vrf LAB37-A ipv4 unicast
+Wed Dec 16 05:48:34.856 UTC
+BGP VRF LAB37-A, state: Active
+BGP Route Distinguisher: 65000:371
+VRF ID: 0x60000006
+BGP router identifier 1.1.1.1, local AS number 65000
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000015   RD version: 38
+BGP main routing table version 38
+BGP NSR Initial initsync version 22 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:371 (default for vrf LAB37-A)
+*> 10.37.1.1/32       10.37.13.1               0         32768 ?
+*>i10.37.100.100/32   2.2.2.2                  0    100      0 ?
+
+Processed 2 prefixes, 2 paths
+RP/0/0/CPU0:XR1#show route vrf LAB37-A
+Wed Dec 16 05:48:35.386 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+
+Gateway of last resort is not set
+
+S    10.37.1.1/32 [1/0] via 10.37.13.1, 00:02:08
+C    10.37.13.0/30 is directly connected, 00:02:14, GigabitEthernet0/0/0/1.370
+L    10.37.13.2/32 is directly connected, 00:02:14, GigabitEthernet0/0/0/1.370
+B    10.37.100.100/32 [200/0] via 2.2.2.2 (nexthop in vrf default), 00:00:29
+RP/0/0/CPU0:XR1#

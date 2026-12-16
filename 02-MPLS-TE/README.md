@@ -34,3 +34,7 @@ My original MPLS screenshot illustrates the **L3VPN** path; it does not show all
 ## LAB 36 — OSPF PE–CE Domain-ID and DN Bit
 
 [LAB36 — OSPF VPNv4 Domain-ID test](LAB36-OSPF-PE-CE-DN-BIT-DOMAIN-ID/README.md): CE–PE adjacencies FULL, VPNv4 OSPF attributes, Type-3→Type-5→Type-3 on XR2 Domain-ID mismatch/restore, DN bit and External Route Tag observed, successful CE traffic and rollback. Original CLI excerpts archived; final full configs outstanding.
+
+## LAB 37 — MPLS L3VPN Shared Services / Extranet
+
+[LAB37 evidence and dated backups](LAB37-MPLS-L3VPN-SHARED-SERVICES-EXTRANET/README.md) — Both customers reached the shared service (10/10 each). Cross-customer ICMP tests returned 0/5 in each direction. VPNv4 and VRF tables document selective route imports.

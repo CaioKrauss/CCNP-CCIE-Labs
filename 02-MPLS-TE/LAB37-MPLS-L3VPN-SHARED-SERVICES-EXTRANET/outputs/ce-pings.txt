@@ -1,0 +1,29 @@
+R1#
+R1#ping 10.37.100.100 source 10.37.1.1 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 10.37.100.100, timeout is 2 seconds:
+Packet sent with a source address of 10.37.1.1 
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 56/62/92 ms
+R1#ping 10.37.2.2 source 10.37.1.1 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.37.2.2, timeout is 2 seconds:
+Packet sent with a source address of 10.37.1.1 
+.....
+Success rate is 0 percent (0/5)
+R1#
+
+R2#
+R2#ping 10.37.100.100 source 10.37.2.2 repeat 10
+Type escape sequence to abort.
+Sending 10, 100-byte ICMP Echos to 10.37.100.100, timeout is 2 seconds:
+Packet sent with a source address of 10.37.2.2 
+!!!!!!!!!!
+Success rate is 100 percent (10/10), round-trip min/avg/max = 20/54/64 ms
+R2#ping 10.37.1.1 source 10.37.2.2 repeat 5
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.37.1.1, timeout is 2 seconds:
+Packet sent with a source address of 10.37.2.2 
+.....
+Success rate is 0 percent (0/5)
+R2#
