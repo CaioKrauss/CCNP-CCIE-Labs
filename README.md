@@ -26,6 +26,12 @@ One example is [my CsC lab](02-MPLS-TE/LAB38-CARRIER-SUPPORTING-CARRIER/README.m
 
 [LAB 39 configurations, CLI evidence and troubleshooting](02-MPLS-TE/LAB38-CARRIER-SUPPORTING-CARRIER/README.md) — **Partially validated.** I got 10/10 over the existing global path and 0/10 when R1 selected the CsC label. I verified BGP-LU and VPNv4 route exchange, then traced the forwarding issue to unresolved CEF recursion on XR2. The cause is still open.
 
+### LAB 39 — Multicast VPN (Rosen GRE Profile 0)
+
+[LAB 39 mVPN — configuration, Wireshark captures and troubleshooting](02-MPLS-TE/LAB39-MVPN-ROSEN-GRE/README.md) — I followed one multicast echo across the Default MDT and saw two requests at the receiver. The inner TTLs differed by one. I kept the packet evidence and the secondary-link test together. The cause is still open.
+
+I used 39 for this exercise in my lab notes and in `LAB39-MVPN`. I kept the earlier CsC entry above under its existing number.
+
 ## Labs 01–34
 
 I numbered these labs in study order. The first five cover multicast, and LAB 06 starts my MPLS work. I kept the original file paths and configuration identifiers so older links and CLI references still work.

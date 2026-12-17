@@ -1,0 +1,1130 @@
+
+=== Lab transcript | shared 2026-12-17T04:49:37 UTC | initial state and first probes ===
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show pim neighbor
+Thu Dec 17 04:47:53.435 UTC
+
+PIM neighbors in VRF default
+Flag: B - Bidir capable, P - Proxy capable, DR - Designated Router,
+      E - ECMP Redirect capable
+      * indicates the neighbor created for this router
+
+Neighbor Address             Interface              Uptime    Expires  DR pri   Flags
+
+10.0.12.1*                   GigabitEthernet0/0/0/0 00:00:48  00:01:32 1      B
+10.0.12.2                    GigabitEthernet0/0/0/0 00:00:25  00:01:42 1 (DR) B
+10.0.12.5*                   GigabitEthernet0/0/0/2 00:00:48  00:01:31 1      B E
+10.0.12.6                    GigabitEthernet0/0/0/2 00:00:22  00:01:23 1 (DR) B
+1.1.1.1*                     Loopback0              00:00:48  00:01:31 1 (DR) B E
+RP/0/0/CPU0:XR1#show pim vrf LAB39-MVPN neighbor
+Thu Dec 17 04:47:53.515 UTC
+
+PIM neighbors in VRF LAB39-MVPN
+Flag: B - Bidir capable, P - Proxy capable, DR - Designated Router,
+      E - ECMP Redirect capable
+      * indicates the neighbor created for this router
+
+Neighbor Address             Interface              Uptime    Expires  DR pri   Flags
+
+10.39.13.1                   GigabitEthernet0/0/0/1.390 00:00:43  00:01:30 1      P
+10.39.13.2*                  GigabitEthernet0/0/0/1.390 00:00:48  00:01:33 1 (DR) B E
+1.1.1.1*                     mdtLAB39-MVPN          00:00:43  00:01:28 1     
+2.2.2.2                      mdtLAB39-MVPN          00:00:18  00:01:30 1 (DR)
+RP/0/0/CPU0:XR1#show pim vrf LAB39-MVPN topology
+Thu Dec 17 04:47:53.565 UTC
+
+IP PIM Multicast Topology Table
+Entry state: (*/S,G)[RPT/SPT] Protocol Uptime Info
+Entry flags: KAT - Keep Alive Timer, AA - Assume Alive, PA - Probe Alive
+    RA - Really Alive, IA - Inherit Alive, LH - Last Hop
+    DSS - Don't Signal Sources,  RR - Register Received
+    SR - Sending Registers, SNR - Sending Null Registers
+    E - MSDP External, EX - Extranet
+    MFA - Mofrr Active, MFP - Mofrr Primary, MFB - Mofrr Backup
+    DCC - Don't Check Connected, ME - MDT Encap, MD - MDT Decap
+    MT - Crossed Data MDT threshold, MA - Data MDT Assigned
+    SAJ - BGP Source Active Joined, SAR - BGP Source Active Received,
+    SAS - BGP Source Active Sent, IM - Inband mLDP, X - VxLAN
+Interface state: Name, Uptime, Fwd, Info
+Interface flags: LI - Local Interest, LD - Local Dissinterest,
+    II - Internal Interest, ID - Internal Dissinterest,
+    LH - Last Hop, AS - Assert, AB - Admin Boundary, EX - Extranet,
+    BGP - BGP C-Multicast Join, BP - BGP Source Active Prune,
+    MVS - MVPN Safi Learned, MV6S - MVPN IPv6 Safi Learned
+
+(*,224.0.1.40) DM Up: 00:00:48 RP: 0.0.0.0 
+JP: Null(never) RPF: Null,0.0.0.0 Flags: LH DSS 
+  GigabitEthernet0/0/0/1.390  00:00:48  off LI II LH 
+RP/0/0/CPU0:XR1#show bgp ipv4 mdt summary
+Thu Dec 17 04:47:53.625 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 0
+BGP main routing table version 1
+BGP NSR Initial initsync version 0 (Not Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker               1          1          1          1           1           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+2.2.2.2           0 65000      39      32        0    0    0 00:00:07          0
+
+RP/0/0/CPU0:XR1#show mrib route
+Thu Dec 17 04:47:53.685 UTC
+
+IP Multicast Routing Information Base
+Entry flags: L - Domain-Local Source, E - External Source to the Domain,
+    C - Directly-Connected Check, S - Signal, IA - Inherit Accept,
+    IF - Inherit From, D - Drop, ME - MDT Encap, EID - Encap ID,
+    MD - MDT Decap, MT - MDT Threshold Crossed, MH - MDT interface handle
+    CD - Conditional Decap, MPLS - MPLS Decap, EX - Extranet
+    MoFE - MoFRR Enabled, MoFS - MoFRR State, MoFP - MoFRR Primary
+    MoFB - MoFRR Backup, RPFID - RPF ID Set, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+    NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+    II - Internal Interest, ID - Internal Disinterest, LI - Local Interest,
+    LD - Local Disinterest, DI - Decapsulation Interface
+    EI - Encapsulation Interface, MI - MDT Interface, LVIF - MPLS Encap,
+    EX - Extranet, A2 - Secondary Accept, MT - MDT Threshold Crossed,
+    MA - Data MDT Assigned, LMI - mLDP MDT Interface, TMI - P2MP-TE MDT Interface
+    IRMI - IR MDT Interface
+
+(*,224.0.0.0/4) RPF nbr: 1.1.1.1 Flags: L C RPF P
+  Up: 00:00:48
+  Outgoing Interface List
+    Decapstunnel0 Flags: NS DI, Up: 00:00:43
+
+(*,224.0.0.0/24) Flags: D P
+  Up: 00:00:48
+
+(*,224.0.1.39) Flags: S P
+  Up: 00:00:48
+
+(*,224.0.1.40) Flags: S P
+  Up: 00:00:48
+  Outgoing Interface List
+    Loopback0 Flags: II LI, Up: 00:00:48
+
+(*,232.0.0.0/8) Flags: D P
+  Up: 00:00:48
+
+(*,239.39.0.1) RPF nbr: 1.1.1.1 Flags: C RPF MD MH
+  MVPN TID: 0xe0000017
+  MVPN Remote TID: 0x0
+  MVPN Payload: IPv4
+  MDT IFH: 0x190
+  Up: 00:00:43
+  Incoming Interface List
+    Decapstunnel0 Flags: A NS, Up: 00:00:43
+  Outgoing Interface List
+    Loopback0 Flags: F NS, Up: 00:00:43
+    GigabitEthernet0/0/0/0 Flags: F NS, Up: 00:00:24
+
+(1.1.1.1,239.39.0.1) RPF nbr: 1.1.1.1 Flags: L RPF ME MH
+  MVPN TID: 0xe0000017
+  MVPN Remote TID: 0x0
+  MVPN Payload: IPv4
+  MDT IFH: 0x190
+  Up: 00:00:43
+  Incoming Interface List
+    Loopback0 Flags: F A, Up: 00:00:43
+  Outgoing Interface List
+    Loopback0 Flags: F A, Up: 00:00:43
+    GigabitEthernet0/0/0/0 Flags: F NS, Up: 00:00:24
+
+(2.2.2.2,239.39.0.1) RPF nbr: 10.0.12.2 Flags: L RPF MD MH CD
+  MVPN TID: 0xe0000017
+  MVPN Remote TID: 0x0
+  MVPN Payload: IPv4
+  MDT IFH: 0x190
+  Up: 00:00:23
+  Incoming Interface List
+    GigabitEthernet0/0/0/0 Flags: A, Up: 00:00:21
+  Outgoing Interface List
+    Loopback0 Flags: F NS, Up: 00:00:23
+RP/0/0/CPU0:XR1#show mrib vrf LAB39-MVPN route
+Thu Dec 17 04:47:53.805 UTC
+
+IP Multicast Routing Information Base
+Entry flags: L - Domain-Local Source, E - External Source to the Domain,
+    C - Directly-Connected Check, S - Signal, IA - Inherit Accept,
+    IF - Inherit From, D - Drop, ME - MDT Encap, EID - Encap ID,
+    MD - MDT Decap, MT - MDT Threshold Crossed, MH - MDT interface handle
+    CD - Conditional Decap, MPLS - MPLS Decap, EX - Extranet
+    MoFE - MoFRR Enabled, MoFS - MoFRR State, MoFP - MoFRR Primary
+    MoFB - MoFRR Backup, RPFID - RPF ID Set, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+    NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+    II - Internal Interest, ID - Internal Disinterest, LI - Local Interest,
+    LD - Local Disinterest, DI - Decapsulation Interface
+    EI - Encapsulation Interface, MI - MDT Interface, LVIF - MPLS Encap,
+    EX - Extranet, A2 - Secondary Accept, MT - MDT Threshold Crossed,
+    MA - Data MDT Assigned, LMI - mLDP MDT Interface, TMI - P2MP-TE MDT Interface
+    IRMI - IR MDT Interface
+
+(*,224.0.0.0/4) RPF nbr: 10.39.13.1 Flags: C RPF P
+  Up: 00:00:48
+
+(*,224.0.0.0/24) Flags: D P
+  Up: 00:00:48
+
+(*,224.0.1.39) Flags: S P
+  Up: 00:00:48
+
+(*,224.0.1.40) Flags: S P
+  Up: 00:00:48
+  Outgoing Interface List
+    GigabitEthernet0/0/0/1.390 Flags: II LI, Up: 00:00:48
+
+(*,232.0.0.0/8) Flags: D P
+  Up: 00:00:48
+RP/0/0/CPU0:XR1#show route vrf LAB39-MVPN
+Thu Dec 17 04:47:54.345 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+
+Gateway of last resort is not set
+
+S    10.39.1.1/32 [1/0] via 10.39.13.1, 00:00:49
+B    10.39.2.2/32 [200/0] via 2.2.2.2 (nexthop in vrf default), 00:00:02
+C    10.39.13.0/30 is directly connected, 00:00:49, GigabitEthernet0/0/0/1.390
+L    10.39.13.2/32 is directly connected, 00:00:49, GigabitEthernet0/0/0/1.390
+B    10.39.24.0/30 [200/0] via 2.2.2.2 (nexthop in vrf default), 00:00:02
+RP/0/0/CPU0:XR1#
+
+
+=== Lab transcript | shared 2026-12-17T04:52:30 UTC | SPT and forwarding checks ===
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#
+RP/0/0/CPU0:XR1#show pim vrf LAB39-MVPN topology
+Thu Dec 17 04:51:26.861 UTC
+
+IP PIM Multicast Topology Table
+Entry state: (*/S,G)[RPT/SPT] Protocol Uptime Info
+Entry flags: KAT - Keep Alive Timer, AA - Assume Alive, PA - Probe Alive
+    RA - Really Alive, IA - Inherit Alive, LH - Last Hop
+    DSS - Don't Signal Sources,  RR - Register Received
+    SR - Sending Registers, SNR - Sending Null Registers
+    E - MSDP External, EX - Extranet
+    MFA - Mofrr Active, MFP - Mofrr Primary, MFB - Mofrr Backup
+    DCC - Don't Check Connected, ME - MDT Encap, MD - MDT Decap
+    MT - Crossed Data MDT threshold, MA - Data MDT Assigned
+    SAJ - BGP Source Active Joined, SAR - BGP Source Active Received,
+    SAS - BGP Source Active Sent, IM - Inband mLDP, X - VxLAN
+Interface state: Name, Uptime, Fwd, Info
+Interface flags: LI - Local Interest, LD - Local Dissinterest,
+    II - Internal Interest, ID - Internal Dissinterest,
+    LH - Last Hop, AS - Assert, AB - Admin Boundary, EX - Extranet,
+    BGP - BGP C-Multicast Join, BP - BGP Source Active Prune,
+    MVS - MVPN Safi Learned, MV6S - MVPN IPv6 Safi Learned
+
+(*,224.0.1.40) DM Up: 00:04:21 RP: 0.0.0.0 
+JP: Null(never) RPF: Null,0.0.0.0 Flags: LH DSS 
+  GigabitEthernet0/0/0/1.390  00:04:21  off LI II LH 
+
+(*,239.39.1.1) SM Up: 00:03:18 RP: 10.39.1.1 
+JP: Join(00:00:27) RPF: GigabitEthernet0/0/0/1.390,10.39.13.1 Flags: 
+  mdtLAB39-MVPN               00:03:18  fwd Join(00:03:07) 
+
+(10.39.1.1,239.39.1.1)SPT SM Up: 00:02:29 
+JP: Join(00:00:17) RPF: GigabitEthernet0/0/0/1.390,10.39.13.1 Flags: 
+  mdtLAB39-MVPN               00:02:29  fwd Join(00:02:57) 
+RP/0/0/CPU0:XR1#show mrib vrf LAB39-MVPN route
+Thu Dec 17 04:51:26.921 UTC
+
+IP Multicast Routing Information Base
+Entry flags: L - Domain-Local Source, E - External Source to the Domain,
+    C - Directly-Connected Check, S - Signal, IA - Inherit Accept,
+    IF - Inherit From, D - Drop, ME - MDT Encap, EID - Encap ID,
+    MD - MDT Decap, MT - MDT Threshold Crossed, MH - MDT interface handle
+    CD - Conditional Decap, MPLS - MPLS Decap, EX - Extranet
+    MoFE - MoFRR Enabled, MoFS - MoFRR State, MoFP - MoFRR Primary
+    MoFB - MoFRR Backup, RPFID - RPF ID Set, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+    NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+    II - Internal Interest, ID - Internal Disinterest, LI - Local Interest,
+    LD - Local Disinterest, DI - Decapsulation Interface
+    EI - Encapsulation Interface, MI - MDT Interface, LVIF - MPLS Encap,
+    EX - Extranet, A2 - Secondary Accept, MT - MDT Threshold Crossed,
+    MA - Data MDT Assigned, LMI - mLDP MDT Interface, TMI - P2MP-TE MDT Interface
+    IRMI - IR MDT Interface
+
+(*,224.0.0.0/4) RPF nbr: 10.39.13.1 Flags: C RPF P
+  Up: 00:04:21
+
+(*,224.0.0.0/24) Flags: D P
+  Up: 00:04:21
+
+(*,224.0.1.39) Flags: S P
+  Up: 00:04:21
+
+(*,224.0.1.40) Flags: S P
+  Up: 00:04:21
+  Outgoing Interface List
+    GigabitEthernet0/0/0/1.390 Flags: II LI, Up: 00:04:21
+
+(*,232.0.0.0/8) Flags: D P
+  Up: 00:04:21
+
+(*,239.39.1.1) RPF nbr: 10.39.13.1 Flags: C RPF
+  Up: 00:03:18
+  Incoming Interface List
+    GigabitEthernet0/0/0/1.390 Flags: A, Up: 00:03:18
+  Outgoing Interface List
+    mdtLAB39-MVPN Flags: F NS MI, Up: 00:03:18
+
+(10.39.1.1,239.39.1.1) RPF nbr: 10.39.13.1 Flags: RPF
+  Up: 00:02:29
+  Incoming Interface List
+    GigabitEthernet0/0/0/1.390 Flags: A, Up: 00:02:29
+  Outgoing Interface List
+    mdtLAB39-MVPN Flags: F NS MI, Up: 00:02:29
+RP/0/0/CPU0:XR1#show mfib vrf LAB39-MVPN route
+Thu Dec 17 04:51:27.381 UTC
+
+IP Multicast Forwarding Information Base
+Entry flags: C - Directly-Connected Check, S - Signal, D - Drop,
+  IA - Inherit Accept, IF - Inherit From, EID - Encap ID,
+  ME - MDT Encap, MD - MDT Decap, MT - MDT Threshold Crossed,
+  MH - MDT interface handle, CD - Conditional Decap,
+  DT - MDT Decap True, EX - Extranet, RPFID - RPF ID Set,
+  MoFE - MoFRR Enabled, MoFS - MoFRR State, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+  NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+  EG - Egress, EI - Encapsulation Interface, MI - MDT Interface,
+  EX - Extranet, A2 - Secondary Accept
+Forwarding/Replication Counts: Packets in/Packets out/Bytes out
+Failure Counts: RPF / TTL / Empty Olist / Encap RL / Other
+
+(*,224.0.0.0/4),  Flags:  C 
+  Up: 00:04:22
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.0.0/24),  Flags:  D 
+  Up: 00:04:22
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.1.39),  Flags:  S 
+  Up: 00:04:22
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.1.40),  Flags:  S 
+  Up: 00:04:22
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,232.0.0.0/8),  Flags:  D 
+  Up: 00:04:22
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,239.39.1.1),  Flags:  C 
+  Up: 00:03:18
+  Last Used: 00:02:30
+  SW Forwarding Counts: 1/1/100
+  SW Replication Counts: 1/0/0
+  SW Failure Counts: 0/0/0/0/0
+  mdtLAB39-MVPN Flags:  F NS MI, Up:00:03:18
+  GigabitEthernet0/0/0/1.390 Flags:  A, Up:00:03:18
+
+(10.39.1.1,239.39.1.1),  Flags:  
+  Up: 00:02:30
+  Last Used: 00:00:11
+  SW Forwarding Counts: 5/5/500
+  SW Replication Counts: 5/0/0
+  SW Failure Counts: 0/0/0/0/0
+  mdtLAB39-MVPN Flags:  F NS MI, Up:00:02:30
+  GigabitEthernet0/0/0/1.390 Flags:  A, Up:00:02:30
+RP/0/0/CPU0:XR1#
+
+
+=== Lab transcript | shared 2026-12-17T04:54:38 UTC | MFIB comparison ===
+RP/0/0/CPU0:XR1#show mfib vrf LAB39-MVPN route
+Thu Dec 17 04:54:14.049 UTC
+
+IP Multicast Forwarding Information Base
+Entry flags: C - Directly-Connected Check, S - Signal, D - Drop,
+  IA - Inherit Accept, IF - Inherit From, EID - Encap ID,
+  ME - MDT Encap, MD - MDT Decap, MT - MDT Threshold Crossed,
+  MH - MDT interface handle, CD - Conditional Decap,
+  DT - MDT Decap True, EX - Extranet, RPFID - RPF ID Set,
+  MoFE - MoFRR Enabled, MoFS - MoFRR State, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+  NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+  EG - Egress, EI - Encapsulation Interface, MI - MDT Interface,
+  EX - Extranet, A2 - Secondary Accept
+Forwarding/Replication Counts: Packets in/Packets out/Bytes out
+Failure Counts: RPF / TTL / Empty Olist / Encap RL / Other
+
+(*,224.0.0.0/4),  Flags:  C 
+  Up: 00:07:08
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.0.0/24),  Flags:  D 
+  Up: 00:07:08
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.1.39),  Flags:  S 
+  Up: 00:07:08
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.1.40),  Flags:  S 
+  Up: 00:07:08
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,232.0.0.0/8),  Flags:  D 
+  Up: 00:07:08
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,239.39.1.1),  Flags:  C 
+  Up: 00:06:05
+  Last Used: 00:05:17
+  SW Forwarding Counts: 1/1/100
+  SW Replication Counts: 1/0/0
+  SW Failure Counts: 0/0/0/0/0
+  mdtLAB39-MVPN Flags:  F NS MI, Up:00:06:05
+  GigabitEthernet0/0/0/1.390 Flags:  A, Up:00:06:05
+
+(10.39.1.1,239.39.1.1),  Flags:  
+  Up: 00:05:17
+  Last Used: 00:00:09
+  SW Forwarding Counts: 19/19/1900
+  SW Replication Counts: 19/0/0
+  SW Failure Counts: 0/0/0/0/0
+  mdtLAB39-MVPN Flags:  F NS MI, Up:00:05:17
+  GigabitEthernet0/0/0/1.390 Flags:  A, Up:00:05:17
+RP/0/0/CPU0:XR1#show mfib route
+Thu Dec 17 04:54:14.759 UTC
+
+IP Multicast Forwarding Information Base
+Entry flags: C - Directly-Connected Check, S - Signal, D - Drop,
+  IA - Inherit Accept, IF - Inherit From, EID - Encap ID,
+  ME - MDT Encap, MD - MDT Decap, MT - MDT Threshold Crossed,
+  MH - MDT interface handle, CD - Conditional Decap,
+  DT - MDT Decap True, EX - Extranet, RPFID - RPF ID Set,
+  MoFE - MoFRR Enabled, MoFS - MoFRR State, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+  NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+  EG - Egress, EI - Encapsulation Interface, MI - MDT Interface,
+  EX - Extranet, A2 - Secondary Accept
+Forwarding/Replication Counts: Packets in/Packets out/Bytes out
+Failure Counts: RPF / TTL / Empty Olist / Encap RL / Other
+
+(*,224.0.0.0/4),  Flags:  C 
+  Up: 00:07:09
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+  Decapstunnel0 Flags:  NS, Up:00:07:04
+
+(*,224.0.0.0/24),  Flags:  D 
+  Up: 00:07:09
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.1.39),  Flags:  S 
+  Up: 00:07:09
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,224.0.1.40),  Flags:  S 
+  Up: 00:07:09
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,232.0.0.0/8),  Flags:  D 
+  Up: 00:07:09
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+
+(*,239.39.0.1),  Flags:  C MD MH DT 
+  Up: 00:07:04
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+  Loopback0 Flags:  NS EG, Up:00:07:04
+  Decapstunnel0 Flags:  A NS, Up:00:07:04
+  GigabitEthernet0/0/0/0 Flags:  NS EG, Up:00:06:45
+
+(1.1.1.1,239.39.0.1),  Flags:  ME MH 
+  Up: 00:07:04
+  Last Used: 00:00:07
+  SW Forwarding Counts: 17/34/3628
+  SW Replication Counts: 17/34/3628
+  SW Failure Counts: 0/0/0/0/0
+  Loopback0 Flags:  A EG, Up:00:07:04
+  GigabitEthernet0/0/0/0 Flags:  NS EG, Up:00:06:45
+
+(2.2.2.2,239.39.0.1),  Flags:  MD MH CD DT 
+  Up: 00:06:45
+  Last Used: 00:00:10
+  SW Forwarding Counts: 30/0/0
+  SW Replication Counts: 30/0/0
+  SW Failure Counts: 0/0/0/0/0
+  Loopback0 Flags:  NS EG, Up:00:06:45
+  GigabitEthernet0/0/0/0 Flags:  A, Up:00:06:42
+RP/0/0/CPU0:XR1#
+=== Read-only collection after restoration | local timestamps UTC-03 ===
+
+=== 2026-12-17T02:03:51-03:00 ===
+show pim neighbor
+
+Thu Dec 17 05:03:50.110 UTC
+
+PIM neighbors in VRF default
+Flag: B - Bidir capable, P - Proxy capable, DR - Designated Router,
+      E - ECMP Redirect capable
+      * indicates the neighbor created for this router
+
+Neighbor Address             Interface              Uptime    Expires  DR pri   Flags
+
+10.0.12.1*                   GigabitEthernet0/0/0/0 00:16:44  00:01:39 1      B
+10.0.12.2                    GigabitEthernet0/0/0/0 00:16:22  00:01:19 1 (DR) B
+10.0.12.5*                   GigabitEthernet0/0/0/2 00:02:27  00:01:15 1      B E
+10.0.12.6                    GigabitEthernet0/0/0/2 00:02:22  00:01:39 1 (DR) B
+1.1.1.1*                     Loopback0              00:16:44  00:01:38 1 (DR) B E
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:51-03:00 ===
+show pim vrf LAB39-MVPN neighbor
+
+Thu Dec 17 05:03:50.400 UTC
+
+PIM neighbors in VRF LAB39-MVPN
+Flag: B - Bidir capable, P - Proxy capable, DR - Designated Router,
+      E - ECMP Redirect capable
+      * indicates the neighbor created for this router
+
+Neighbor Address             Interface              Uptime    Expires  DR pri   Flags
+
+10.39.13.1                   GigabitEthernet0/0/0/1.390 00:16:40  00:01:17 1      P
+10.39.13.2*                  GigabitEthernet0/0/0/1.390 00:16:45  00:01:39 1 (DR) B E
+1.1.1.1*                     mdtLAB39-MVPN          00:16:40  00:01:33 1     
+2.2.2.2                      mdtLAB39-MVPN          00:16:15  00:01:28 1 (DR)
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:51-03:00 ===
+show pim vrf LAB39-MVPN topology
+
+Thu Dec 17 05:03:50.650 UTC
+
+IP PIM Multicast Topology Table
+Entry state: (*/S,G)[RPT/SPT] Protocol Uptime Info
+Entry flags: KAT - Keep Alive Timer, AA - Assume Alive, PA - Probe Alive
+    RA - Really Alive, IA - Inherit Alive, LH - Last Hop
+    DSS - Don't Signal Sources,  RR - Register Received
+    SR - Sending Registers, SNR - Sending Null Registers
+    E - MSDP External, EX - Extranet
+    MFA - Mofrr Active, MFP - Mofrr Primary, MFB - Mofrr Backup
+    DCC - Don't Check Connected, ME - MDT Encap, MD - MDT Decap
+    MT - Crossed Data MDT threshold, MA - Data MDT Assigned
+    SAJ - BGP Source Active Joined, SAR - BGP Source Active Received,
+    SAS - BGP Source Active Sent, IM - Inband mLDP, X - VxLAN
+Interface state: Name, Uptime, Fwd, Info
+Interface flags: LI - Local Interest, LD - Local Dissinterest,
+    II - Internal Interest, ID - Internal Dissinterest,
+    LH - Last Hop, AS - Assert, AB - Admin Boundary, EX - Extranet,
+    BGP - BGP C-Multicast Join, BP - BGP Source Active Prune,
+    MVS - MVPN Safi Learned, MV6S - MVPN IPv6 Safi Learned
+
+(*,224.0.1.40) DM Up: 00:16:45 RP: 0.0.0.0 
+JP: Null(never) RPF: Null,0.0.0.0 Flags: LH DSS 
+  GigabitEthernet0/0/0/1.390  00:16:45  off LI II LH 
+
+(*,239.39.1.1) SM Up: 00:15:41 RP: 10.39.1.1 
+JP: Join(00:00:03) RPF: GigabitEthernet0/0/0/1.390,10.39.13.1 Flags: 
+  mdtLAB39-MVPN               00:15:41  fwd Join(00:02:43) 
+
+(10.39.1.1,239.39.1.1)SPT SM Up: 00:14:53 
+JP: Join(now) RPF: GigabitEthernet0/0/0/1.390,10.39.13.1 Flags: 
+  mdtLAB39-MVPN               00:14:53  fwd Join(00:02:33) 
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:52-03:00 ===
+show bgp vrf LAB39-MVPN ipv4 unicast
+
+Thu Dec 17 05:03:50.920 UTC
+BGP VRF LAB39-MVPN, state: Active
+BGP Route Distinguisher: 65000:391
+VRF ID: 0x60000008
+BGP router identifier 1.1.1.1, local AS number 65000
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000017   RD version: 78
+BGP main routing table version 78
+BGP NSR Initial initsync version 38 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+
+Status codes: s suppressed, d damped, h history, * valid, > best
+              i - internal, r RIB-failure, S stale, N Nexthop-discard
+Origin codes: i - IGP, e - EGP, ? - incomplete
+   Network            Next Hop            Metric LocPrf Weight Path
+Route Distinguisher: 65000:391 (default for vrf LAB39-MVPN)
+*> 10.39.1.1/32       10.39.13.1               0         32768 ?
+*>i10.39.2.2/32       2.2.2.2                  0    100      0 ?
+*> 10.39.13.0/30      0.0.0.0                  0         32768 ?
+*>i10.39.24.0/30      2.2.2.2                  0    100      0 ?
+
+Processed 4 prefixes, 4 paths
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:52-03:00 ===
+show route vrf LAB39-MVPN
+
+Thu Dec 17 05:03:51.190 UTC
+
+Codes: C - connected, S - static, R - RIP, B - BGP, (>) - Diversion path
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2, E - EGP
+       i - ISIS, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, su - IS-IS summary null, * - candidate default
+       U - per-user static route, o - ODR, L - local, G  - DAGR, l - LISP
+       A - access/subscriber, a - Application route
+       M - mobile route, r - RPL, t - Traffic Engineering, (!) - FRR Backup path
+
+Gateway of last resort is not set
+
+S    10.39.1.1/32 [1/0] via 10.39.13.1, 00:16:45
+B    10.39.2.2/32 [200/0] via 2.2.2.2 (nexthop in vrf default), 00:15:59
+C    10.39.13.0/30 is directly connected, 00:16:45, GigabitEthernet0/0/0/1.390
+L    10.39.13.2/32 is directly connected, 00:16:45, GigabitEthernet0/0/0/1.390
+B    10.39.24.0/30 [200/0] via 2.2.2.2 (nexthop in vrf default), 00:15:59
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:52-03:00 ===
+show mrib vrf LAB39-MVPN route
+
+Thu Dec 17 05:03:51.480 UTC
+
+IP Multicast Routing Information Base
+Entry flags: L - Domain-Local Source, E - External Source to the Domain,
+    C - Directly-Connected Check, S - Signal, IA - Inherit Accept,
+    IF - Inherit From, D - Drop, ME - MDT Encap, EID - Encap ID,
+    MD - MDT Decap, MT - MDT Threshold Crossed, MH - MDT interface handle
+    CD - Conditional Decap, MPLS - MPLS Decap, EX - Extranet
+    MoFE - MoFRR Enabled, MoFS - MoFRR State, MoFP - MoFRR Primary
+    MoFB - MoFRR Backup, RPFID - RPF ID Set, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+    NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+    II - Internal Interest, ID - Internal Disinterest, LI - Local Interest,
+    LD - Local Disinterest, DI - Decapsulation Interface
+    EI - Encapsulation Interface, MI - MDT Interface, LVIF - MPLS Encap,
+    EX - Extranet, A2 - Secondary Accept, MT - MDT Threshold Crossed,
+    MA - Data MDT Assigned, LMI - mLDP MDT Interface, TMI - P2MP-TE MDT Interface
+    IRMI - IR MDT Interface
+
+(*,224.0.0.0/4) RPF nbr: 10.39.13.1 Flags: C RPF P
+  Up: 00:16:46
+
+(*,224.0.0.0/24) Flags: D P
+  Up: 00:16:46
+
+(*,224.0.1.39) Flags: S P
+  Up: 00:16:46
+
+(*,224.0.1.40) Flags: S P
+  Up: 00:16:46
+  Outgoing Interface List
+    GigabitEthernet0/0/0/1.390 Flags: II LI, Up: 00:16:46
+
+(*,232.0.0.0/8) Flags: D P
+  Up: 00:16:46
+
+(*,239.39.1.1) RPF nbr: 10.39.13.1 Flags: C RPF
+  Up: 00:15:42
+  Incoming Interface List
+    GigabitEthernet0/0/0/1.390 Flags: A, Up: 00:15:42
+  Outgoing Interface List
+    mdtLAB39-MVPN Flags: F NS MI, Up: 00:15:42
+
+(10.39.1.1,239.39.1.1) RPF nbr: 10.39.13.1 Flags: RPF
+  Up: 00:14:54
+  Incoming Interface List
+    GigabitEthernet0/0/0/1.390 Flags: A, Up: 00:14:54
+  Outgoing Interface List
+    mdtLAB39-MVPN Flags: F NS MI, Up: 00:14:54
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:52-03:00 ===
+show mfib vrf LAB39-MVPN route 239.39.1.1 detail
+
+Thu Dec 17 05:03:51.760 UTC
+
+IP Multicast Forwarding Information Base
+Entry flags: C - Directly-Connected Check, S - Signal, D - Drop,
+  IA - Inherit Accept, IF - Inherit From, EID - Encap ID,
+  ME - MDT Encap, MD - MDT Decap, MT - MDT Threshold Crossed,
+  MH - MDT interface handle, CD - Conditional Decap,
+  DT - MDT Decap True, EX - Extranet, RPFID - RPF ID Set,
+  MoFE - MoFRR Enabled, MoFS - MoFRR State, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+  NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+  EG - Egress, EI - Encapsulation Interface, MI - MDT Interface,
+  EX - Extranet, A2 - Secondary Accept
+Forwarding/Replication Counts: Packets in/Packets out/Bytes out
+Failure Counts: RPF / TTL / Empty Olist / Encap RL / Other
+
+(*,239.39.1.1),  Flags:  C EID , FMA: 0x10000 ,
+  Up: 00:15:42
+  Last Used: 00:14:54
+  SW Forwarding Counts: 1/1/100
+  SW Replication Counts: 1/0/0
+  SW Failure Counts: 0/0/0/0/0
+  Route ver: 0x0
+  MVPN Info :- 
+    Associated Table ID : 0xe0000000
+    MDT Handle: 0x0, MDT Probe:N [N], Rate:N, Acc:N
+    MDT SW Ingress Encap V4/V6, Egress decap: 0 / 0, 0
+    Encap ID: 1, RPF ID: 0
+    Local Receiver: False, Turnaround: False
+  mdtLAB39-MVPN Flags:  F NS MI, Up:00:15:42
+  GigabitEthernet0/0/0/1.390 Flags:  A, Up:00:15:42
+
+(10.39.1.1,239.39.1.1),  Flags:  EID , FMA: 0x10000 ,
+  Up: 00:14:54
+  Last Used: 00:02:56
+  SW Forwarding Counts: 25/25/2500
+  SW Replication Counts: 25/0/0
+  SW Failure Counts: 0/0/0/0/0
+  Route ver: 0x0
+  MVPN Info :- 
+    Associated Table ID : 0xe0000000
+    MDT Handle: 0x0, MDT Probe:N [N], Rate:N, Acc:N
+    MDT SW Ingress Encap V4/V6, Egress decap: 0 / 0, 0
+    Encap ID: 1, RPF ID: 0
+    Local Receiver: False, Turnaround: False
+  mdtLAB39-MVPN Flags:  F NS MI, Up:00:14:54
+  GigabitEthernet0/0/0/1.390 Flags:  A, Up:00:14:54
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:53-03:00 ===
+show mrib route 239.39.0.1
+
+Thu Dec 17 05:03:52.030 UTC
+
+IP Multicast Routing Information Base
+Entry flags: L - Domain-Local Source, E - External Source to the Domain,
+    C - Directly-Connected Check, S - Signal, IA - Inherit Accept,
+    IF - Inherit From, D - Drop, ME - MDT Encap, EID - Encap ID,
+    MD - MDT Decap, MT - MDT Threshold Crossed, MH - MDT interface handle
+    CD - Conditional Decap, MPLS - MPLS Decap, EX - Extranet
+    MoFE - MoFRR Enabled, MoFS - MoFRR State, MoFP - MoFRR Primary
+    MoFB - MoFRR Backup, RPFID - RPF ID Set, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+    NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+    II - Internal Interest, ID - Internal Disinterest, LI - Local Interest,
+    LD - Local Disinterest, DI - Decapsulation Interface
+    EI - Encapsulation Interface, MI - MDT Interface, LVIF - MPLS Encap,
+    EX - Extranet, A2 - Secondary Accept, MT - MDT Threshold Crossed,
+    MA - Data MDT Assigned, LMI - mLDP MDT Interface, TMI - P2MP-TE MDT Interface
+    IRMI - IR MDT Interface
+
+(*,239.39.0.1) RPF nbr: 1.1.1.1 Flags: C RPF MD MH
+  MVPN TID: 0xe0000017
+  MVPN Remote TID: 0x0
+  MVPN Payload: IPv4
+  MDT IFH: 0x190
+  Up: 00:16:41
+  Incoming Interface List
+    Decapstunnel0 Flags: A NS, Up: 00:16:41
+  Outgoing Interface List
+    Loopback0 Flags: F NS, Up: 00:16:41
+    GigabitEthernet0/0/0/0 Flags: F NS, Up: 00:16:22
+
+(1.1.1.1,239.39.0.1) RPF nbr: 1.1.1.1 Flags: L RPF ME MH
+  MVPN TID: 0xe0000017
+  MVPN Remote TID: 0x0
+  MVPN Payload: IPv4
+  MDT IFH: 0x190
+  Up: 00:16:41
+  Incoming Interface List
+    Loopback0 Flags: F A, Up: 00:16:41
+  Outgoing Interface List
+    Loopback0 Flags: F A, Up: 00:16:41
+    GigabitEthernet0/0/0/0 Flags: F NS, Up: 00:16:22
+
+(2.2.2.2,239.39.0.1) RPF nbr: 10.0.12.2 Flags: L RPF MD MH CD
+  MVPN TID: 0xe0000017
+  MVPN Remote TID: 0x0
+  MVPN Payload: IPv4
+  MDT IFH: 0x190
+  Up: 00:16:22
+  Incoming Interface List
+    GigabitEthernet0/0/0/0 Flags: A, Up: 00:16:20
+  Outgoing Interface List
+    Loopback0 Flags: F NS, Up: 00:16:22
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:53-03:00 ===
+show mfib route 239.39.0.1 detail
+
+Thu Dec 17 05:03:52.340 UTC
+
+IP Multicast Forwarding Information Base
+Entry flags: C - Directly-Connected Check, S - Signal, D - Drop,
+  IA - Inherit Accept, IF - Inherit From, EID - Encap ID,
+  ME - MDT Encap, MD - MDT Decap, MT - MDT Threshold Crossed,
+  MH - MDT interface handle, CD - Conditional Decap,
+  DT - MDT Decap True, EX - Extranet, RPFID - RPF ID Set,
+  MoFE - MoFRR Enabled, MoFS - MoFRR State, X - VXLAN
+Interface flags: F - Forward, A - Accept, IC - Internal Copy,
+  NS - Negate Signal, DP - Don't Preserve, SP - Signal Present,
+  EG - Egress, EI - Encapsulation Interface, MI - MDT Interface,
+  EX - Extranet, A2 - Secondary Accept
+Forwarding/Replication Counts: Packets in/Packets out/Bytes out
+Failure Counts: RPF / TTL / Empty Olist / Encap RL / Other
+
+(*,239.39.0.1),  Flags:  C MD MH DT , FMA: 0x10000 ,
+  Up: 00:16:42
+  Last Used: never
+  SW Forwarding Counts: 0/0/0
+  SW Replication Counts: 0/0/0
+  SW Failure Counts: 0/0/0/0/0
+  Route ver: 0x0
+  MVPN Info :- 
+    Associated Table ID : 0xe0000017
+    MDT Handle: 0x190, MDT Probe:N [N], Rate:N, Acc:N
+    MDT SW Ingress Encap V4/V6, Egress decap: 0 / 0, 0
+    EG count: 2
+    Encap ID: 0, RPF ID: 1
+    Local Receiver: True, Turnaround: False
+  Loopback0 Flags:  NS EG, Up:00:16:42
+  Decapstunnel0 Flags:  A NS, Up:00:16:42
+  GigabitEthernet0/0/0/0 Flags:  NS EG, Up:00:16:22
+
+(1.1.1.1,239.39.0.1),  Flags:  ME MH , FMA: 0x10000 ,
+  Up: 00:16:42
+  Last Used: 00:00:13
+  SW Forwarding Counts: 36/59/5930
+  SW Replication Counts: 36/59/5930
+  SW Failure Counts: 0/0/0/0/0
+  Route ver: 0x0
+  MVPN Info :- 
+    Associated Table ID : 0xe0000017
+    MDT Handle: 0x190, MDT Probe:N [N], Rate:N, Acc:N
+    MDT SW Ingress Encap V4/V6, Egress decap: 36 / 0, 0
+    EG count: 2
+    Encap ID: 0, RPF ID: 1
+    Local Receiver: True, Turnaround: False
+  Loopback0 Flags:  A EG, Up:00:16:42
+  GigabitEthernet0/0/0/0 Flags:  NS EG, Up:00:16:22
+
+(2.2.2.2,239.39.0.1),  Flags:  MD MH CD DT , FMA: 0x10000 ,
+  Up: 00:16:22
+  Last Used: 00:00:17
+  SW Forwarding Counts: 67/0/0
+  SW Replication Counts: 67/0/0
+  SW Failure Counts: 0/0/0/0/0
+  Route ver: 0x0
+  MVPN Info :- 
+    Associated Table ID : 0xe0000017
+    MDT Handle: 0x190, MDT Probe:N [N], Rate:N, Acc:N
+    MDT SW Ingress Encap V4/V6, Egress decap: 0 / 0, 0
+    EG count: 1
+    Encap ID: 0, RPF ID: 1
+    Local Receiver: True, Turnaround: False
+  Loopback0 Flags:  NS EG, Up:00:16:22
+  GigabitEthernet0/0/0/0 Flags:  A, Up:00:16:20
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:03:53-03:00 ===
+show pim vrf LAB39-MVPN rpf 10.39.1.1
+
+Thu Dec 17 05:03:52.670 UTC
+
+Table: IPv4-Unicast-default
+* 10.39.1.1/32 [1/0] 
+    via GigabitEthernet0/0/0/1.390 with rpf neighbor 10.39.13.1
+RP/0/0/CPU0:XR1#
+
+
+=== Read-only collection after restoration | local timestamps UTC-03 ===
+
+=== 2026-12-17T02:05:07-03:00 ===
+show bgp vpnv4 unicast rd 65000:392 10.39.2.2/32 detail
+
+Thu Dec 17 05:05:06.515 UTC
+BGP routing table entry for 10.39.2.2/32, Route Distinguisher: 65000:392
+Versions:
+  Process           bRIB/RIB  SendTblVer
+  Speaker                 77          77
+    Local Label: 24024 (with rewrite); 
+    Flags: 0x01340001+0x00000000; 
+Last Modified: Dec 17 04:48:08.176 for 00:16:58
+Paths: (1 available, best #1)
+  Not advertised to any peer
+  Path #1: Received by speaker 0
+  Flags: 0x400000003d060005, import: 0x1f
+  Not advertised to any peer
+  Local
+    2.2.2.2 (metric 10) from 2.2.2.2 (2.2.2.2)
+      Received Label 24017 
+      Origin incomplete, metric 0, localpref 100, valid, internal, best, group-best, import-candidate, not-in-vrf
+      Received Path ID 0, Local Path ID 0, version 77
+      Extended community: RT:65000:390 
+      Connector: type: 1, Value:65000:392:2.2.2.2
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:08-03:00 ===
+show bgp vpnv4 unicast neighbors 2.2.2.2 advertised-routes
+
+Thu Dec 17 05:05:06.835 UTC
+Network            Next Hop        From            AS Path
+Route Distinguisher: 65000:1
+172.20.200.1/32    1.1.1.1         Local           ?
+Route Distinguisher: 65000:124
+10.124.0.0/30      1.1.1.1         Local           ?
+192.0.2.2/32       1.1.1.1         Local           ?
+Route Distinguisher: 65000:361
+10.36.1.1/32       1.1.1.1         Local           ?
+10.36.13.0/30      1.1.1.1         Local           ?
+Route Distinguisher: 65000:371
+10.37.1.1/32       1.1.1.1         Local           ?
+Route Distinguisher: 65000:391
+10.39.1.1/32       1.1.1.1         Local           ?
+10.39.13.0/30      1.1.1.1         Local           ?
+
+Processed 8 prefixes, 8 paths
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:08-03:00 ===
+show bgp ipv4 mdt summary
+
+Thu Dec 17 05:05:07.135 UTC
+BGP router identifier 1.1.1.1, local AS number 65000
+BGP generic scan interval 60 secs
+Non-stop routing is enabled
+BGP table state: Active
+Table ID: 0xe0000000   RD version: 3
+BGP main routing table version 3
+BGP NSR Initial initsync version 2 (Reached)
+BGP NSR/ISSU Sync-Group versions 0/0
+BGP scan interval 60 secs
+
+BGP is operating in STANDALONE mode.
+
+
+Process       RcvTblVer   bRIB/RIB   LabelVer  ImportVer  SendTblVer  StandbyVer
+Speaker               3          3          3          3           3           0
+
+Neighbor        Spk    AS MsgRcvd MsgSent   TblVer  InQ OutQ  Up/Down  St/PfxRcd
+2.2.2.2           0 65000      58      61        3    0    0 00:17:20          1
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:08-03:00 ===
+show pim vrf LAB39-MVPN rpf 10.39.1.1
+
+Thu Dec 17 05:05:07.425 UTC
+
+Table: IPv4-Unicast-default
+* 10.39.1.1/32 [1/0] 
+    via GigabitEthernet0/0/0/1.390 with rpf neighbor 10.39.13.1
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:08-03:00 ===
+show pim rpf 1.1.1.1
+
+Thu Dec 17 05:05:07.705 UTC
+
+Table: IPv4-Unicast-default
+* 1.1.1.1/32 [0/0] [Connected]
+    via Loopback0 with rpf neighbor 1.1.1.1
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:09-03:00 ===
+show configuration commit list 6
+
+Thu Dec 17 05:05:07.994 UTC
+SNo. Label/ID              User      Line                Client      Time Stamp
+~~~~ ~~~~~~~~              ~~~~      ~~~~                ~~~~~~      ~~~~~~~~~~
+1    1000000095            <REDACTED>     con0_0_CPU0         CLI         Thu Dec 17 05:01:22 2026
+2    1000000094            <REDACTED>     con0_0_CPU0         CLI         Thu Dec 17 05:00:20 2026
+3    1000000093            <REDACTED>     con0_0_CPU0         CLI         Thu Dec 17 04:47:05 2026
+4    1000000092            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:16:06 2026
+5    1000000091            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:15:32 2026
+6    1000000090            <REDACTED>     con0_0_CPU0         CLI         Wed Dec 16 06:14:28 2026
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:09-03:00 ===
+show configuration commit changes 1000000095
+
+Thu Dec 17 05:05:08.284 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+multicast-routing
+ address-family ipv4
+  interface GigabitEthernet0/0/0/2
+   enable
+  !
+ !
+!
+multicast-routing
+!
+end
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:09-03:00 ===
+show configuration commit changes 1000000094
+
+Thu Dec 17 05:05:08.594 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+multicast-routing
+ address-family ipv4
+  interface GigabitEthernet0/0/0/2
+   no enable
+  !
+ !
+!
+multicast-routing
+!
+end
+
+RP/0/0/CPU0:XR1#
+
+=== 2026-12-17T02:05:10-03:00 ===
+show configuration commit changes 1000000093
+
+Thu Dec 17 05:05:08.924 UTC
+Building configuration...
+!! IOS XR Configuration 6.3.1
+vrf LAB39-MVPN
+ address-family ipv4 unicast
+  import route-target
+   65000:390
+  !
+  export route-target
+   65000:390
+  !
+ !
+!
+interface GigabitEthernet0/0/0/1.390
+ vrf LAB39-MVPN
+ ipv4 address 10.39.13.2 255.255.255.252
+ encapsulation dot1q 390
+!
+!
+route-policy LAB39-RPF
+  set core-tree pim-default
+end-policy
+!
+router static
+ vrf LAB39-MVPN
+  address-family ipv4 unicast
+   10.39.1.1/32 10.39.13.1
+  !
+ !
+!
+router bgp 65000
+ address-family ipv4 mdt
+ !
+ neighbor 2.2.2.2
+  address-family ipv4 mdt
+  !
+ !
+ vrf LAB39-MVPN
+  rd 65000:391
+  address-family ipv4 unicast
+   redistribute connected
+   redistribute static
+  !
+ !
+!
+multicast-routing
+ address-family ipv4
+  interface Loopback0
+   enable
+  !
+  interface GigabitEthernet0/0/0/0
+   enable
+  !
+  interface GigabitEthernet0/0/0/2
+   enable
+  !
+  mdt source Loopback0
+ !
+ vrf LAB39-MVPN
+  address-family ipv4
+   interface GigabitEthernet0/0/0/1.390
+    enable
+   !
+   mdt source Loopback0
+   mdt default ipv4 239.39.0.1
+  !
+ !
+!
+multicast-routing
+!
+router pim
+ address-family ipv4
+  rp-address 1.1.1.1
+ !
+ vrf LAB39-MVPN
+  address-family ipv4
+   rpf topology route-policy LAB39-RPF
+   rp-address 10.39.1.1
+  !
+ !
+!
+router pim
+!
+end
+
+RP/0/0/CPU0:XR1#
+
